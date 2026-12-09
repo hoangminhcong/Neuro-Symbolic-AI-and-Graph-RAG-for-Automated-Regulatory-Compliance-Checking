@@ -1,20 +1,4 @@
-"""
-Chạy pipeline theo thứ tự cố định, có cổng kiểm — mọi bước KHÔNG gọi API (sinh luật gọi API: bạn tự chạy).
-
-  pre   trước khi sinh luật:  KG tuân thủ metamodel (M2) → Γ trên đĩa đúng là phép chiếu của KG → in dấu dữ liệu
-        đầu vào của các cấu hình (để đối chiếu với file kết quả)
-        → T1: dữ liệu phái sinh (đồ thị luật, đồ thị / hồ sơ Tiến trình) đúng là kết quả dựng lại từ nguồn
-  post  sau khi sinh luật:    chấm (cổng: thiếu khoản / ERROR / lẫn lần chạy / lẫn PHIÊN BẢN DỮ LIỆU) → phễu kiểm
-        chứng → xuất ràng buộc + kiểm tập ràng buộc → proof trace → [đối chiếu từng hồ sơ] → báo cáo HTML
-        → T2: bất biến trên mọi đầu ra (chấm lại, đếm lại, KG không cạnh treo, trace = AST, …)
-  replay  T3: phát lại cache LLM bằng code hiện tại, so từng khoản với file gốc (sau mỗi lần sửa code; nạp log)
-
-Bước nào lỗi (exit ≠ 0) thì DỪNG — không chạy bước sau trên dữ liệu chưa qua cổng.
-
-Chạy:  python scripts/run_pipeline.py pre
-       python scripts/run_cap_generation.py --config Y ...      (từng cấu hình — gọi API, bạn tự chạy)
-       python scripts/run_pipeline.py post --pred-dir results/cap_cerebras_v12 [--configs Y R] [--conformance]
-"""
+"""Kiểm tra, chấm điểm và phát lại các thực nghiệm Traffic."""
 
 import argparse
 import subprocess
@@ -26,7 +10,8 @@ from typing import List, Sequence
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from scripts.run_cap_generation import CONFIGS, input_paths  # noqa: E402
+from scripts.run_cap_generation import CONFIGS, input_paths
+from src.datasets import TRAFFIC_DATASETS  # noqa: E402
 from src.evaluation.run_inputs import fingerprint, inputs_id  # noqa: E402
 
 SCRIPTS = PROJECT_ROOT / "scripts"
@@ -45,11 +30,11 @@ def _run(step: str, args: Sequence[str]) -> None:
 
 
 def pre(dataset: str) -> None:
-    _run("KG tuân thủ metamodel", [str(SCRIPTS / "check_kg_metamodel.py")])
-    _run("Γ khớp phép chiếu của KG", [str(SCRIPTS / "build_gamma_from_kg.py"), "--check"])
+    _run("KG tuân thủ metamodel", [str(SCRIPTS / "check_kg_metamodel.py"), "--dataset", dataset])
+    _run("Γ khớp phép chiếu của KG", [str(SCRIPTS / "build_gamma_from_kg.py"), "--dataset", dataset, "--check"])
     _run("Tầng Cầu nối (MAPS_TO) khớp ontology đã duyệt + đồ thị",
-         [str(SCRIPTS / "build_mapping_graph.py"), "--check"])
-    _run("T1 — dữ liệu phái sinh khớp nguồn (nạp log ~15 s)", [str(SCRIPTS / "check_derived_data.py")])
+         [str(SCRIPTS / "build_mapping_graph.py"), "--dataset", dataset, "--check"])
+    _run("T1 — dữ liệu phái sinh khớp nguồn (nạp log ~15 s)", [str(SCRIPTS / "check_derived_data.py"), "--dataset", dataset])
     sys.stdout.write(f"\n=== Dấu dữ liệu đầu vào (bộ '{dataset}') — file kết quả mới sẽ ghi đúng mã này\n")
     for cfg in CONFIGS:
         fp = fingerprint(input_paths(cfg, dataset))
@@ -106,7 +91,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     sub = p.add_subparsers(dest="stage", required=True)
     p_pre = sub.add_parser("pre", help="cổng kiểm trước khi sinh luật")
-    p_pre.add_argument("--dataset", choices=("cap", "de"), default="cap")
+    p_pre.add_argument("--dataset", choices=TRAFFIC_DATASETS, default="traffic_appeals")
     p_post = sub.add_parser("post", help="chấm + phân tích sau khi sinh luật")
     p_post.add_argument("--pred-dir", required=True)
     p_post.add_argument("--gold", default=None, help="mặc định: gold của score_cap.py")

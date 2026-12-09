@@ -51,6 +51,5 @@
 3. **Kiểm mâu thuẫn GIỮA các ràng buộc** của các khoản khác nhau (Y v1.1: 2 cặp) — các bài trên so các bản dịch của CÙNG một yêu cầu.
 4. **KG có metamodel cho cả hai tầng** + phiên bản luật theo năm + dẫn chiếu chéo nhiều văn bản (EU ↔ Đức) — không bài nào dùng KG; NeuroSTAR chỉ chèn điều được dẫn.
 5. **Đánh giá định lượng, đăng ký trước, có ablation và McNemar** trên log thật (43 809 hồ sơ) — Norouzifar et al. không có chỉ số; Leonardi et al. không đo độ đúng trích xuất.
-6. **Tài nguyên:** gold CAP–BPIC2018 + tập Đức theo năm.
 
 **Việc tiếp (nếu cần thêm):** tìm "Req2LTL" (đã dùng trong `SemanticDecomposition`), van der Aa et al. CAiSE 2019 (trích xuất Declare từ văn bản, không LLM), [arXiv 2410.03255](https://arxiv.org/pdf/2410.03255) (benchmark LLM cho BPM có nhiệm vụ văn bản → Declare).

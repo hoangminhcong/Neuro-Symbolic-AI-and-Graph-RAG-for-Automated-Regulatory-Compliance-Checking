@@ -27,9 +27,9 @@ CASE_PREFIX = "case:"
 TECHNICAL_COLUMNS = frozenset({
     CASE_COL, ACTIVITY_COL, TIME_COL, ORIGIN_COL,
     "Action", "EventID", "OfferID", "lifecycle:transition", "org:resource",
-    "eventid", "docid",  # BPIC2018
+    "eventid", "docid",
 })
-COMPOSITE_PARTS = ("doctype", "subprocess", "activity")  # BPIC2018: 'Original Activity' classifier
+COMPOSITE_PARTS = ("doctype", "subprocess", "activity")
 COMPOSITE_SEP = " / "
 MAX_LISTED_VALUES = 20  # thuộc tính chuỗi có nhiều giá trị hơn thì chỉ ghi số lượng
 RATIO_DIGITS = 4
@@ -145,7 +145,7 @@ def with_composite_activity(
 ) -> pd.DataFrame:
     """Bản sao log với concept:name = các phần ghép bằng sep (bỏ phần trống); các cột thành phần bị bỏ.
 
-    BPIC2018: 'begin editing' có ở 6 loại giấy tờ, nên tên activity phải gồm cả loại giấy tờ.
+    Tên ghép phân biệt các bước trùng tên trên nhiều loại giấy tờ.
     """
     present = [p for p in parts if p in df.columns]
     if not present:
@@ -161,7 +161,7 @@ def build_process_graph(df: pd.DataFrame, cases: Optional[pd.DataFrame] = None) 
     """Dựng tầng Tiến trình (mức lược đồ) từ event log dạng bảng (mỗi dòng một event).
 
     cases: bảng hồ sơ tách riêng (một dòng mỗi hồ sơ, cột 'case:*'), dùng khi log quá lớn để lặp
-    thuộc tính hồ sơ trên mọi event (BPIC2018). Node thuộc tính hồ sơ khi đó được tính trên bảng này.
+    thuộc tính hồ sơ trên mọi event. Node thuộc tính hồ sơ khi đó được tính trên bảng này.
     """
     missing = [c for c in (CASE_COL, ACTIVITY_COL, TIME_COL) if c not in df.columns]
     if missing:

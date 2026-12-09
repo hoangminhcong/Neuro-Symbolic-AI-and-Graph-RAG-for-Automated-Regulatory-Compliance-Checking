@@ -188,10 +188,10 @@ class TestLoopV2(unittest.TestCase):
     def _run(self, outputs, process, hint=""):
         from src.evaluation.real_llm_client import run_single_rule_with_real_llm
         from src.neural.graph_context import clause_only_chunk
-        from src.symbolic.domain_profiles import CAP_PROFILE_NO_DUTY
+        from src.symbolic.domain_profiles import TRAFFIC_PROFILE_NO_DUTY
         llm = ScriptedLLM(outputs)
         res = run_single_rule_with_real_llm({"rule_id": "t"}, clause_only_chunk(CLAUSE), GAMMA, llm,
-                                            profile=CAP_PROFILE_NO_DUTY, process=process, generation_hint=hint)
+                                            profile=TRAFFIC_PROFILE_NO_DUTY, process=process, generation_hint=hint)
         return res, [t["status"] for t in res["trajectory"]], llm
 
     def test_mass_violation_feedback_once_then_accept_with_flag(self) -> None:
@@ -228,11 +228,11 @@ class TestLoopV2(unittest.TestCase):
     def test_year_scoped_clause_gets_no_cross_year_hint(self) -> None:
         from src.evaluation.real_llm_client import run_single_rule_with_real_llm
         from src.neural.graph_context import clause_only_chunk
-        from src.symbolic.domain_profiles import CAP_PROFILE_NO_DUTY
+        from src.symbolic.domain_profiles import TRAFFIC_PROFILE_NO_DUTY
         from src.symbolic.process_checks import ProcessV2
         llm = ScriptedLLM([_ast(a=GEO)])
         res = run_single_rule_with_real_llm({"rule_id": "t"}, clause_only_chunk({**CLAUSE, "years": [2016]}), GAMMA,
-                                            llm, profile=CAP_PROFILE_NO_DUTY, process=ProcessV2(PROFILE))
+                                            llm, profile=TRAFFIC_PROFILE_NO_DUTY, process=ProcessV2(PROFILE))
         self.assertEqual([t["status"] for t in res["trajectory"]], ["PASSED"])
         self.assertIn("recorded in years 2016;", llm.judge_prompts[0])
 
@@ -281,7 +281,7 @@ class TestConfigZ(unittest.TestCase):
         v1 = [k for k in CONFIGS if not k.startswith("Z") and k not in ("R", "N")]
         self.assertEqual(set(v1), {"X", "Y", "Y-noL12", "Y-noL3", "Y-retry1", "Y-noVac", "Y-noDomain", "Y-noDuty"})
         self.assertFalse(any(CONFIGS[k].get("v2") for k in [*v1, "R"]))  # v1 đóng băng: không cấu hình v1 nào bật v2
-        gen = {"obligation_analysis": {"duty_bearer": "applicant", "observable_in_log": True,
+        gen = {"obligation_analysis": {"duty_bearer": "offender", "observable_in_log": True,
                                        "evidence": "Payment shall follow the application."}, **_ast(a=MAIL)}
         z = run_clause(CLAUSE, clause_only_chunk(CLAUSE), GAMMA, ScriptedLLM([gen]), "Z", None, ProcessV2(PROFILE))
         self.assertIn("process_checks", z)

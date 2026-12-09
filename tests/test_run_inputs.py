@@ -77,11 +77,11 @@ class TestInputConflicts(unittest.TestCase):
 
 class TestResumeGate(unittest.TestCase):
     def _args(self, **kw) -> argparse.Namespace:
-        base = dict(dataset="cap", model="gpt-oss-120b", provider="cerebras", force=False)
+        base = dict(dataset="traffic_appeals", model="gpt-oss-120b", provider="cerebras", force=False)
         return argparse.Namespace(**{**base, **kw})
 
     def test_changed_data_blocks_resume_unless_force(self) -> None:
-        doc = {"model": "gpt-oss-120b", "provider": "cerebras", "predictions": {"c": {}},
+        doc = {"dataset": "traffic_appeals", "model": "gpt-oss-120b", "provider": "cerebras", "predictions": {"c": {}},
                "inputs": {"clauses": "old", "gamma": "g"}}
         with self.assertRaisesRegex(SystemExit, "clauses"):
             check_resume(doc, self._args(), {"clauses": "new", "gamma": "g"})
@@ -89,7 +89,7 @@ class TestResumeGate(unittest.TestCase):
         check_resume(doc, self._args(), {"clauses": "old", "gamma": "g"})
 
     def test_file_without_stamp_can_resume(self) -> None:
-        doc = {"model": "gpt-oss-120b", "provider": "cerebras", "predictions": {"c": {}}}
+        doc = {"dataset": "traffic_appeals", "model": "gpt-oss-120b", "provider": "cerebras", "predictions": {"c": {}}}
         check_resume(doc, self._args(), {"clauses": "new"})
 
 

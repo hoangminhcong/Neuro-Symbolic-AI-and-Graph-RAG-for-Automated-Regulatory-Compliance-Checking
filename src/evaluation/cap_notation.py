@@ -1,5 +1,5 @@
 """
-Chuyển ký hiệu ràng buộc của người gán nhãn (phiếu CAP, docs/HUONG_DAN_GAN_NHAN_CAP.md) sang AST DECLARE.
+Chuyển ký hiệu ràng buộc của người gán nhãn (docs/TRAFFIC_GAN_NHAN_BO_SUNG.md) sang AST DECLARE.
 
 Cú pháp nhận (mục 4–5 của docs/HUONG_DAN_GAN_NHAN_CAP.md):
     Template(A)                                Existence(A)

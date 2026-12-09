@@ -35,7 +35,7 @@ def _doc():
                             "trajectory": [{"round": 1, "status": "DECLINED_NO_OBLIGATION"}]}}}
 
 
-@unittest.skipUnless((PROCESSED / "cap_chunks.json").exists(), "chưa dựng dữ liệu CAP")
+@unittest.skipUnless((PROCESSED / "traffic_chunks.json").exists(), "chưa dựng dữ liệu Traffic")
 class TestT1DerivedData(unittest.TestCase):
     def test_legal_graphs_on_disk_match_rebuild(self) -> None:
         from scripts.check_derived_data import check_legal
@@ -117,15 +117,15 @@ class TestT3Replay(unittest.TestCase):
         self.assertEqual({d["clause"]: d["kind"] for d in r["differences"]}, {"b": "changed", "d": "replay_error"})
 
     def test_command_reproduces_run_identity(self) -> None:
-        doc = {"provider": "cerebras", "model": "gpt-oss-120b", "dataset": "de", "judge_provider": "groq",
+        doc = {"provider": "cerebras", "model": "gpt-oss-120b", "dataset": "traffic_appeals", "judge_provider": "groq",
                "judge_model": "openai/gpt-oss-20b"}
         cmd = run_command("py", "gen.py", "Y", doc, "/tmp/x", only=["R1:Art1"])
-        for part in (["--cache-only", "--force"], ["--dataset", "de"], ["--judge-model", "openai/gpt-oss-20b"],
+        for part in (["--cache-only", "--force"], ["--dataset", "traffic_appeals"], ["--judge-model", "openai/gpt-oss-20b"],
                      ["--only", "R1:Art1"], ["--model", "gpt-oss-120b"]):
             with self.subTest(part=part):
                 i = cmd.index(part[0])
                 self.assertEqual(cmd[i:i + len(part)], part)
-        self.assertNotIn("--judge-provider", run_command("py", "gen.py", "Y", {"provider": "p", "model": "m"}, "o"))
+        self.assertNotIn("--judge-provider", run_command("py", "gen.py", "Y", {"provider": "p", "model": "m", "dataset": "traffic"}, "o"))
 
 
 if __name__ == "__main__":

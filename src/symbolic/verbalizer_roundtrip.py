@@ -14,6 +14,7 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+from . import italian_entities
 from .domain_profiles import BPIC2017_PROFILE, DomainProfile, build_judge_prompt
 
 TIME_UNIT_NAMES = {
@@ -189,7 +190,7 @@ def extract_clause_numeric_entities(clause_text: str) -> List[Tuple[float, str]]
             pass
 
     # 2b. F-WORDS (kiểm toán 2026-11-09): số viết bằng chữ + đơn vị thời gian ("two working days", "six months",
-    #     "eight weeks") — trước đây bị bỏ sót (62 chỗ trong 4 Quy định CAP). Giữ đúng đơn vị, không quy đổi.
+    #     "eight weeks"). Giữ đúng đơn vị, không quy đổi.
     for match in _WORD_NUM_UNIT.finditer(clause_text):
         val = _word_to_number(match.group(1))
         unit_raw = match.group(2).lower()
@@ -217,6 +218,7 @@ def extract_clause_numeric_entities(clause_text: str) -> List[Tuple[float, str]]
                 seen.add(key)
                 found.append(key)
 
+    found.extend(dict.fromkeys(key for key in italian_entities.entities(clause_text) if key not in seen))
     return found
 
 
@@ -232,7 +234,7 @@ _DE_DAY_MONTH = re.compile(rf"(?<![0-9])([0-9]{{1,2}})\.\s*({'|'.join(DE_MONTHS)
 
 
 def extract_clause_dates(clause_text: str) -> Set[Tuple[int, int]]:
-    """Các mốc ngày lịch (tháng, ngày) trong điều khoản: '15 May', 'May 15', '1st December' (bộ CAP)."""
+    """Các mốc ngày lịch (tháng, ngày) trong điều khoản: '15 May', 'May 15', '1st December'."""
     found: Set[Tuple[int, int]] = set()
     for m in _DAY_MONTH.finditer(clause_text or ""):
         found.add((MONTHS.index(m.group(2)) + 1, int(m.group(1))))
@@ -240,6 +242,7 @@ def extract_clause_dates(clause_text: str) -> Set[Tuple[int, int]]:
         found.add((MONTHS.index(m.group(1)) + 1, int(m.group(2))))
     for m in _DE_DAY_MONTH.finditer(clause_text or ""):  # tập Đức: '15. Mai'
         found.add((DE_MONTHS.index(m.group(2)) + 1, int(m.group(1))))
+    found.update(italian_entities.dates(clause_text or ""))
     return {(mo, d) for mo, d in found if 1 <= d <= 31}
 
 
@@ -258,7 +261,7 @@ def _all_conditions(ast_dict: Dict[str, Any]) -> List[Tuple[str, Any, Any]]:
 def _verify_dates_and_extras(
     ast_dict: Dict[str, Any], clause_text: str, allowed_numbers: set, formatted_entities: str, has_entities: bool
 ) -> Tuple[bool, Optional[str], Optional[str]]:
-    """Mở rộng cho bộ CAP: giá trị 'date' và giá trị số trong extra_conditions phải có trong văn bản luật."""
+    """Giá trị 'date' và giá trị số trong extra_conditions phải có trong văn bản luật."""
     dates = extract_clause_dates(clause_text)
     for label, attr, val in _all_conditions(ast_dict):
         if attr == "date":
@@ -306,7 +309,7 @@ def _verify_year_values(ast_dict: Dict[str, Any], clause_text: str) -> Tuple[boo
     return True, None, None
 
 
-# Đơn vị thời hạn của AST → tên đơn vị của Entity Matcher (giờ / phút / giây: luật CAP không dùng → không kiểm đơn vị)
+# Đơn vị thời hạn của AST → tên đơn vị của Entity Matcher (giờ / phút / giây không kiểm đơn vị)
 _AST_TIME_UNITS = {"d": "days", "wd": "days", "w": "weeks", "mo": "months"}
 _TIME_UNIT_NAMES = {"days", "weeks", "months", "years"}
 
@@ -325,7 +328,7 @@ def verify_generic_numeric_entities(
       (False, verdict, diagnostic_message)
     Nếu hợp lệ (hoặc không dùng ngưỡng số), trả về:
       (True, None, None)
-    check_year_values=True (kiểm E, bộ CAP): thêm kiểm giá trị dạng năm; mặc định tắt (BPIC2017 giữ nguyên).
+    check_year_values=True (kiểm E): thêm kiểm giá trị dạng năm; mặc định tắt (BPIC2017 giữ nguyên).
     """
     clause_text = str(retrieved_chunk.get("text", ""))
     if check_year_values:
@@ -404,7 +407,7 @@ def verify_generic_numeric_entities(
                 ),
             )
 
-    # 3. Bộ CAP: điều kiện 'date' và extra_conditions (BPIC2017 không dùng — nhánh này không chạy)
+    # 3. Điều kiện 'date' và extra_conditions (BPIC2017 không dùng — nhánh này không chạy)
     return _verify_dates_and_extras(ast_dict, clause_text, allowed_numbers, formatted_entities, bool(entities))
 
 
@@ -421,7 +424,7 @@ def verbalize_declare_ast(ast_dict: Dict[str, Any], case_noun: str = "credit cas
         if ast_dict.get("activation_attr")
         else ""
     )
-    for extra in ast_dict.get("extra_conditions") or []:  # điều kiện nối 'and' (bộ CAP)
+    for extra in ast_dict.get("extra_conditions") or []:  # điều kiện nối 'and'
         cond += f" and {extra['attr']} {extra['op']} {extra['val']}"
     unit_label = TIME_UNIT_NAMES.get(
         str(ast_dict.get("time_unit") or "d"),
@@ -470,7 +473,7 @@ def check_roundtrip_fidelity(
     2. Kiểm tra Roundtrip (Kết hợp Generic Entity Matcher + Trọng tài LLM độc lập đối chiếu với điều khoản gốc).
     Trọng tài chỉ thấy: văn bản luật + ràng buộc ứng viên. Không nhận mô tả gold của rule, và prompt
     không chứa ví dụ trích từ bộ đề (xem tests/test_no_gold_in_prompts.py).
-    check_year_values: bật kiểm E (năm) trong Entity Matcher — bộ CAP; mặc định tắt.
+    check_year_values: bật kiểm E (năm) trong Entity Matcher; mặc định tắt.
     """
     verbalized_rule = verbalize_declare_ast(ast_dict, case_noun=profile.case_noun)
 

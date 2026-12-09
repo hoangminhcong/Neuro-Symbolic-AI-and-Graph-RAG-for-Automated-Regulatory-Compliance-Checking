@@ -1,14 +1,4 @@
-"""
-TN7 bộ CAP — phán quyết từng hồ sơ trên TOÀN BỘ log BPIC2018 (≈43 800 hồ sơ, tên activity ghép, giờ Europe/Berlin).
-
-Với mỗi khoản 'positive' của gold đã duyệt: chạy engine cho mọi gold và cho ràng buộc hệ thống sinh (cấu hình X, Y)
-→ so phán quyết từng hồ sơ (src/evaluation/cap_conformance.py). Ngoài ra ghi hồ sơ của chính từng gold
-(số hồ sơ vi phạm / kích hoạt) — đây là kết quả kiểm toán tuân thủ.
-
-Chạy:  python scripts/run_cap_conformance.py [--gold …] [--pred-dir results/cap] [--configs X Y] [--allow-candidate]
-Đọc:   data/interim/bpic2018_events.parquet, bpic2018_cases.parquet, gold, predictions_<config>.json
-Ghi:   <pred-dir>/conformance.json
-"""
+"""Đối chiếu phán quyết từng hồ sơ Traffic với gold của cùng cohort."""
 
 import argparse
 import json
@@ -19,22 +9,16 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Set
 
-import pandas as pd
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from scripts.score_cap import DEFAULT_GOLD, DEFAULT_PRED, load_gold, load_predictions  # noqa: E402
+from scripts.run_cap_generation import DATASETS, load_grounding
+from scripts.score_cap import DEFAULT_PRED, default_gold_path, load_gold, load_predictions, prediction_meta
 from src.evaluation.cap_conformance import best_gold_match, rule_profile  # noqa: E402
 from src.evaluation.cap_gold import scored_clauses  # noqa: E402
 from src.evaluation.cap_scoring import RULE  # noqa: E402
-from src.kg.process_graph_builder import with_composite_activity  # noqa: E402
 from src.mde.constraint_ast import DeclareConstraintAST, activity_members  # noqa: E402
 from src.symbolic.declare4py_verifier import Declare4Py  # noqa: E402
-
-INTERIM = PROJECT_ROOT / "data" / "interim"
-TIMEZONE = "Europe/Berlin"  # log ghi UTC, nghiệp vụ theo giờ Đức (xem C3c của runbook)
-
 
 def decl_line(ast: Mapping[str, Any]) -> str:
     return DeclareConstraintAST.model_validate(dict(ast)).to_declare4py_line().strip()
@@ -43,7 +27,7 @@ def decl_line(ast: Mapping[str, Any]) -> str:
 def collect_lines(gold: Mapping[str, Any], preds: Mapping[str, Mapping[str, Any]],
                   years_of: Optional[Mapping[str, List[int]]] = None) -> Dict[str, Any]:
     """Mỗi khoản positive: dòng .decl của gold và của dự đoán RULE từng cấu hình.
-    years_of (tập Đức): năm của khoản → chỉ so trên hồ sơ của các năm đó; None = mọi hồ sơ (bộ CAP)."""
+    years_of: năm của khoản → chỉ so trên hồ sơ của các năm đó; None = mọi hồ sơ."""
     plan: Dict[str, Any] = {}
     for nid, c in scored_clauses(gold).items():
         if c["kind"] != "positive":
@@ -101,40 +85,43 @@ def evaluate(plan: Mapping[str, Any], states: Mapping[str, List[str]],
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    p.add_argument("--gold", default=str(DEFAULT_GOLD))
-    p.add_argument("--pred-dir", default=str(DEFAULT_PRED))
+    p.add_argument("--dataset", choices=sorted(DATASETS))
+    p.add_argument("--gold", type=Path)
+    p.add_argument("--pred-dir", type=Path)
     p.add_argument("--configs", nargs="*", default=["X", "Y"])
     p.add_argument("--allow-candidate", action="store_true")
-    p.add_argument("--candidates", default=None,
-                   help="phiếu khoản có 'years' (tập Đức: data/review/de_item_candidates.json) → mỗi khoản chỉ so "
-                        "trên hồ sơ của các năm của nó; mặc định: mọi hồ sơ (bộ CAP)")
+    p.add_argument("--candidates", help="phiếu bổ sung có phạm vi năm, nếu có")
     args = p.parse_args()
-    gold = load_gold(Path(args.gold), args.allow_candidate)
+    args.pred_dir = args.pred_dir or DEFAULT_PRED.with_name(args.dataset or "traffic_appeals")
+    datasets = {meta[0] for cfg, meta in prediction_meta(args.pred_dir).items() if cfg in args.configs}
+    dataset = args.dataset or next(iter(datasets), "traffic_appeals")
+    if dataset not in DATASETS:
+        raise SystemExit(f"File dự đoán thiếu tên cohort Traffic hợp lệ (dataset={dataset!r}).")
+    if datasets - {dataset}:
+        raise SystemExit("Prediction dataset differs from the selected event log.")
+    gold = load_gold(args.gold or default_gold_path(dataset), args.allow_candidate)
+    if gold.get("dataset", dataset) != dataset:
+        raise SystemExit("Gold dataset differs from the selected event log.")
     preds = {k: v for k, v in load_predictions(Path(args.pred_dir)).items() if k in args.configs}
     years_of = ({c["node_id"]: c["years"] for c in json.loads(Path(args.candidates).read_text(encoding="utf-8"))
                  if c.get("years")} if args.candidates else {})
     # gold dựng sau 2026-11-18 tự mang 'years' (rà soát E-H5); --candidates chỉ cần cho gold cũ
     years_of = {**years_of, **{nid: c["years"] for nid, c in gold["clauses"].items() if c.get("years")}} or None
-    unscoped = [nid for nid in scored_clauses(gold) if nid.startswith("DE-") and nid not in (years_of or {})]
-    if unscoped:
-        raise SystemExit(f"Khoản tập Đức không có năm ({len(unscoped)}, VD {unscoped[:3]}) — sẽ bị so trên mọi năm. "
-                         "Dựng lại gold, hoặc thêm --candidates data/review/de_item_candidates.json.")
     plan = collect_lines(gold, preds, years_of)
     lines = sorted({ln for it in plan.values() for ln in it["gold"] + list(it["pred"].values())})
     if not lines:
         raise SystemExit("Không có khoản positive nào để kiểm.")
     start = time.perf_counter()
-    events = with_composite_activity(pd.read_parquet(INTERIM / "bpic2018_events.parquet"))
-    cases = pd.read_parquet(INTERIM / "bpic2018_cases.parquet")
-    unknown = unknown_activities(lines, set(events["concept:name"].unique()))
+    engine = load_grounding(dataset).engine
+    unknown = unknown_activities(lines, set(engine.log_df["concept:name"].unique()))
     if unknown:
         raise SystemExit(f"Activity không có trong log: {sorted(unknown)}")
-    engine = Declare4Py(events, cases=cases, timezone=TIMEZONE, calendar_periods=True)
-    sys.stdout.write(f"Nạp log: {len(cases)} hồ sơ, {len(events)} event ({time.perf_counter() - start:.0f}s); "
+    sys.stdout.write(f"Nạp log: {engine.num_cases} hồ sơ, {len(engine.log_df)} event ({time.perf_counter() - start:.0f}s); "
                      f"kiểm {len(lines)} ràng buộc...\n")
     states = run_engine(engine, lines)
-    result = {"gold_status": gold.get("status"), "timezone": TIMEZONE, "cases": len(cases),
+    result = {"gold_status": gold.get("status"), "timezone": engine.timezone, "cases": engine.num_cases,
               "clauses": evaluate(plan, states, engine.trace_years() if years_of else None)}
+    result["dataset"] = dataset
     empty = [nid for nid, c in result["clauses"].items() if c["gold"] and c["gold"][0]["cases"] == 0]
     if empty:
         raise SystemExit(f"Khoản không có hồ sơ nào trong phạm vi năm của nó: {empty} (kiểm 'years' và case:year).")

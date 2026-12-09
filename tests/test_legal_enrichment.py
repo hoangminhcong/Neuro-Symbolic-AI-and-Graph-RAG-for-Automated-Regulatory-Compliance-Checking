@@ -13,10 +13,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.kg.legal_enrichment import (  # noqa: E402
-    LOG_COUNTRY,
     build_legal_enrichment,
     definitions_context,
-    extract_cap_definitions,
+    extract_definitions,
     scope_note,
 )
 
@@ -41,12 +40,12 @@ CHUNKS = [
 
 class TestExtractDefinitions(unittest.TestCase):
     def test_letters_numbers_colon_and_parenthetical(self) -> None:
-        terms = [t for t, _ in extract_cap_definitions(DEFS_A)]
+        terms = [t for t, _ in extract_definitions(DEFS_A)]
         self.assertEqual(terms, ["farmer", "holding", "agricultural activity", "permanent grassland"])
-        self.assertEqual([t for t, _ in extract_cap_definitions(DEFS_B)], ["beneficiary", "act"])
+        self.assertEqual([t for t, _ in extract_definitions(DEFS_B)], ["beneficiary", "act"])
 
     def test_definition_text_stops_at_next_term(self) -> None:
-        d = dict(extract_cap_definitions(DEFS_A))
+        d = dict(extract_definitions(DEFS_A))
         self.assertEqual(d["farmer"], "a natural person whose holding is situated within the Union")
         self.assertIn("(i) production", d["agricultural activity"])
 
@@ -94,14 +93,14 @@ class TestArticleScopedDefinitions(unittest.TestCase):
 
 class TestGraphContextV2(unittest.TestCase):
     def test_v2_context_adds_definitions_and_scope_note_after_refs(self) -> None:
-        from scripts.build_cap_legal_v2 import build
         from src.neural.graph_context import LegalGraphIndex, graph_context_chunk, graph_context_chunk_v2
         derog = {"node_id": "RB:Art9", "doc_id": "RB", "article_title": "Dates",
                  "text": "Each beneficiary shall apply by 15 May; Estonia may fix a later date.", "refs": []}
         chunks = [*CHUNKS, derog]
         v1 = {"nodes": [{"id": c["node_id"], "label": "Paragraph", "props": {"text": c["text"]}} for c in chunks],
               "edges": []}
-        v2 = build(chunks, v1)
+        v2 = {**v1, **build_legal_enrichment(chunks),
+              "scope_notes": {derog["node_id"]: scope_note(derog["text"], "Germany")}}
         ctx = graph_context_chunk_v2(derog, LegalGraphIndex(v2), v2)
         self.assertTrue(ctx["text"].startswith(graph_context_chunk(derog, LegalGraphIndex(v1))["text"]))
         self.assertIn("‘beneficiary’ means", ctx["text"])
@@ -115,7 +114,7 @@ class TestEnrichmentAuditM1(unittest.TestCase):
     def test_comma_after_quote_and_last_definition_cut_at_sentence(self) -> None:
         text = ('1. For the purposes of this Regulation: (a) "farmer", means a person; (b) "holding" means all units. '
                 "Member States shall notify the Commission.")
-        defs = dict(extract_cap_definitions(text))
+        defs = dict(extract_definitions(text))
         self.assertEqual(list(defs), ["farmer", "holding"])
         self.assertEqual(defs["holding"], "all units")
 
@@ -138,19 +137,19 @@ class TestEnrichmentAuditM1(unittest.TestCase):
         self.assertIn("farmer", build_legal_enrichment(chunks)["uses"]["RB:Art9"])
 
     def test_scope_note_only_for_derogations(self) -> None:
-        self.assertEqual(scope_note("In the case of Croatia, the reference shall be the year 2015."), "")
-        self.assertIn("Estonia", scope_note("By way of derogation, Estonia may fix a later date."))
+        self.assertEqual(scope_note("In the case of Croatia, the reference shall be the year 2015.", "Germany"), "")
+        self.assertIn("Estonia", scope_note("By way of derogation, Estonia may fix a later date.", "Germany"))
 
 
 class TestScopeNote(unittest.TestCase):
     def test_named_states_without_log_country(self) -> None:
-        note = scope_note("By way of derogation, Estonia, Latvia and Sweden may fix a later date.")
-        self.assertIn(LOG_COUNTRY, note)
+        note = scope_note("By way of derogation, Estonia, Latvia and Sweden may fix a later date.", "Germany")
+        self.assertIn("Germany", note)
         self.assertIn("Estonia, Latvia, Sweden", note)
 
     def test_no_note_when_log_country_named_or_none(self) -> None:
-        self.assertEqual(scope_note("Germany and France may decide."), "")
-        self.assertEqual(scope_note("Member States shall decide."), "")
+        self.assertEqual(scope_note("Germany and France may decide.", "Germany"), "")
+        self.assertEqual(scope_note("Member States shall decide.", "Germany"), "")
 
 
 if __name__ == "__main__":

@@ -173,15 +173,11 @@ class TestMetamodelGate(unittest.TestCase):
 
 
 class TestGammaOnDiskIsKgProjection(unittest.TestCase):
-    """Γ dùng trong thực nghiệm (gamma_bpic2018.json) phải đúng là phép chiếu đã kiểm của KG hiện tại."""
-
-    def test_bpic2018(self) -> None:
-        graph = PROJECT_ROOT / "data" / "processed" / "bpic2018_process_graph.json"
-        gamma = PROJECT_ROOT / "data" / "processed" / "gamma_bpic2018.json"
-        if not (graph.exists() and gamma.exists()):
-            self.skipTest("chưa có KG / Γ BPIC2018")
-        self.assertEqual(gamma_from_kg(json.loads(graph.read_text(encoding="utf-8")), "BPIC2018"),
-                         json.loads(gamma.read_text(encoding="utf-8")))
+    def test_traffic_appeals(self) -> None:
+        processed = PROJECT_ROOT / "data" / "processed"
+        graph = json.loads((processed / "traffic_appeals_process_graph.json").read_text(encoding="utf-8"))
+        gamma = json.loads((processed / "gamma_traffic_appeals.json").read_text(encoding="utf-8"))
+        self.assertEqual(gamma_from_kg(graph, "traffic_appeals"), gamma)
 
 
 if __name__ == "__main__":

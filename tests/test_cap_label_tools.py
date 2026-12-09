@@ -11,7 +11,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.compare_cap_labels import compare, render_draft, render_report  # noqa: E402
-from scripts.split_cap_sheet import make_batches, render_batch, render_clause  # noqa: E402
 from src.evaluation.cap_gold import parse_label_sheet  # noqa: E402
 
 MAIL = "Payment application / Application / mail income"
@@ -29,21 +28,6 @@ def _rec(nid: str, text: str = "x", refs=()):
 def _line(nid, obs="Có", cons=f"Existence({MAIL})", ref="Không", conf="Cao"):
     return (f"{nid}: **Quan sát được:** {obs} · **Ràng buộc mới:** {cons} · **Cần điều tham chiếu:** {ref} · "
             f"**Độ chắc chắn:** {conf} · **Lý do:** r")
-
-
-class TestSplit(unittest.TestCase):
-    def test_limits_by_items_and_size(self) -> None:
-        recs = [_rec(f"R809:Art{i}") for i in range(1, 8)] + [_rec("R809:Art99", "y" * 5000)]
-        batches = make_batches(recs, max_items=3, max_bytes=3000)
-        self.assertEqual([len(b) for b in batches], [3, 3, 1, 1])  # khoản dài đứng riêng
-        self.assertEqual([r["node_id"] for b in batches for r in b], [r["node_id"] for r in recs])  # giữ thứ tự
-
-    def test_batch_has_answer_template_and_clause_blocks(self) -> None:
-        ref = {"target": "R1307:Art4(1)", "kind": "external", "in_scope": True, "found": True, "text": "def"}
-        page = render_batch([_rec("R809:Art1", refs=[ref]), _rec("R809:Art2")], 1, 5)
-        self.assertIn("đợt 1/5", page)
-        self.assertEqual(len(parse_label_sheet(page)), 2)  # mẫu trả lời đọc được ngay
-        self.assertIn("Khoản được dẫn chiếu: <b>R1307:Art4(1)</b>", render_clause(_rec("R809:Art1", refs=[ref])))
 
 
 class TestCompare(unittest.TestCase):

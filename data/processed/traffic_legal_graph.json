@@ -1,0 +1,1654 @@
+{
+  "nodes": [
+    {
+      "id": "CDS:Art195",
+      "label": "Article",
+      "props": {
+        "doc_id": "CDS",
+        "title": "Applicazione delle sanzioni amministrative pecuniarie",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art195(1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1. La sanzione amministrativa pecuniaria consiste nel pagamento di una somma di danaro tra un limite minimo ed un limite massimo fissato dalla singola norma, sempre entro il limite minimo generale di lire trentamila ed il limite massimo generale di lire diciotto milioni. Tale limite massimo generale può essere superato solo quando si tratti di sanzioni proporzionali, ovvero di più violazioni ai sensi dell'art. 198, ovvero nelle ipotesi di aggiornamento di cui al comma 3.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art195(2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "2. Nella determinazione della sanzione amministrativa pecuniaria fissata dal presente codice, tra un limite minimo ed un limite massimo, si ha riguardo alla gravità della violazione, all'opera svolta dall'agente per l'eliminazione o attenuazione delle conseguenze della violazione, nonché alla personalità del trasgressore e alle sue condizioni economiche.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art195(3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3. La misura delle sanzioni amministrative pecuniarie è aggiornata ogni due anni in misura pari all'intera variazione, accertata dall'ISTAT, dell'indice dei prezzi al consumo per le famiglie di operai e impiegati (media nazionale) verificatasi nei due anni precedenti. All'uopo, entro il 1 dicembre di ogni biennio, il Ministro della giustizia, di concerto con i Ministri dell'economia e delle finanze, delle infrastrutture e dei trasporti, fissa, seguendo i criteri di cui sopra, i nuovi limiti delle sanzioni amministrative pecuniarie, che si applicano dal 1 gennaio dell'anno successivo. Tali limiti possono superare quelli massimi di cui al comma 1.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art195(3-bis)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "((3-bis. A decorrere dal 1 gennaio 2005, la misura delle sanzioni amministrative pecuniarie, aggiornata ai sensi del comma 3, è oggetto di arrotondamento all'unità di euro, per eccesso se la frazione decimale è pari o superiore a 50 centesimi di euro, ovvero per difetto se è inferiore a detto limite))",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art196",
+      "label": "Article",
+      "props": {
+        "doc_id": "CDS",
+        "title": "Principio di solidarietà",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art196(1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1. Per le violazioni punibili con la sanzione amministrativa pecuniaria il proprietario del veicolo, o, in sua vece, l'usufruttuario, l'acquirente con patto di riservato dominio o l'utilizzatore a titolo di locazione finanziaria, è obbligato in solido con l'autore della violazione al pagamento della somma da questi dovuta, se non prova che la circolazione del veicolo è avvenuta contro la sua volontà. Nelle ipotesi di cui all'art. 84 risponde solidalmente il locatario ((e, per i cicolomotori, l'intestatario del contrassegno di identificazione.))",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art196(2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "2. Se la violazione è commessa da persona capace di intendere e di volere, ma soggetta all'altrui autorità, direzione o vigilanza, la persona rivestita dell'autorità o incaricata della direzione o della vigilanza è obbligata, in solido con l'autore della violazione, al pagamento della somma da questi dovuta, salvo che provi di non aver potuto impedire il fatto.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art196(3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3. Se la violazione è commessa dal rappresentante o dal dipendente di una persona giuridica o di un ente o associazione privi di personalità giuridica o comunque da un imprenditore, nell'esercizio delle proprie funzioni o incombenze, la persona giuridica o l'ente o associazione o l'imprenditore è obbligato, in solido con l'autore della violazione, al pagamento della somma da questi dovuta.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art196(4)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "4. Nei casi di cui ai commi 1, 2 e 3, chi ha versato la somma stabilita per la violazione ha diritto di regresso per l'intero nei confronti dell'autore della violazione stessa.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art200",
+      "label": "Article",
+      "props": {
+        "doc_id": "CDS",
+        "title": "Contestazione e verbalizzazione delle violazioni",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art200(1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1. La violazione, quando è possibile, deve essere immediatamente contestata tanto al trasgressore quanto alla persona che sia obbligata in solido al pagamento della somma dovuta.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art200(2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "2. Dell'avvenuta contestazione deve essere redatto verbale contenente anche le dichiarazioni che gli interessati chiedono che vi siano inserite. Nel regolamento è indicato il relativo modello.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art200(3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3. Copia del verbale deve essere consegnata al trasgressore e, se presente, alla persona obbligata in solido.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art200(4)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "4. Copia del verbale è consegnata immediatamente all'ufficio o comando da cui dipende l'agente accertatore.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201",
+      "label": "Article",
+      "props": {
+        "doc_id": "CDS",
+        "title": "Notificazione delle violazioni",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1. Qualora la violazione non possa essere immediatamente contestata, il verbale, con gli estremi precisi e dettagliati della violazione e con la indicazione dei motivi che hanno reso impossibile la contestazione immediata, deve, entro centocinquanta giorni dall'accertamento, essere notificato all'effettivo trasgressore o, quando questi non sia stato identificato e si tratti di violazione commessa dal conducente di un veicolo a motore, munito di targa, ad uno dei soggetti indicati nell'art. 196, quale risulta dai pubblici registri alla data dell'accertamento. Se si tratta di ciclomotore la notificazione deve essere fatta all'intestatario del contrassegno di identificazione. Nel caso di accertamento della violazione nei confronti dell'intestatario del veicolo che abbia dichiarato il domicilio legale ai sensi dell'articolo 134, comma 1-bis, la notificazione del verbale è validamente eseguita quando sia stata effettuata presso il medesimo domicilio legale dichiarato dall'interessato. Qualora l'effettivo trasgressore od altro dei soggetti obbligati sia identificato successivamente alla commissione della violazione la notificazione può essere effettuata agli stessi entro centocinquanta giorni dalla data in cui risultino dai pubblici registri o nell'archivio nazionale dei veicoli l'intestazione del veicolo e le altre indicazioni identificative degli interessati o comunque dalla data in cui la pubblica amministrazione è posta in grado di provvedere alla loro identificazione. Per i residenti all'estero la notifica deve essere effettuata entro trecentosessanta giorni dall'accertamento. (17)",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(1-bis)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1-bis. Fermo restando quanto indicato dal comma 1, nei seguenti casi la contestazione immediata non è necessaria e agli interessati sono notificati gli estremi della violazione nei termini di cui al comma 1: a) impossibilità di raggiungere un veicolo lanciato ad eccessiva velocità; b) attraversamento di un incrocio con il semaforo indicante la luce rossa; c) sorpasso vietato; d) accertamento della violazione in assenza del trasgressore e del proprietario del veicolo; e) accertamento della violazione per mezzo di appositi apparecchi di rilevamento direttamente gestiti dagli organi di Polizia stradale e nella loro disponibilità che consentono la determinazione dell'illecito in tempo successivo poiché il veicolo oggetto del rilievo è a distanza dal posto di accertamento o comunque nell'impossibilità di essere fermato in tempo utile o nei modi regolamentari; f) accertamento effettuato con i dispositivi di cui all'articolo 4 del decreto-legge 20 giugno 2002, n. 121, convertito, con modificazioni, dalla legge 1 agosto 2002, n. 168, e successive modificazioni; g) rilevazione degli accessi di veicoli nelle zone a traffico limitato e circolazione sulle corsie riservate attraverso i dispositivi previsti dall'articolo 17, comma 133-bis, della legge 15 maggio 1997, n. 127.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(1-ter)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1-ter. Nei casi diversi da quelli di cui al comma 1-bis nei quali non è avvenuta la contestazione immediata, il verbale notificato agli interessati deve contenere anche l'indicazione dei motivi che hanno reso impossibile la contestazione immediata. Nei casi previsti alle lettere b), f) e g) del comma 1-bis non è necessaria la presenza degli organi di polizia qualora l'accertamento avvenga mediante rilievo con apposite apparecchiature debitamente omologate.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "2. Qualora la residenza, la dimora o il domicilio del soggetto cui deve essere effettuata la notifica non siano noti, la notifica stessa non è obbligatoria nei confronti di quel soggetto e si effettua agli altri soggetti di cui al comma 1.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(2-bis)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "((2-bis. Le informazioni utili ai fini della notifica del verbale all'effettivo trasgressore ed agli altri soggetti obbligati possono essere assunte anche dall'Anagrafe tributaria))",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3. Alla notificazione si provvede a mezzo degli organi indicati nell' art. 12, dei messi comunali o di un funzionario dell'amministrazione che ha accertato la violazione, con le modalità previste dal codice di procedura civile, ovvero a mezzo della posta, secondo le norme sulle notificazioni a mezzo del servizio postale. Nelle medesime forme si effettua la notificazione dei provvedimenti di revisione, sospensione e revoca della patente di guida e di sospensione della carta di circolazione. Comunque, le notificazioni si intendono validamente eseguite quando siano fatte alla residenza, domicilio o sede del soggetto, risultante dalla carta di circolazione o dall'archivio nazionale dei veicoli istituito presso il Dipartimento per i trasporti terrestri o dal P.R.A. o dalla patente di guida del conducente.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(4)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "4. Le spese di accertamento e di notificazione sono poste a carico di chi è tenuto al pagamento della sanzione amministrativa pecuniaria.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(5)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "5. L'obbligo di pagare la somma dovuta per la violazione, a titolo di sanzione amministrativa pecuniaria, si estingue nei confronti del soggetto a cui la notificazione non sia stata effettuata nel termine prescritto.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art201(5-bis)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "5-bis. Nel caso di accertamento di violazione per divieto di fermata e di sosta ovvero di violazione del divieto di accesso o transito nelle zone a traffico limitato, nelle aree pedonali o in zone interdette alla circolazione, mediante apparecchi di rilevamento a distanza, quando dal pubblico registro automobilistico o dal registro della motorizzazione il veicolo risulta intestato a soggetto pubblico istituzionale, individuato con decreto del Ministro dell'interno, il comando o l'ufficio che procede interrompe la procedura sanzionatoria per comunicare al soggetto intestatario del veicolo l'inizio del procedimento al fine di conoscere, tramite il responsabile dell'ufficio da cui dipende il conducente del veicolo, se lo stesso, in occasione della commessa violazione, si trovava in una delle condizioni previste dall'articolo 4 della legge 24 novembre 1981, n. 689. In caso di sussistenza dell'esclusione della responsabilità, il comando o l'ufficio procedente trasmette gli atti al prefetto ai sensi dell'articolo 203 per l'archiviazione. In caso contrario, si procede alla notifica del verbale al soggetto interessato ai sensi dell'articolo 196, comma 1; dall'interruzione della procedura fino alla risposta del soggetto intestatario del veicolo rimangono sospesi i termini per la notifica.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art202",
+      "label": "Article",
+      "props": {
+        "doc_id": "CDS",
+        "title": "Pagamento in misura ridotta",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art202(1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1. Per le violazioni per le quali il presente codice stabilisce una sanzione amministrativa pecuniaria ferma restando l'applicazione delle eventuali sanzioni accessorie, il trasgressore è ammesso a pagare, entro sessanta giorni dalla contestazione o dalla notificazione, una somma pari al minimo fissato dalle singole norme.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art202(2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "2. Il trasgressore può corrispondere la somma dovuta presso l'ufficio dal quale dipende l'agente accertatore oppure a mezzo di versamento in conto corrente postale, oppure, se l'amministrazione lo prevede, a mezzo di conto corrente bancario. All'uopo, nel verbale contestato o notificato devono essere indicate le modalità di pagamento, con il richiamo delle norme sui versamenti in conto corrente postale, o, eventualmente, su quelli in conto corrente bancario.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art202(3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3. Il pagamento in misura ridotta non è consentito quando il trasgressore non abbia ottemperato all'invito a fermarsi ovvero, trattandosi di conducente di veicolo a motore, si sia rifiutato di esibire il documento di circolazione, la patente di guida o qualsiasi altro documento che, ai sensi delle presenti norme, deve avere con sé; in tal caso il verbale di contestazione della violazione deve essere trasmesso al prefetto entro dieci giorni dall'identificazione.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art202(3-bis)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3-bis. Il pagamento in misura ridotta non è inoltre consentito per le violazioni previste dagli articoli 83, comma 6; 88, comma 3; 97, comma 9; 100, comma 12; 113, comma 5; 114, comma 7; 116, comma 13; 124, comma 4; 136, comma 6; 168, comma 8; 176, comma 19; 216, comma 6; 217, comma 6; 218, comma 6. Per tali violazioni il verbale di contestazione è trasmesso al prefetto del luogo della commessa violazione entro dieci giorni.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art203",
+      "label": "Article",
+      "props": {
+        "doc_id": "CDS",
+        "title": "Ricorso al prefetto",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art203(1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1. Il trasgressore o gli altri soggetti indicati nell'art. 196, nel termine di giorni sessanta dalla contestazione o dalla notificazione, qualora non sia stato effettuato il pagamento in misura ridotta nei casi in cui è consentito, possono proporre ricorso al prefetto del luogo della commessa violazione, da presentarsi all'ufficio o comando cui appartiene l'organo accertatore ovvero da inviarsi agli stessi con raccomandata con ricevuta di ritorno. Con il ricorso possono essere presentati i documenti ritenuti idonei e può essere richiesta l'audizione personale. PERIODO SOPPRESSO DAL D.LGS. 10 SETTEMBRE 1993, N. 360.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art203(1-bis)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1-bis. Il ricorso di cui al comma 1 può essere presentato direttamente al prefetto mediante lettera raccomandata con avviso di ricevimento. In tale caso, per la necessaria istruttoria, il prefetto trasmette all'ufficio o comando cui appartiene l'organo accertatore il ricorso, corredato dei documenti allegati dal ricorrente, nel termine di trenta giorni dalla sua ricezione.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art203(2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "2. Il responsabile dell'ufficio o del comando cui appartiene l'organo accertatore, è tenuto a trasmettere gli atti al prefetto nel termine di sessanta giorni dal deposito o dal ricevimento del ricorso nei casi di cui al comma 1 e dal ricevimento degli atti da parte del prefetto nei casi di cui al comma 1-bis. Gli atti, corredati dalla prova della avvenuta contestazione o notificazione, devono essere altresì corredati dalle deduzioni tecniche dell'organo accertatore utili a confutare o confermare le risultanze del ricorso.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art203(3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3. Qualora nei termini previsti non sia stato proposto ricorso e non sia avvenuto il pagamento in misura ridotta, il verbale, in deroga alle disposizioni di cui all'art. 17 della legge 24 novembre 1981, n. 689, costituisce titolo esecutivo per una somma pari alla metà del massimo della sanzione amministrativa edittale e per le spese di procedimento.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art204",
+      "label": "Article",
+      "props": {
+        "doc_id": "CDS",
+        "title": "Provvedimenti del prefetto",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art204(1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1. Il prefetto, esaminati il verbale e gli atti prodotti dall'ufficio o comando accertatore, nonché il ricorso e i documenti allegati, sentiti gli interessati che ne abbiano fatta richiesta, se ritiene fondato l'accertamento ((adotta, entro centoventi giorni decorrenti dalla data di ricezione degli atti da parte dell'ufficio accertatore, secondo quanto stabilito al comma 2 dell'articolo 203)), ordinanza motivata con la quale ingiunge il pagamento di una somma determinata, nel limite non inferiore al doppio del minimo edittale per ogni singola violazione, secondo i criteri dell'articolo 195, comma 2. L'ingiunzione comprende anche le spese ed è notificata all'autore della violazione ed alle altre persone che sono tenute al pagamento ai sensi del presente titolo. Ove, invece, non ritenga fondato l'accertamento, il prefetto, nello stesso termine , emette ordinanza motivata di archiviazione degli atti, comunicandola integralmente all'ufficio o comando cui appartiene l'organo accertatore, il quale ne dà notizia ai ricorrenti. (34) (41)",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art204(1-bis)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1-bis. I termini di cui ai commi 1-bis e 2 dell'articolo 203 e al comma 1 del presente articolo sono perentori e si cumulano tra loro ai fini della considerazione di tempestività dell'adozione dell'ordinanza-ingiunzione. Decorsi detti termini senza che sia stata adottata l'ordinanza del prefetto, il ricorso si intende accolto.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art204(1-ter)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1-ter. Quando il ricorrente ha fatto richiesta di audizione personale, il termine di cui al comma 1 si interrompe con la notifica dell'invito al ricorrente per la presentazione all'audizione. Detto termine resta sospeso fino alla data di espletamento dell'audizione o, in caso di mancata presentazione del ricorrente, comunque fino alla data fissata per l'audizione stessa. Se il ricorrente non si presenta alla data fissata per l'audizione, senza allegare giustificazione della sua assenza, il prefetto decide sul ricorso, senza ulteriori formalità.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art204(2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "2. ((L'ordinanza-ingiunzione di pagamento della sanzione amministrativa pecuniaria deve essere notificata, nel termine di centocinquanta giorni dalla sua adozione, nelle forme previste dall'articolo 201)). Il pagamento della somma ingiunta e delle relative spese deve essere effettuato, entro il termine di trenta giorni dalla notificazione, all'ufficio del registro o al diverso ufficio indicato nella stessa ingiunzione. L'ufficio del registro che ha ricevuto il pagamento, entro trenta giorni dalla sua effettuazione, ne dà comunicazione al prefetto e all'ufficio o comando accertatore.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art204(3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3. L'ordinanza-ingiunzione, trascorso il termine per il pagamento della sanzione amministrativa pecuniaria, costituisce titolo esecutivo per l'ammontare della somma ingiunta e delle relative spese.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art206",
+      "label": "Article",
+      "props": {
+        "doc_id": "CDS",
+        "title": "Riscossione dei proventi delle sanzioni amministrative pecuniarie",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art206(1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "1. Se il pagamento non è effettuato nei termini previsti dagli articoli 202 e 204, salvo quanto disposto dall'ultimo comma dell'art. 22 della legge 24 novembre 1981, n. 689, la riscossione delle somme dovute a titolo di sanzione amministrativa pecuniaria è regolata dall'art. 27 della stessa legge 24 novembre 1981, n. 689.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art206(2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "2. I ruoli per i titoli esecutivi, i cui proventi spettano allo Stato, sono predisposti dal prefetto competente per territorio della commessa violazione. Se i proventi spettano ad ente diverso, i ruoli sono predisposti dalle amministrazioni da cui dipende l'organo accertatore.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "CDS:Art206(3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "CDS",
+        "text": "3. I ruoli di cui al comma 2 sono trasmessi dal prefetto o dall'ente all'intendente di finanza competente, il quale dà in carico all'esattore il ruolo per la riscossione in unica soluzione.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17",
+      "label": "Article",
+      "props": {
+        "doc_id": "L689",
+        "title": "(Obbligo del rapporto)",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17(p1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Qualora non sia stato effettuato il pagamento in misura ridotta, il funzionario o l'agente che ha accertato la violazione, salvo che ricorra l'ipotesi prevista nell'articolo 24, deve presentare rapporto, con la prova delle eseguite contestazioni o notificazioni, all'ufficio periferico cui sono demandati attribuzioni e compiti del Ministero nella cui competenza rientra la materia alla quale si riferisce la violazione o, in mancanza, al prefetto.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17(p2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Deve essere presentato al prefetto il rapporto relativo alle violazioni previste dal testo unico delle norme sulla circolazione stradale, approvato con decreto del Presidente della Repubblica 15 giugno 1959, n. 393, dal testo unico per la tutela delle strade, approvato con regio decreto 8 dicembre 1933, numero 1740, e dalla legge 20 giugno 1935, numero 1349, sui servizi di trasporto merci.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17(p3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Nelle materie di competenza delle regioni e negli altri casi, per le funzioni amministrative ad esse delegate, il rapporto è presentato all'ufficio regionale competente.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17(p4)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Per le violazioni dei regolamenti provinciali e comunali il rapporto è presentato, rispettivamente, al presidente della giunta provinciale o al sindaco.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17(p5)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "L'ufficio territorialmente competente è quello del luogo in cui è stata commessa la violazione.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17(p6)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Il funzionario o l'agente che ha proceduto al sequestro previsto dall'articolo 13 deve immediatamente informare l'autorità amministrativa competente a norma dei precedenti commi, inviandole il processo verbale di sequestro.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17(p7)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Con decreto del Presidente della Repubblica, su proposta del Presidente del Consiglio dei ministri, da emanare entro centottanta giorni dalla pubblicazione della presente legge, in sostituzione del decreto del Presidente della Repubblica 13 maggio 1976, n. 407, saranno indicati gli uffici periferici dei singoli Ministeri, previsti nel primo comma, anche per i casi in cui leggi precedenti abbiano regolato diversamente la competenza.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art17(p8)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Con il decreto indicato nel comma precedente saranno stabilite le modalità relative alla esecuzione del sequestro previsto dall'articolo 13, al trasporto ed alla consegna delle cose sequestrate, alla custodia ed alla eventuale alienazione o distruzione delle stesse; sarà altresì stabilita la destinazione delle cose confiscate. Le regioni, per le materie di loro competenza, provvederanno con legge nel termine previsto dal comma precedente.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27",
+      "label": "Article",
+      "props": {
+        "doc_id": "L689",
+        "title": "(Esecuzione forzata)",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27(p1)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Salvo quanto disposto nell'ultimo comma dell'articolo 22, decorso inutilmente il termine fissato per il pagamento, l'autorità che ha emesso l'ordinanza-ingiunzione procede alla riscossione delle somme dovute in base alle norme previste per la esazione delle imposte dirette, trasmettendo il ruolo all'intendenza di finanza che lo dà in carico all'esattore per la riscossione in unica soluzione, senza l'obbligo del non riscosso come riscosso.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27(p2)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "È competente l'intendenza di finanza del luogo ove ha sede l'autorità che ha emesso l'ordinanza-ingiunzione.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27(p3)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Gli esattori, dopo aver trattenuto l'aggio nella misura ridotta del 50 per cento rispetto a quella ordinaria e comunque non superiore al 2 per cento delle somme riscosse, effettuano il versamento delle somme medesime ai destinatari dei proventi.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27(p4)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Le regioni possono avvalersi anche delle procedure previste per la riscossione delle proprie entrate.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27(p5)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Se la somma è dovuta in virtù di una sentenza o di un decreto penale di condanna ai sensi dell'articolo 24, si procede alla riscossione con l'osservanza delle norme sul recupero delle spese processuali.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27(p6)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Salvo quanto previsto nell'articolo 26, in caso di ritardo nel pagamento la somma dovuta è maggiorata di un decimo per ogni semestre a decorrere da quello in cui la sanzione è divenuta esigibile e fino a quello in cui il ruolo è trasmesso all'esattore.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27(p7)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "La maggiorazione assorbe gli interessi eventualmente previsti dalle disposizioni vigenti.",
+        "language": "it",
+        "in_scope": true
+      }
+    },
+    {
+      "id": "L689:Art27(p8)",
+      "label": "Paragraph",
+      "props": {
+        "doc_id": "L689",
+        "text": "Le disposizioni relative alla competenza dell'esattore si applicano fino alla riforma del sistema di riscossione delle imposte dirette.",
+        "language": "it",
+        "in_scope": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "CDS:Art195",
+      "target": "CDS:Art195(1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art195(1)",
+      "target": "CDS:Art198",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "art. 198",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art195(1)",
+      "target": "CDS:Art195(3)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 3",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art195",
+      "target": "CDS:Art195(2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art195",
+      "target": "CDS:Art195(3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art195(3)",
+      "target": "CDS:Art195(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art195",
+      "target": "CDS:Art195(3-bis)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art195(3-bis)",
+      "target": "CDS:Art195(3)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 3",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art196",
+      "target": "CDS:Art196(1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art196(1)",
+      "target": "CDS:Art84",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "art. 84",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art196",
+      "target": "CDS:Art196(2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art196",
+      "target": "CDS:Art196(3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art196",
+      "target": "CDS:Art196(4)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art196(4)",
+      "target": "CDS:Art196(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "commi 1, 2 e 3",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art196(4)",
+      "target": "CDS:Art196(2)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "commi 1, 2 e 3",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art196(4)",
+      "target": "CDS:Art196(3)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "commi 1, 2 e 3",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art200",
+      "target": "CDS:Art200(1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art200",
+      "target": "CDS:Art200(2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art200",
+      "target": "CDS:Art200(3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art200",
+      "target": "CDS:Art200(4)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201(1)",
+      "target": "CDS:Art196",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "art. 196",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art201(1)",
+      "target": "CDS:Art134(1-bis)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 134, comma 1-bis",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(1-bis)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201(1-bis)",
+      "target": "DL121-2002:Art4",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "articolo 4 del decreto-legge 20 giugno 2002, n. 121",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art201(1-bis)",
+      "target": "L127-1997:Art17(133-bis)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "articolo 17, comma 133-bis, della legge 15 maggio 1997, n. 127",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art201(1-bis)",
+      "target": "CDS:Art201(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art201(1-bis)",
+      "target": "urn:nir:stato:legge:2002-08-01;168",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "legge 1 agosto 2002, n. 168",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(1-ter)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201(1-ter)",
+      "target": "CDS:Art201(1-bis)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1-bis",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201(2)",
+      "target": "CDS:Art201(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(2-bis)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201(3)",
+      "target": "CDS:Art12",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "art. 12",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art201(3)",
+      "target": "urn:nir:stato:codice.procedura.civile:1940-10-28;1443",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "codice di procedura civile",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(4)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(5)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201",
+      "target": "CDS:Art201(5-bis)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art201(5-bis)",
+      "target": "L689:Art4",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "articolo 4 della legge 24 novembre 1981, n. 689",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art201(5-bis)",
+      "target": "CDS:Art203",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 203",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art201(5-bis)",
+      "target": "CDS:Art196(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 196, comma 1",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art202",
+      "target": "CDS:Art202(1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art202",
+      "target": "CDS:Art202(2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art202",
+      "target": "CDS:Art202(3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art202",
+      "target": "CDS:Art202(3-bis)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art83(6)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articoli 83, comma 6",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art88(3)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 88, comma 3",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art97(9)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 97, comma 9",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art100(12)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 100, comma 12",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art113(5)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 113, comma 5",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art114(7)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 114, comma 7",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art116(13)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 116, comma 13",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art124(4)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 124, comma 4",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art136(6)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 136, comma 6",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art168(8)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 168, comma 8",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art176(19)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 176, comma 19",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art216(6)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 216, comma 6",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art217(6)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 217, comma 6",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art202(3-bis)",
+      "target": "CDS:Art218(6)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "; 218, comma 6",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art203",
+      "target": "CDS:Art203(1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art203(1)",
+      "target": "CDS:Art196",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "art. 196",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art203(1)",
+      "target": "urn:nir:stato:decreto.legislativo:1993-09-10;360",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "D.LGS. 10 SETTEMBRE 1993, N. 360",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art203",
+      "target": "CDS:Art203(1-bis)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art203(1-bis)",
+      "target": "CDS:Art203(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art203",
+      "target": "CDS:Art203(2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art203(2)",
+      "target": "CDS:Art203(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art203(2)",
+      "target": "CDS:Art203(1-bis)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1-bis",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art203",
+      "target": "CDS:Art203(3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art203(3)",
+      "target": "L689:Art17",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "art. 17 della legge 24 novembre 1981, n. 689",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art204",
+      "target": "CDS:Art204(1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art204(1)",
+      "target": "CDS:Art203(2)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 2 dell'articolo 203",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art204(1)",
+      "target": "CDS:Art195(2)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 195, comma 2",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art204",
+      "target": "CDS:Art204(1-bis)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art204(1-bis)",
+      "target": "CDS:Art203(1-bis)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "commi 1-bis e 2 dell'articolo 203",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art204(1-bis)",
+      "target": "CDS:Art203(2)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "commi 1-bis e 2 dell'articolo 203",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art204(1-bis)",
+      "target": "CDS:Art204(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art204",
+      "target": "CDS:Art204(1-ter)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art204(1-ter)",
+      "target": "CDS:Art204(1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art204",
+      "target": "CDS:Art204(2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art204(2)",
+      "target": "CDS:Art201",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 201",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art204",
+      "target": "CDS:Art204(3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art206",
+      "target": "CDS:Art206(1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art206(1)",
+      "target": "CDS:Art202",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articoli 202 e 204",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art206(1)",
+      "target": "CDS:Art204",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articoli 202 e 204",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art206(1)",
+      "target": "L689:Art22",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "art. 22 della legge 24 novembre 1981, n. 689",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "CDS:Art206(1)",
+      "target": "L689:Art27",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "art. 27 della stessa legge 24 novembre 1981, n. 689",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "CDS:Art206",
+      "target": "CDS:Art206(2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art206",
+      "target": "CDS:Art206(3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "CDS:Art206(3)",
+      "target": "CDS:Art206(2)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma 2",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "L689:Art17",
+      "target": "L689:Art17(p1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art17(p1)",
+      "target": "L689:Art24",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 24",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art17",
+      "target": "L689:Art17(p2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art17(p2)",
+      "target": "urn:nir:presidente.repubblica:decreto:2002-01-18;54",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "testo unico delle norme sulla circolazione",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art17(p2)",
+      "target": "urn:nir:presidente.repubblica:decreto:1959-06-15;393",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "decreto del Presidente della Repubblica 15 giugno 1959, n. 393",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art17(p2)",
+      "target": "urn:nir:stato:regio.decreto:1933-12-08;1740",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "regio decreto 8 dicembre 1933, numero 1740",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art17(p2)",
+      "target": "urn:nir:stato:legge:1935-06-20;1349",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "legge 20 giugno 1935, numero 1349",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art17",
+      "target": "L689:Art17(p3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art17",
+      "target": "L689:Art17(p4)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art17",
+      "target": "L689:Art17(p5)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art17",
+      "target": "L689:Art17(p6)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art17(p6)",
+      "target": "L689:Art13",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 13",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art17(p6)",
+      "target": "L689:Art17(p1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "L689:Art17(p6)",
+      "target": "L689:Art17(p2)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "L689:Art17(p6)",
+      "target": "L689:Art17(p3)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "L689:Art17(p6)",
+      "target": "L689:Art17(p4)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "L689:Art17(p6)",
+      "target": "L689:Art17(p5)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "L689:Art17",
+      "target": "L689:Art17(p7)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art17(p7)",
+      "target": "L689:Art17(p1)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "primo comma",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "L689:Art17(p7)",
+      "target": "urn:nir:presidente.repubblica:decreto:1976-05-13;407",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "external",
+        "cited_as": "decreto del Presidente della Repubblica 13 maggio 1976, n. 407",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art17",
+      "target": "L689:Art17(p8)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art17(p8)",
+      "target": "L689:Art13",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 13",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art17(p8)",
+      "target": "L689:Art17(p7)",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "comma precedente",
+        "in_scope": true
+      }
+    },
+    {
+      "source": "L689:Art27",
+      "target": "L689:Art27(p1)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art27(p1)",
+      "target": "L689:Art22",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 22",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art27",
+      "target": "L689:Art27(p2)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art27",
+      "target": "L689:Art27(p3)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art27",
+      "target": "L689:Art27(p4)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art27",
+      "target": "L689:Art27(p5)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art27(p5)",
+      "target": "L689:Art24",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 24",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art27",
+      "target": "L689:Art27(p6)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art27(p6)",
+      "target": "L689:Art26",
+      "type": "REFERS_TO",
+      "props": {
+        "kind": "internal",
+        "cited_as": "articolo 26",
+        "in_scope": false
+      }
+    },
+    {
+      "source": "L689:Art27",
+      "target": "L689:Art27(p7)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    },
+    {
+      "source": "L689:Art27",
+      "target": "L689:Art27(p8)",
+      "type": "HAS_PARAGRAPH",
+      "props": {}
+    }
+  ]
+}

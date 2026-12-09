@@ -1,11 +1,4 @@
-"""
-Proof trace cho mọi ràng buộc (outcome RULE) của một cấu hình: khoản luật → ngữ cảnh → phân tích nghĩa vụ → các vòng
-kiểm → dòng .decl → bằng chứng trên log → kiểm tập ràng buộc (src/evaluation/proof_trace.py). Không gọi API, không đọc gold.
-
-Chạy:  python scripts/build_proof_traces.py --pred-dir results/cap_cerebras_v12 --config Y [--dataset cap|de]
-Đọc:   <pred-dir>/predictions_<config>.json, data/processed/{cap_legal_graph_v2|cap_legal_graph|de_legal_graph}.json
-Ghi:   <pred-dir>/proof_traces_<config>.html, <pred-dir>/proof_traces_<config>.json
-"""
+"""Dựng kết quả theo đồ thị luật và đồ thị tiến trình của cohort Traffic."""
 
 import argparse
 import json
@@ -18,8 +11,10 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from src.evaluation.proof_trace import build_traces, render_html, summarize  # noqa: E402
 from src.symbolic.constraint_set_checks import check_constraint_set  # noqa: E402
 
+from src.datasets import TRAFFIC_DATASETS
+
 PROCESSED = PROJECT_ROOT / "data" / "processed"
-GRAPHS = {"cap": ("cap_legal_graph_v2.json", "cap_legal_graph.json"), "de": ("de_legal_graph.json",)}
+GRAPHS = {dataset: ("traffic_legal_graph.json",) for dataset in TRAFFIC_DATASETS}
 
 
 def _graph(dataset: str) -> Path:
@@ -40,7 +35,9 @@ def main() -> int:
     if not src.exists():
         raise SystemExit(f"Không có {src}")
     doc = json.loads(src.read_text(encoding="utf-8"))
-    dataset = args.dataset or doc.get("dataset", "cap")
+    dataset = args.dataset or doc.get("dataset")
+    if dataset not in GRAPHS:
+        raise SystemExit(f"File dự đoán thiếu tên cohort Traffic hợp lệ (dataset={dataset!r}).")
     graph = json.loads(_graph(dataset).read_text(encoding="utf-8"))
     rules = {n: q["ast"] for n, q in doc["predictions"].items() if q.get("outcome") == "RULE" and q.get("ast")}
     findings = check_constraint_set(rules)

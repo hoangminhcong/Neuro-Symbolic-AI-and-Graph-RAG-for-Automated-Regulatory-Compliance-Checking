@@ -1,9 +1,9 @@
 """
 Nhãn REVIEW (M9, đăng ký trước B7) + bảng giữ lại — rủi ro cho các cấu hình trong một thư mục kết quả. Không gọi API.
 
-Chạy:  python scripts/review_flags.py --pred-dir results/cap_cerebras_v12 [--configs Y N] [--gold …] [--no-log]
+Chạy:  python scripts/review_flags.py --pred-dir results/traffic_appeals [--configs Y N] [--gold …] [--no-log]
 Đọc:   <pred-dir>/predictions_<cfg>.json; đồ thị luật; data/processed/<bộ>_mapping_graph.json (MAPS_TO, S2);
-       log BPIC2018 (S1, nạp ~30 s; --no-log để bỏ S1); gold (chỉ để đếm sai / đúng trong bảng, không đổi nhãn)
+       log của cohort (S1; --no-log để bỏ S1); gold (chỉ để đếm sai / đúng trong bảng, không đổi nhãn)
 Ghi:   <pred-dir>/review_flags_<cfg>.json và .md
 """
 
@@ -26,7 +26,7 @@ from src.symbolic.constraint_set_checks import check_constraint_set  # noqa: E40
 from src.symbolic.process_checks import MassViolationChecker  # noqa: E402
 
 PROCESSED = PROJECT_ROOT / "data" / "processed"
-DEFAULT_GOLD = PROJECT_ROOT / "data" / "review" / "cap_gold_approved.json"
+from scripts.score_cap import default_gold_path
 DOC_PREFIX = "Doc:"
 
 
@@ -63,19 +63,22 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     p.add_argument("--pred-dir", required=True)
     p.add_argument("--configs", nargs="*", default=None, help="mặc định: mọi cấu hình có file dự đoán")
-    p.add_argument("--gold", default=str(DEFAULT_GOLD), help="gold (chỉ để đếm trong bảng); không có file → bỏ")
+    p.add_argument("--gold", type=Path, help="gold (chỉ để đếm trong bảng); không có file → bỏ")
     p.add_argument("--no-log", action="store_true", help="không nạp log (bỏ tín hiệu S1)")
     args = p.parse_args()
     pred_dir = Path(args.pred_dir)
     configs = [c for c in (args.configs or CONFIG_ORDER) if (pred_dir / f"predictions_{c}.json").exists()]
     if not configs:
         raise SystemExit(f"Không có predictions_*.json phù hợp trong {pred_dir}")
-    gold_path = Path(args.gold)
-    gold = scored_clauses(json.loads(gold_path.read_text(encoding="utf-8"))) if gold_path.exists() else None
-    mass = None if args.no_log else MassViolationChecker(load_grounding().engine)
+    engines = {}
     for cfg in configs:
         doc = json.loads((pred_dir / f"predictions_{cfg}.json").read_text(encoding="utf-8"))
-        dataset = doc.get("dataset", "cap")
+        dataset = doc["dataset"]
+        gold_path = args.gold or default_gold_path(dataset)
+        gold = scored_clauses(json.loads(gold_path.read_text(encoding="utf-8"))) if gold_path.exists() else None
+        if dataset not in engines and not args.no_log:
+            engines[dataset] = MassViolationChecker(load_grounding(dataset).engine)
+        mass = engines.get(dataset)
         if gold is not None:
             check_gold_matches(list(gold), list(doc["predictions"]), gold_path.name)
         years = {c["node_id"]: c.get("years")
@@ -84,7 +87,7 @@ def main() -> int:
         curve = risk_coverage(flags, doc["predictions"], gold)
         base = pred_dir / f"review_flags_{cfg}"
         base.with_suffix(".json").write_text(json.dumps(
-            {"config": cfg, "preregistration": "docs/V2_DANG_KY_TRUOC.md B7", "log_checked": mass is not None,
+            {"config": cfg, "preregistration": None, "log_checked": mass is not None,
              "summary": summary(flags), "risk_coverage": curve, "rules": flags}, ensure_ascii=False, indent=1),
             encoding="utf-8")
         base.with_suffix(".md").write_text(markdown(cfg, flags, curve), encoding="utf-8")

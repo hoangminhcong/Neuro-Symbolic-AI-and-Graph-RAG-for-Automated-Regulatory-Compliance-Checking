@@ -5,7 +5,7 @@ Các kiểm chống ràng buộc rỗng / bịa (bộ CAP), xuất phát từ R1
   C  Γ kiểm miền giá trị đầy đủ lấy từ KG          (typing_environment.check_value_domain)
   E  Entity Matcher: giá trị dạng năm phải có trong luật (verbalizer_roundtrip, check_year_values)
   B  kiểm rỗng trên log trong vòng lặp             (log_grounding + Declare4Py.count_witness_cases)
-  D  phân tích nghĩa vụ, được phép no_constraint   (obligation_gate + CAP_PROFILE)
+  D  phân tích nghĩa vụ, được phép no_constraint   (obligation_gate + TRAFFIC_PROFILE)
 Log và khoản luật ở đây là GIẢ, nhỏ, chỉ để kiểm hành vi.
 """
 
@@ -24,7 +24,7 @@ from src.evaluation.real_llm_client import run_single_rule_with_real_llm  # noqa
 from src.mde.typing_environment import ProcessTypingEnvironment  # noqa: E402
 from src.neural.graph_context import clause_only_chunk  # noqa: E402
 from src.symbolic.declare4py_verifier import Declare4Py  # noqa: E402
-from src.symbolic.domain_profiles import BPIC2017_PROFILE, CAP_PROFILE, CAP_PROFILE_NO_DUTY  # noqa: E402
+from src.symbolic.domain_profiles import BPIC2017_PROFILE, TRAFFIC_PROFILE, TRAFFIC_PROFILE_NO_DUTY  # noqa: E402
 from src.symbolic.log_grounding import LogGroundingChecker, vacuity_feedback  # noqa: E402
 from src.symbolic.obligation_gate import assess_obligation  # noqa: E402
 from src.symbolic.verbalizer_roundtrip import verify_generic_numeric_entities  # noqa: E402
@@ -44,7 +44,7 @@ GAMMA = {
 CLAUSE = {"node_id": "R9:Art70(2)", "round": 1,
           "text": "Member States shall ensure that the identification system contains a reference layer "
                   "before the application forms are provided in respect of claim year 2018 at the latest."}
-ANALYSIS_OK = {"duty_bearer": "paying_agency_case_processing", "observable_in_log": True, "evidence": "x"}
+ANALYSIS_OK = {"duty_bearer": "local_authority", "observable_in_log": True, "evidence": "x"}
 
 
 def _ast(**kw):
@@ -146,7 +146,7 @@ class TestWitnessB(unittest.TestCase):
 
 class TestObligationD(unittest.TestCase):
     def test_states(self) -> None:
-        no = assess_obligation({"obligation_analysis": {"duty_bearer": "member_state_rules_or_systems",
+        no = assess_obligation({"obligation_analysis": {"duty_bearer": "other",
                                                         "observable_in_log": False, "evidence": "e"},
                                 "no_constraint": True})
         self.assertTrue(no.no_constraint)
@@ -157,17 +157,17 @@ class TestObligationD(unittest.TestCase):
         clash = assess_obligation({"obligation_analysis": {**ANALYSIS_OK, "observable_in_log": True},
                                    "no_constraint": True})
         self.assertIsNotNone(clash.error)
-        incons = assess_obligation(json.dumps({"obligation_analysis": {**ANALYSIS_OK, "duty_bearer": "commission"},
+        incons = assess_obligation(json.dumps({"obligation_analysis": {**ANALYSIS_OK, "duty_bearer": "other", "observable_in_log": False},
                                                **_ast()}))
         self.assertIn("inconsistency", incons.inconsistent)
         self.assertIsNone(assess_obligation("not json").error)  # để Tầng 1 báo lỗi JSON
 
     def test_profiles(self) -> None:
-        self.assertTrue(CAP_PROFILE.abstain_enabled)
-        self.assertFalse(CAP_PROFILE_NO_DUTY.abstain_enabled or BPIC2017_PROFILE.abstain_enabled)
-        self.assertIn("obligation_analysis", CAP_PROFILE.generator_system)
-        self.assertNotIn("obligation_analysis", CAP_PROFILE_NO_DUTY.generator_system)
-        self.assertIn("set up or maintain systems", CAP_PROFILE.judge_context)
+        self.assertTrue(TRAFFIC_PROFILE.abstain_enabled)
+        self.assertFalse(TRAFFIC_PROFILE_NO_DUTY.abstain_enabled or BPIC2017_PROFILE.abstain_enabled)
+        self.assertIn("obligation_analysis", TRAFFIC_PROFILE.generator_system)
+        self.assertNotIn("obligation_analysis", TRAFFIC_PROFILE_NO_DUTY.generator_system)
+        self.assertIn("conditions", TRAFFIC_PROFILE.judge_context)
 
 
 class ScriptedLLM:
@@ -196,7 +196,7 @@ class TestLoopIntegration(unittest.TestCase):
 
     def _run(self, outputs, **kw):
         llm = ScriptedLLM(outputs)
-        res = run_single_rule_with_real_llm({"rule_id": "t"}, self.chunk, GAMMA, llm, profile=CAP_PROFILE,
+        res = run_single_rule_with_real_llm({"rule_id": "t"}, self.chunk, GAMMA, llm, profile=TRAFFIC_PROFILE,
                                             grounding=self.checker, check_year_values=True, **kw)
         return res, [t["status"] for t in res["trajectory"]], llm
 
@@ -205,14 +205,14 @@ class TestLoopIntegration(unittest.TestCase):
             _gen(activation_attr="case:year", activation_op="==", activation_val="2018"),   # C: không có trong log
             _gen(activation_attr="case:year", activation_op="==", activation_val="2016"),   # E: không có trong luật
             {"article_id": "R9:Art70(2)", "no_constraint": True,
-             "obligation_analysis": {"duty_bearer": "member_state_rules_or_systems", "observable_in_log": False,
+             "obligation_analysis": {"duty_bearer": "other", "observable_in_log": False,
                                      "evidence": "Member States shall ensure"}},
         ])
         self.assertEqual(statuses, ["FAILED_L1_L2", "FAILED_L3_ROUNDTRIP", "DECLINED_NO_OBLIGATION"])
         self.assertIn("Value Domain Violation", llm.feedback[0])
         self.assertIn("2018", llm.feedback[1])
         self.assertEqual(outcome_of(res), "BASELESS")
-        self.assertEqual(res["obligation_analysis"]["duty_bearer"], "member_state_rules_or_systems")
+        self.assertEqual(res["obligation_analysis"]["duty_bearer"], "other")
 
     def test_vacuity_feedback_once_then_accept_with_flag(self) -> None:
         empty = _gen(template_name="Response", activation_activity=MAIL, target_activity=REF,
@@ -227,7 +227,7 @@ class TestLoopIntegration(unittest.TestCase):
         self.assertEqual((statuses, res["grounding"]["vacuous"]), (["PASSED"], False))
 
     def test_duty_inconsistency_warned_once(self) -> None:
-        clash = {**_gen(), "obligation_analysis": {**ANALYSIS_OK, "duty_bearer": "commission"}}
+        clash = {**_gen(), "obligation_analysis": {**ANALYSIS_OK, "duty_bearer": "other", "observable_in_log": False}}
         res, statuses, _ = self._run([clash, clash])
         self.assertEqual(statuses, ["FAILED_OBLIGATION_CONSISTENCY", "PASSED"])
         self.assertEqual(outcome_of(res), "RULE")

@@ -10,7 +10,7 @@ Ngữ nghĩa: dựng lại TỪNG NHÁNH của engine (`Declare4Py._check_single
   a / b   vị trí event thuộc phía A / B CÓ xét điều kiện (Response…: điều kiện trên A; họ Precedence: trên B;
           Choice / Exclusive Choice: trên cả hai); a0 / b0 KHÔNG xét điều kiện (biên ngắt của họ Alternate)
   W(x,y)  cửa sổ thời gian giữa event sớm x và muộn y:
-          d / w / mo với calendar_periods (CAP — Quy định 1182/71): ngày(y) ∈ [ngày(x)+lo, dời_cuối_tuần(ngày(x)+hi)]
+          d / w / mo với calendar_periods (Quy định 1182/71): ngày(y) ∈ [ngày(x)+lo, dời_cuối_tuần(ngày(x)+hi)]
           s / m / h (hoặc d / w khi không calendar_periods): lo·k ≤ ts(y) − ts(x) ≤ hi·k
           wd: số ngày Thứ Hai–Thứ Sáu trong [bắt_đầu, ngày(y)), bắt_đầu = ngày(x) lùi về Thứ Sáu nếu là cuối tuần
   Mẫu không có thời gian trong engine (Existence, Absence, Choice, Not Co-Existence…) bỏ qua cửa sổ, như engine.
@@ -174,7 +174,7 @@ def _holds(tpl: str, win: Callable[[int, int], str]) -> str:
 
 
 def compile_constraint(ast: Mapping[str, Any], calendar_periods: bool = True) -> CompiledConstraint:
-    """calendar_periods=True: thời hạn d / w / mo theo ngày lịch (Quy định 1182/71) — như engine của bộ CAP."""
+    """calendar_periods=True: thời hạn d / w / mo theo ngày lịch (Quy định 1182/71)."""
     model = DeclareConstraintAST.model_validate(dict(ast))
     decl = model.to_declare4py_line().strip()
     m = _DECL.match(decl)

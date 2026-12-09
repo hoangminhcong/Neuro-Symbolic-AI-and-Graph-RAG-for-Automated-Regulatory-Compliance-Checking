@@ -294,7 +294,7 @@ class FakeLLM:
 class TestGenerationLoop(unittest.TestCase):
     CHUNK = {"node_id": "R9:Art1(1)", "round": 1, "text": "Applications shall be lodged not later than 15 May."}
     GEN = {"article_id": "R9:Art1(1)",
-           "obligation_analysis": {"duty_bearer": "applicant", "observable_in_log": True,
+           "obligation_analysis": {"duty_bearer": "offender", "observable_in_log": True,
                                    "evidence": "Applications shall be lodged"},
            "template_name": "Existence", "activation_activity": MAIL,
            "activation_attr": "date", "activation_op": "<=", "activation_val": "year-05-15"}

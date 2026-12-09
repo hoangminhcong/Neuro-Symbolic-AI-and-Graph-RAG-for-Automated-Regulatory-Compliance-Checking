@@ -1,5 +1,5 @@
 """
-Báo cáo trực quan TN5–TN8 bộ CAP: một file HTML tự chứa (SVG dựng sẵn + tooltip), mở bằng trình duyệt.
+Báo cáo trực quan TN5–TN8 Road Traffic Fines: một file HTML tự chứa (SVG dựng sẵn + tooltip), mở bằng trình duyệt.
 
   Phần A (luôn có)       kết quả SINH: RULE / BASELESS / FAILED theo cấu hình, số vòng tự sửa, ngữ cảnh đồ thị
   Phần B (cần scores)    TN5 độ chính xác ± KTC 95%, phân loại lỗi, TN6 X vs Y (McNemar), TN8 ablation
@@ -8,7 +8,7 @@ Báo cáo trực quan TN5–TN8 bộ CAP: một file HTML tự chứa (SVG dựn
                          tập, KG 5 tầng; cổng dấu dữ liệu, độ nhạy B5 — đọc file do `run_pipeline.py post` tạo
 Mọi biểu đồ kèm bảng số (mở "Bảng số liệu") — tooltip chỉ bổ sung, không phải nơi duy nhất có số.
 
-Chạy:  python scripts/build_cap_report.py [--dir results/cap]
+Chạy:  python scripts/build_cap_report.py [--dir results/traffic_appeals]
 Đọc:   <dir>/predictions_*.json, <dir>/scores.json (nếu có), <dir>/conformance.json (nếu có)
 Ghi:   <dir>/report.html
 """
@@ -215,7 +215,7 @@ def section_generation(preds: Mapping[str, Mapping[str, Any]]) -> str:
         trows.append([CONFIG_VI[cfg], len(ps), *counts.values(), errors,
                       f"{statistics.mean(rounds):.2f}" if rounds else "—"])
     parts = ['<h2>A. Kết quả sinh (chưa cần gold)</h2>',
-             '<p>Mỗi khoản của phiếu CAP chạy qua vòng LLM → AST → Tầng 1–2 (Γ BPIC2018) → Tầng 3. '
+             '<p>Mỗi khoản của phiếu Traffic chạy qua vòng LLM → AST → Tầng 1–2 (Γ Traffic) → Tầng 3. '
              'Phần này không đọc gold nên có trước khi có nhãn.</p>',
              '<div class="card"><h3>Kết quả mỗi khoản theo cấu hình</h3>',
              legend([(n, s) for _, n, s in GEN_CATS]), svg_segmented(rows, GEN_CATS),
@@ -335,7 +335,7 @@ def section_conformance(conf: Mapping[str, Any]) -> str:
         cells += [_agree_cell(c["pred"].get(cfg)) for cfg in present]
         trows.append(cells)
     return ('<h2>C. Phán quyết từng hồ sơ trên toàn log (TN7)</h2>'
-            f'<p>{conf["cases"]} hồ sơ BPIC2018, giờ {esc(conf["timezone"])}. Mỗi chấm = Cohen\'s kappa giữa phán quyết '
+            f'<p>{conf["cases"]} hồ sơ Traffic, giờ {esc(conf["timezone"])}. Mỗi chấm = Cohen\'s kappa giữa phán quyết '
             '"vi phạm / không" của ràng buộc hệ thống sinh và của gold (1 = trùng hoàn toàn; 0 = như ngẫu nhiên).</p>'
             '<div class="card"><h3>Độ khớp với gold theo khoản</h3>' + legend([(n, s) for _, n, s in series])
             + svg_dots(rows, series)
@@ -365,7 +365,7 @@ def build(result_dir: Path) -> str:
         if "X" in scores["configs"]:
             tiles.append(tile("Đúng — cấu hình X", _pct(scores["configs"]["X"]["overall"]["rate"]),
                               "chỉ khoản luật"))
-    body = ["<h1>Kết quả thực nghiệm NSAI + Graph-RAG — BPIC2018 + 4 Quy định CAP</h1>",
+    body = ["<h1>Kết quả thực nghiệm NSAI + Graph-RAG — Road Traffic Fines</h1>",
             f'<p class="sub">Thư mục {esc(str(result_dir.name))} · tạo lúc {datetime.now():%Y-%m-%d %H:%M}</p>', banner,
             f'<div class="tiles">{"".join(tiles)}</div>', section_generation(preds)]
     if scores:
@@ -375,7 +375,7 @@ def build(result_dir: Path) -> str:
     present = [c for c in CONFIG_ORDER if c in preds]
     body.append(section_verification(result_dir, scores, present, CONFIG_VI, table, esc))
     body.append(section_reliability(scores, CONFIG_VI, table, esc))
-    return (f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Kết quả CAP</title>'
+    return (f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Kết quả Road Traffic Fines</title>'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><style>{CSS}</style></head>'
             f'<body><div class="viz-root"><main>{"".join(body)}</main><div id="tip" role="tooltip"></div></div>'
             f"<script>{JS}</script></body></html>")
@@ -384,7 +384,7 @@ def build(result_dir: Path) -> str:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    p.add_argument("--dir", default=str(PROJECT_ROOT / "results" / "cap"))
+    p.add_argument("--dir", default=str(PROJECT_ROOT / "results" / "traffic_appeals"))
     args = p.parse_args()
     out = Path(args.dir) / "report.html"
     out.write_text(build(Path(args.dir)), encoding="utf-8")

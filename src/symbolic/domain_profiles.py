@@ -1,17 +1,10 @@
-"""
-Hồ sơ miền (domain profile): phần chữ của prompt sinh ràng buộc (real_llm_client.py) và prompt trọng tài
-Tầng 3.1 (verbalizer_roundtrip.py) phụ thuộc vào bộ luật + log.
-
-- BPIC2017_PROFILE: Directive 2008/48/EC + BPIC2017 — chữ GIỐNG HỆT bản trước khi tách profile
-  (tests/test_domain_profiles.py so từng byte với fixture chụp từ code cũ).
-- CAP_PROFILE: 4 Quy định CAP + BPIC2018 — thêm cú pháp extra_conditions và 'date'. Ví dụ few-shot là
-  miền giả định (thư viện), không trùng câu nào trong phiếu CAP.
-
-Prompt chỉ nhận văn bản luật + Γ; không có trường nào cho mô tả gold.
-"""
+"""Prompt profiles for process compliance generation and semantic verification."""
 
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+
+
+from ..datasets import TRAFFIC_DUTY_BEARERS
 
 
 @dataclass(frozen=True)
@@ -37,6 +30,7 @@ class DomainProfile:
     case_noun: str
     # Kiểm D (obligation_gate.py): LLM phân tích nghĩa vụ trước và được trả no_constraint. BPIC2017: tắt.
     abstain_enabled: bool = False
+    duty_bearers: Tuple[str, ...] = ()
 
 
 def _attr_list(attrs: Sequence[Tuple[str, str]], show_types: bool) -> List[str]:
@@ -162,137 +156,28 @@ BPIC2017_PROFILE = DomainProfile(
 )
 
 
-# --------------------------------------------------------------------------- CAP / BPIC2018
-
-CAP_PROFILE_NO_DUTY = DomainProfile(  # CAP không có kiểm D — cấu hình ablation Y-noDuty
-    name="cap-noduty",
-    generator_system=(
-        "You are a formal compliance assistant for public administration workflows. "
-        "Translate the cited clause of the EU Common Agricultural Policy regulations "
-        "(Regulations (EU) No 1306/2013, 1307/2013, 640/2014, 809/2014) "
-        "into a formal DECLARE constraint in JSON format.\n"
-        "The event log records how a public authority processes aid applications; "
-        "one case is one applicant's application for one year.\n"
-        "Allowed DECLARE templates: {templates}\n"
-        "Return valid JSON with keys: article_id, template_name, activation_activity, target_activity, "
-        "activation_attr, activation_op, activation_val, extra_conditions, time_min, time_max, time_unit.\n"
-        "IMPORTANT RULES:\n"
-        "1. Only specify activation_attr, activation_op, activation_val, extra_conditions, or time_max if explicitly stated in the clause; otherwise, you MUST set them to null (extra_conditions to []).\n"
-        "2. Numeric thresholds belong to activation_val as a number with activation_op (e.g. '<=', '>='). "
-        "Case attributes (prefix 'case:') may be used as conditions; Boolean attributes are compared with == true or == false.\n"
-        "3. Durations belong to time_max with the unit stated in the clause, never converted: time_unit 'd' (calendar days), "
-        "'wd' (working days), 'w' (weeks), 'mo' (calendar months), 'h', 'm' or 's' (e.g. 'within two months' -> time_max 2, time_unit 'mo').\n"
-        "4. If several conditions must hold together, put the first in activation_attr/activation_op/activation_val "
-        "and the others in extra_conditions as a list of {\"attr\": ..., \"op\": ..., \"val\": ...}; all conditions are combined with AND. "
-        "Conditions apply to the event that activates the constraint: the activation_activity for Existence, Response and similar "
-        "templates, but the target_activity (the later event) for Precedence, Alternate Precedence, Chain Precedence and Not Precedence. "
-        "A condition on a case attribute with Existence means EVERY case must contain such an event; to say 'cases with property X "
-        "must contain A', use Responded Existence from an activity present in every case to A, with the condition on X.\n"
-        "4b. If the same step is recorded by different activities (e.g. a different document type in different years), "
-        "activation_activity or target_activity may be a group written as {Activity 1 | Activity 2}.\n"
-        "5. A fixed calendar date uses the attribute \"date\" (the calendar date of the event) with a value "
-        "\"year-MM-DD\" (year = the year of the case), \"year+1-MM-DD\" (the following year) or \"YYYY-MM-DD\" (a fixed year). "
-        "A period between two dates is two conditions on \"date\"."
-    ),
-    clause_label="Regulation Clause",
-    show_attribute_types=True,
-    examples=(
-        FewShotExample(
-            clause_id="Example-1",
-            clause_text="Annual membership cards shall be renewed no later than 31 January.",
-            activities=("Renew_Card", "Borrow_Book", "Return_Book"),
-            case_attributes=(("case:year", "String"), ("case:student", "Boolean")),
-            event_attributes=(("time:timestamp", "Timestamp"),),
-            answer={"article_id": "Example-1", "template_name": "Existence",
-                    "activation_activity": "Renew_Card", "target_activity": None,
-                    "activation_attr": "date", "activation_op": "<=", "activation_val": "year-01-31",
-                    "extra_conditions": [], "time_min": None, "time_max": None, "time_unit": None},
-        ),
-        FewShotExample(
-            clause_id="Example-2",
-            clause_text="Where a student member under 18 years of age borrows a rare book, "
-                        "the library shall record a deposit within 2 days.",
-            activities=("Borrow_Rare_Book", "Record_Deposit", "Renew_Card"),
-            case_attributes=(("case:year", "String"), ("case:student", "Boolean"), ("case:age", "Float")),
-            event_attributes=(("time:timestamp", "Timestamp"),),
-            answer={"article_id": "Example-2", "template_name": "Response",
-                    "activation_activity": "Borrow_Rare_Book", "target_activity": "Record_Deposit",
-                    "activation_attr": "case:student", "activation_op": "==", "activation_val": True,
-                    "extra_conditions": [{"attr": "case:age", "op": "<", "val": 18.0}],
-                    "time_min": None, "time_max": 2, "time_unit": "d"},
-        ),
-    ),
-    judge_role="You are a formal semantic compliance judge for public administration process mining.",
-    judge_clause_phrase="EU Common Agricultural Policy regulation clause",
-    judge_context=(
-        "The event log records how a public authority processes aid applications (one case = one applicant's application for one year). "
-        "Statutory obligations are operationalized into concrete workflow steps of the authority's IT system.\n"
-        "A condition on \"date\" refers to the calendar date of the event; \"year\" is the year of the case and \"year+1\" the following year.\n"
-        "- An operational workflow constraint that logically supports, facilitates, or implements the statutory obligation stated in the clause is a legitimate implementation and should be classified as EQUIVALENT.\n"
-        "- Do NOT classify a constraint as BASELESS simply because IT activity names do not appear verbatim in the regulation text.\n"
-        "- STRICTLY classify as BASELESS if and only if:\n"
-        "   1. The clause imposes no obligation that could be observed in the processing of applications (e.g. definitions, empowerments of the Commission, reporting duties of Member States);\n"
-        "   2. The constraint introduces a quantitative threshold, date or deadline that is not stated in the clause;\n"
-        "   3. The claimed rule contradicts the legal text (e.g. it turns a right granted to one party into an obligation imposed on that party)."
-    ),
-    case_noun="application case",
+_DECLARE_INSTRUCTIONS = (
+    "Allowed DECLARE templates: {templates}\n"
+    "Return valid JSON with keys: article_id, template_name, activation_activity, target_activity, "
+    "activation_attr, activation_op, activation_val, extra_conditions, time_min, time_max, time_unit.\n"
+    "IMPORTANT RULES:\n"
+    "1. Only specify activation_attr, activation_op, activation_val, extra_conditions, or time_max if explicitly stated in the clause; otherwise, you MUST set them to null (extra_conditions to []).\n"
+    "2. Numeric thresholds belong to activation_val as a number with activation_op (e.g. '<=', '>='). "
+    "Case attributes (prefix 'case:') may be used as conditions; Boolean attributes are compared with == true or == false.\n"
+    "3. Durations belong to time_max with the unit stated in the clause, never converted: time_unit 'd' (calendar days), "
+    "'wd' (working days), 'w' (weeks), 'mo' (calendar months), 'h', 'm' or 's' (e.g. 'within two months' -> time_max 2, time_unit 'mo').\n"
+    "4. If several conditions must hold together, put the first in activation_attr/activation_op/activation_val "
+    "and the others in extra_conditions as a list of {\"attr\": ..., \"op\": ..., \"val\": ...}; all conditions are combined with AND. "
+    "Conditions apply to the event that activates the constraint: the activation_activity for Existence, Response and similar "
+    "templates, but the target_activity (the later event) for Precedence, Alternate Precedence, Chain Precedence and Not Precedence. "
+    "A condition on a case attribute with Existence means EVERY case must contain such an event; to say 'cases with property X "
+    "must contain A', use Responded Existence from an activity present in every case to A, with the condition on X.\n"
+    "4b. If the same step is recorded by different activities (e.g. a different document type in different years), "
+    "activation_activity or target_activity may be a group written as {Activity 1 | Activity 2}.\n"
+    "5. A fixed calendar date uses the attribute \"date\" (the calendar date of the event) with a value "
+    "\"year-MM-DD\" (year = the year of the case), \"year+1-MM-DD\" (the following year) or \"YYYY-MM-DD\" (a fixed year). "
+    "A period between two dates is two conditions on \"date\"."
 )
-
-
-# --------------------------------------------------------------------------- CAP + kiểm D (cấu hình chính)
-
-_DUTY_RULE = (
-    "\n6. Before the constraint, analyse the obligation in \"obligation_analysis\": "
-    "{\"duty_bearer\": one of [\"member_state_rules_or_systems\", \"commission\", \"paying_agency_case_processing\", "
-    "\"applicant\", \"other\"], \"observable_in_log\": true or false, \"evidence\": a short quote from the clause}. "
-    "Obligations of Member States to adopt rules, to set up or maintain systems, databases or registers, or to report, "
-    "and empowerments of the Commission, are not recorded in individual application cases. "
-    "If observable_in_log is false, return only {\"article_id\": ..., \"obligation_analysis\": {...}, \"no_constraint\": true}.\n"
-    "7. Do not choose an activity only because its name shares a word with the clause."
-)
-_JUDGE_EXTRA = (
-    "\n- Obligations of Member States to adopt rules, to set up or maintain systems, databases or registers are not "
-    "observable in individual application cases; a constraint derived from them is BASELESS.\n"
-    "- A word shared by the clause and an activity name is not by itself evidence that the constraint is EQUIVALENT."
-)
-
-
-def _with_analysis(answer: Mapping[str, Any], duty_bearer: str, evidence: str) -> Dict[str, Any]:
-    head = {"article_id": answer["article_id"],
-            "obligation_analysis": {"duty_bearer": duty_bearer, "observable_in_log": True, "evidence": evidence}}
-    return {**head, **{k: v for k, v in answer.items() if k != "article_id"}}
-
-
-_EX1, _EX2 = CAP_PROFILE_NO_DUTY.examples
-CAP_PROFILE = replace(
-    CAP_PROFILE_NO_DUTY,
-    name="cap",
-    # F-PROMPT (kiểm toán đợt 2): danh sách khoá JSON nhắc cả obligation_analysis / no_constraint của quy tắc 6
-    generator_system=CAP_PROFILE_NO_DUTY.generator_system.replace(
-        "time_min, time_max, time_unit.\n",
-        "time_min, time_max, time_unit, and obligation_analysis (or only article_id, obligation_analysis and "
-        "no_constraint, see rule 6).\n", 1) + _DUTY_RULE,
-    examples=(
-        replace(_EX1, answer=_with_analysis(_EX1.answer, "applicant", "shall be renewed no later than 31 January")),
-        replace(_EX2, answer=_with_analysis(_EX2.answer, "other", "the library shall record a deposit within 2 days")),
-        FewShotExample(
-            clause_id="Example-3",
-            clause_text="Member States shall set up a national register of public libraries and keep it up to date.",
-            activities=("Renew_Card", "Borrow_Book", "Return_Book", "Register_Reader"),
-            case_attributes=(("case:year", "String"), ("case:student", "Boolean")),
-            event_attributes=(("time:timestamp", "Timestamp"),),
-            answer={"article_id": "Example-3",
-                    "obligation_analysis": {"duty_bearer": "member_state_rules_or_systems", "observable_in_log": False,
-                                            "evidence": "Member States shall set up a national register"},
-                    "no_constraint": True},
-        ),
-    ),
-    judge_context=CAP_PROFILE_NO_DUTY.judge_context + _JUDGE_EXTRA,
-    abstain_enabled=True,
-)
-
-# --------------------------------------------------------------------------- CAP + khung chuẩn tắc (cấu hình N)
-# Đăng ký trước B6 (docs/V2_DANG_KY_TRUOC.md): danh mục loại chuẩn tắc đóng; kiểm ở src/symbolic/norm_frame.py.
 
 _NORM_RULE = (
     "\n8. In obligation_analysis also give \"norm_type\": one of [\"action_order\", \"deadline\", \"prohibition\", "
@@ -301,11 +186,10 @@ _NORM_RULE = (
     "in the clause, or null. Norm types:\n"
     "- action_order: a step in processing a case must take place, or must take place before or after another step;\n"
     "- deadline: a step must take place within a period or by a date;\n"
-    "- prohibition: a step must not take place, possibly under conditions (e.g. an aid shall not be paid);\n"
+    "- prohibition: a step must not take place, possibly under conditions (e.g. a prohibited procedural step);\n"
     "- content_requirement: what an application, declaration, document, check or report must contain, cover or identify;\n"
     "- calculation: how an amount, area, rate or reduction is calculated;\n"
-    "- organisational: responsibilities, systems, registers, records, delegation, duties of Member States or of the "
-    "Commission;\n"
+    "- organisational: responsibilities, systems, registers, records, delegation, public bodies' general duties;\n"
     "- penalty: the size or computation of an administrative penalty or reduction;\n"
     "- definition: definitions, scope, or references to other provisions.\n"
     "Only action_order, deadline and prohibition can be expressed as a DECLARE constraint; for every other type set "
@@ -319,53 +203,31 @@ _NORM_RULE = (
 )
 
 
-def _with_norm(answer: Mapping[str, Any], norm_type: str, action: str, deadline: Optional[str]) -> Dict[str, Any]:
-    analysis = {**answer["obligation_analysis"], "norm_type": norm_type, "action": action, "deadline": deadline}
-    return {**answer, "obligation_analysis": analysis}
-
-
-_CEX1, _CEX2, _CEX3 = CAP_PROFILE.examples
-CAP_PROFILE_NORM = replace(
-    CAP_PROFILE,
-    name="cap-norm",
-    generator_system=CAP_PROFILE.generator_system + _NORM_RULE,
-    examples=(
-        replace(_CEX1, answer=_with_norm(_CEX1.answer, "deadline", "Annual membership cards shall be renewed",
-                                         "no later than 31 January")),
-        replace(_CEX2, answer=_with_norm(_CEX2.answer, "deadline", "the library shall record a deposit",
-                                         "within 2 days")),
-        replace(_CEX3, answer=_with_norm(_CEX3.answer, "organisational",
-                                         "Member States shall set up a national register", None)),
-        FewShotExample(
-            clause_id="Example-4",
-            clause_text="The deposit record shall indicate the title of the book and the amount paid.",
-            activities=("Borrow_Rare_Book", "Record_Deposit", "Renew_Card"),
-            case_attributes=(("case:year", "String"), ("case:student", "Boolean")),
-            event_attributes=(("time:timestamp", "Timestamp"),),
-            answer={"article_id": "Example-4",
-                    "obligation_analysis": {"duty_bearer": "other", "observable_in_log": False,
-                                            "evidence": "The deposit record shall indicate the title of the book",
-                                            "norm_type": "content_requirement",
-                                            "action": "The deposit record shall indicate the title of the book and "
-                                                      "the amount paid",
-                                            "deadline": None},
-                    "no_constraint": True},
-        ),
-    ),
+_TRAFFIC_CONTEXT = (
+    "One case is one road traffic fine processed by a local police force in Italy. "
+    "The observation cohort contains complete observed traces within 2007–2008 (Europe/Rome). "
+    "Use the Italian wording of the historical provisions as at 2009-01-01. "
+    "Distinguish dispatch, receipt, issue, and recording dates. A right or an observed pattern alone "
+    "does not impose a duty. Observation ending does not establish case closure."
 )
 
-_EU_SOURCE = ("the EU Common Agricultural Policy regulations (Regulations (EU) No 1306/2013, 1307/2013, 640/2014, "
-              "809/2014)")
-_DE_SOURCE = ("the German national rules implementing the EU Common Agricultural Policy (InVeKoS-Verordnung, "
-              "Direktzahlungen-Durchführungsverordnung). The clause is written in German; referenced EU provisions "
-              "may be quoted in English. The event log comes from Germany")
-
-
-def german_profile(base: DomainProfile) -> DomainProfile:
-    """Tập Đức (docs/V2_DANG_KY_TRUOC.md mục 5.1): chỉ đổi phần MÔ TẢ NGUỒN văn bản; quy tắc, ví dụ, ngữ cảnh giám
-    khảo giữ nguyên. Prompt bộ CAP không đổi (hồ sơ CAP_PROFILE / CAP_PROFILE_NO_DUTY không bị sửa)."""
-    if _EU_SOURCE not in base.generator_system:
-        raise ValueError(f"Hồ sơ {base.name} không có đoạn mô tả nguồn EU để thay.")
-    return replace(base, name=base.name + "-de",
-                   generator_system=base.generator_system.replace(_EU_SOURCE, _DE_SOURCE, 1),
-                   judge_clause_phrase="German national CAP implementing rule clause (in German)")
+_TRAFFIC_SYSTEM = (
+    "Translate the Italian provision into a formal DECLARE constraint in JSON format. " + _TRAFFIC_CONTEXT + "\n"
+    + _DECLARE_INSTRUCTIONS
+    + "\nThis log has no case:year attribute. Use fixed calendar dates only when supported by the text."
+)
+TRAFFIC_PROFILE_NO_DUTY = DomainProfile(
+    name="traffic-noduty", generator_system=_TRAFFIC_SYSTEM,
+    show_attribute_types=True, judge_role="You are a formal semantic compliance judge for public administration process mining.",
+    examples=(), clause_label="Italian traffic law provision", judge_clause_phrase="Italian traffic law provision",
+    judge_context=_TRAFFIC_CONTEXT + " Evaluate the actor, action, conditions, temporal units and log evidence.",
+    case_noun="traffic fine case",
+)
+TRAFFIC_PROFILE = replace(
+    TRAFFIC_PROFILE_NO_DUTY, name="traffic", abstain_enabled=True, duty_bearers=TRAFFIC_DUTY_BEARERS,
+    examples=(), generator_system=_TRAFFIC_SYSTEM + "\nInclude obligation_analysis with duty_bearer (one of "
+    + ", ".join(TRAFFIC_DUTY_BEARERS) + "), observable_in_log (boolean) and evidence (verbatim Italian quote). "
+    "For an unobservable obligation return only article_id, obligation_analysis and no_constraint: true.",
+)
+TRAFFIC_PROFILE_NORM = replace(TRAFFIC_PROFILE, name="traffic-norm",
+                               generator_system=TRAFFIC_PROFILE.generator_system + _NORM_RULE)

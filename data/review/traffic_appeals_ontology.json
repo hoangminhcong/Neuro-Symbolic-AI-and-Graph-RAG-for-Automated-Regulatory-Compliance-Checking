@@ -1,0 +1,97 @@
+{
+  "dataset": "traffic_appeals",
+  "status": "approved",
+  "approved_by": "HMC",
+  "approved_at": "8/12/2026",
+  "sources": [
+    "data/interim/traffic_appeals_events.parquet and traffic_appeals_cases.parquet contain every recorded event of the 322 traces selected by the presence of 'Insert Date Appeal to Prefecture', with all local dates in 2007–2008 (Europe/Rome). All timestamps are recorded at 00:00 Europe/Rome (day-level precision only). The 2,062 events are the sole source of the counts below.",
+    "data/processed/traffic_appeals_process_profile.json and gamma_traffic_appeals.json describe the observed activities and attributes of this cohort. The selection event is present by construction.",
+    "data/processed/traffic_chunks.json contains the Italian text of all 53 provisions parsed from the ten Normattiva HTML files in data/raw/traffic/sources, historical snapshot 2009-01-01. The draft terminology was adapted from data/review/traffic_ontology.json and checked against this corpus."
+  ],
+  "confidence_scale": {
+    "high": "The log corroborates the recorded action and the corpus explicitly describes a closely corresponding action. The rating concerns only the meaning stated here.",
+    "medium": "The recorded step is identifiable, but the legal wording describes a related act, a possible route or only one outcome. A reviewer must assess the difference for each use.",
+    "low": "The event is observed, but the available evidence does not identify a sufficiently specific legal counterpart. An empty term list leaves the activity available in Γ without proposing a lexical MAPS_TO link."
+  },
+  "doctypes": {
+    "Add penalty": {
+      "meaning": "A penalty amount is recorded against an existing fine. The legal basis and calculation of that amount are unknown.",
+      "confidence": "low",
+      "basis": "All 320 entries have an amount and fall 60 local calendar days after Insert Fine Notification. In 270 of 320 cases, Insert Date Appeal to Prefecture occurs before Add penalty, so the no-appeal condition of CDS:Art203(3) ('non sia stato proposto ricorso') does not hold for most cases. The penalty-to-fine ratio ranges between 1.99 and 2.06, close to the 'doppio del minimo edittale' in CDS:Art204(1), but the timing (60 days after notification, before any prefectural decision) does not match. L689:Art27(p6) describes an increase per semester. The log gives no calculation or legal basis for this entry.",
+      "legal_terms_it": []
+    },
+    "Appeal to Judge": {
+      "meaning": "A judicial appeal is recorded. The label leaves the court, filing date and outcome unspecified.",
+      "confidence": "low",
+      "basis": "Eight cases record this step as well as the prefectural appeal date. CDS:Art203(1) names the prefect as recipient. The 53 provisions contain no terms for giudice, opposizione, or CDS:Art204-bis/205 and do not describe the filing of a judicial appeal. A match on ricorso alone would mix the two procedures.",
+      "legal_terms_it": []
+    },
+    "Create Fine": {
+      "meaning": "The enforcement office opens the fine record with details of the infringement. Its timestamp records the creation date of the log record at day-level precision.",
+      "confidence": "medium",
+      "basis": "Create Fine is the first event in all 322 traces. Each entry has article, amount, vehicleClass and points. All 322 cases proceed to Send Fine and 320 to Insert Fine Notification, indicating the deferred-notification route of CDS:Art201(1), whereas CDS:Art200(2) ('redatto verbale') explicitly describes drawing up the verbale upon immediate roadside contestation. The entry records creation of the administrative file and supplies no independent date of detection (accertamento) or roadside contestation, so the legal term covers a related act rather than an exact counterpart.",
+      "legal_terms_it": [
+        "redatto verbale"
+      ]
+    },
+    "Insert Date Appeal to Prefecture": {
+      "meaning": "The office records a date associated with an appeal to the prefect. The date may refer to filing, receipt or data entry.",
+      "confidence": "medium",
+      "basis": "Presence in all 322 cases follows from the selection criterion. A later Send Appeal to Prefecture is observed in 319 of them. In this cohort, 41 of 320 appeal dates fall more than 60 days after Insert Fine Notification, and 22 of 319 Send Appeal to Prefecture events fall more than 60 days after the appeal date. CDS:Art203(1) identifies the appeal and CDS:Art203(2) distinguishes deposit from receipt (and receipt of files forwarded by the prefect under CDS:Art203(1-bis)). The entry has no field identifying which of these dates it represents.",
+      "legal_terms_it": [
+        "proporre ricorso al prefetto",
+        "deposito o dal ricevimento del ricorso"
+      ]
+    },
+    "Insert Fine Notification": {
+      "meaning": "The office enters notification details for a fine already sent. The timestamp records the notification entry date at day-level precision.",
+      "confidence": "medium",
+      "basis": "All 320 entries have notificationType and follow a separate Send Fine in the same trace. CDS:Art201(1), CDS:Art201(2-bis), and CDS:Art201(5-bis) refer to notification of the verbale (with CDS:Art201(5-bis) addressing vehicles registered to institutional public bodies). Legal effectiveness and the date of actual service need separate evidence.",
+      "legal_terms_it": [
+        "notificazione del verbale",
+        "notifica del verbale"
+      ]
+    },
+    "Notify Result Appeal to Offender": {
+      "meaning": "The office records notifying the offender of an appeal result. The entry does not confirm delivery or explicitly name the decision.",
+      "confidence": "medium",
+      "basis": "Each of the 44 notices follows Receive Result Appeal from Prefecture, and subsequent events lean strongly toward the injunction branch (33 proceed to Payment, 8 to Appeal to Judge, 2 to Add penalty, 1 ends). CDS:Art204(1) and CDS:Art204(2) cover notification of an ordinanza-ingiunzione to the offender. Dismissal-notice wording ('ne dà notizia ai ricorrenti') is excluded because dismissal cases rarely reach this step. Confidence remains medium because the statute assigns injunction notification to the prefect's order rather than an office notice, and the log does not confirm delivery.",
+      "legal_terms_it": [
+        "notificata all'autore della violazione",
+        "ordinanza-ingiunzione di pagamento della sanzione amministrativa pecuniaria deve essere notificata"
+      ]
+    },
+    "Payment": {
+      "meaning": "A payment transaction is recorded against the fine. A case can contain multiple payments.",
+      "confidence": "high",
+      "basis": "All 40 transactions in 39 cases carry paymentAmount and totalPaymentAmount. In this cohort, 35 of 39 cases pay after appeal result notification, matching payment of an ordered sum under CDS:Art204(2), whereas only 2 of 39 pay before Add penalty and within 60 days; reduced-payment terms from CDS:Art202(1) ('ammesso a pagare', 'pagamento in misura ridotta') are therefore excluded. CDS:Art202(2) describes general payment of the sum due. No case has a total payment equal to the exact fine or penalty amount, so a transaction alone establishes neither full settlement nor the applicable payment route; the high rating applies only to the stated meaning of a recorded payment transaction.",
+      "legal_terms_it": [
+        "corrispondere la somma dovuta",
+        "pagamento della somma ingiunta"
+      ]
+    },
+    "Receive Result Appeal from Prefecture": {
+      "meaning": "The office records receiving an appeal result from the prefecture. The timestamp records the receipt date at day-level precision.",
+      "confidence": "low",
+      "basis": "Of 45 receipts, 43 follow a recorded Send Appeal to Prefecture. Log trajectories lean strongly toward the injunction branch (42 proceed to Notify Result Appeal to Offender, 2 to Add penalty, 1 to Payment; after Notify Result, 33 go to Payment and 8 to Appeal to Judge). Empirically, 252 of 254 cases with dismissal='#' at Send Appeal have no subsequent Receive, Payment or Appeal to Judge, whereas 41 of 43 Receive cases following Send Appeal have dismissal='NIL' (observed correlation only, without an external code definition). The candidate clause in CDS:Art204(1) ('comunicandola integralmente all'ufficio o comando') describes communicating an archiviazione (upholding the appeal / dismissing the fine) to the enforcement office, which mismatches the injunction-heavy cohort behavior. The receipt event supplies neither the outcome nor the decision date.",
+      "legal_terms_it": []
+    },
+    "Send Appeal to Prefecture": {
+      "meaning": "The office records forwarding the appeal file to the prefecture. The timestamp records the dispatch date at day-level precision.",
+      "confidence": "high",
+      "basis": "All 319 dispatches follow the appeal date entry in the same case. CDS:Art203(2) describes the office forwarding documents to the prefect. CDS:Art203(1-bis) also describes a transfer in the opposite direction. Only the outgoing wording is included here.",
+      "legal_terms_it": [
+        "trasmettere gli atti al prefetto"
+      ]
+    },
+    "Send Fine": {
+      "meaning": "The office records sending the fine notice. The delivery channel and date of service require separate evidence.",
+      "confidence": "medium",
+      "basis": "All 322 dispatches carry expense, consistent with CDS:Art201(4) assigning ascertainment and notification expenses to the liable party. Of these, 320 are followed by Insert Fine Notification in the same trace. CDS:Art201(3) includes postal service among the permitted notification methods. The dispatch event has no delivery-channel field, so the proposed term covers only the postal route.",
+      "legal_terms_it": [
+        "notificazioni a mezzo del servizio postale"
+      ]
+    }
+  },
+  "relations": []
+}

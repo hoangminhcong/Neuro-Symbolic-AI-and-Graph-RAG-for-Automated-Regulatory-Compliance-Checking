@@ -14,17 +14,14 @@ from typing import Callable, List, Tuple
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 REQUIRED_PACKAGES = ["pandas", "pyarrow", "pydantic", "pm4py", "rank_bm25", "fitz", "neo4j", "dotenv", "openai"]
-# Bộ chính: BPIC2018 + 4 Quy định CAP (Phần C của runbook)
-CAP_DATA_FILES = [
-    "data/interim/bpic2018_events.parquet",
-    "data/interim/bpic2018_cases.parquet",
-    "data/processed/cap_chunks.json",
-    "data/processed/cap_legal_graph.json",
-    "data/processed/bpic2018_process_graph.json",
-    "data/processed/gamma_bpic2018.json",
+DATA_FILES = [
+    "data/interim/traffic_appeals_events.parquet",
+    "data/interim/traffic_appeals_cases.parquet",
+    "data/processed/traffic_chunks.json",
+    "data/processed/traffic_legal_graph.json",
+    "data/processed/traffic_appeals_process_graph.json",
+    "data/processed/gamma_traffic_appeals.json",
 ]
-# 2026-11-21: dữ liệu BPIC2017 đã chuyển ra kho lưu → chỉ kiểm dữ liệu của bộ chính
-DATA_FILES = CAP_DATA_FILES
 
 
 def check_python() -> Tuple[bool, str]:

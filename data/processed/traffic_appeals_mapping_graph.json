@@ -1,0 +1,304 @@
+{
+ "nodes": [
+  {
+   "id": "Doc:Add penalty",
+   "label": "DocumentType",
+   "props": {
+    "name": "Add penalty",
+    "meaning": "A penalty amount is recorded against an existing fine. The legal basis and calculation of that amount are unknown.",
+    "confidence": "low"
+   }
+  },
+  {
+   "id": "Doc:Appeal to Judge",
+   "label": "DocumentType",
+   "props": {
+    "name": "Appeal to Judge",
+    "meaning": "A judicial appeal is recorded. The label leaves the court, filing date and outcome unspecified.",
+    "confidence": "low"
+   }
+  },
+  {
+   "id": "Doc:Create Fine",
+   "label": "DocumentType",
+   "props": {
+    "name": "Create Fine",
+    "meaning": "The enforcement office opens the fine record with details of the infringement. Its timestamp records the creation date of the log record at day-level precision.",
+    "confidence": "medium"
+   }
+  },
+  {
+   "id": "Doc:Insert Date Appeal to Prefecture",
+   "label": "DocumentType",
+   "props": {
+    "name": "Insert Date Appeal to Prefecture",
+    "meaning": "The office records a date associated with an appeal to the prefect. The date may refer to filing, receipt or data entry.",
+    "confidence": "medium"
+   }
+  },
+  {
+   "id": "Doc:Insert Fine Notification",
+   "label": "DocumentType",
+   "props": {
+    "name": "Insert Fine Notification",
+    "meaning": "The office enters notification details for a fine already sent. The timestamp records the notification entry date at day-level precision.",
+    "confidence": "medium"
+   }
+  },
+  {
+   "id": "Doc:Notify Result Appeal to Offender",
+   "label": "DocumentType",
+   "props": {
+    "name": "Notify Result Appeal to Offender",
+    "meaning": "The office records notifying the offender of an appeal result. The entry does not confirm delivery or explicitly name the decision.",
+    "confidence": "medium"
+   }
+  },
+  {
+   "id": "Doc:Payment",
+   "label": "DocumentType",
+   "props": {
+    "name": "Payment",
+    "meaning": "A payment transaction is recorded against the fine. A case can contain multiple payments.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "Doc:Receive Result Appeal from Prefecture",
+   "label": "DocumentType",
+   "props": {
+    "name": "Receive Result Appeal from Prefecture",
+    "meaning": "The office records receiving an appeal result from the prefecture. The timestamp records the receipt date at day-level precision.",
+    "confidence": "low"
+   }
+  },
+  {
+   "id": "Doc:Send Appeal to Prefecture",
+   "label": "DocumentType",
+   "props": {
+    "name": "Send Appeal to Prefecture",
+    "meaning": "The office records forwarding the appeal file to the prefecture. The timestamp records the dispatch date at day-level precision.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "Doc:Send Fine",
+   "label": "DocumentType",
+   "props": {
+    "name": "Send Fine",
+    "meaning": "The office records sending the fine notice. The delivery channel and date of service require separate evidence.",
+    "confidence": "medium"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "source": "Act:Add penalty",
+   "target": "Doc:Add penalty",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Appeal to Judge",
+   "target": "Doc:Appeal to Judge",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Create Fine",
+   "target": "Doc:Create Fine",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Insert Date Appeal to Prefecture",
+   "target": "Doc:Insert Date Appeal to Prefecture",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Insert Fine Notification",
+   "target": "Doc:Insert Fine Notification",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Notify Result Appeal to Offender",
+   "target": "Doc:Notify Result Appeal to Offender",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Payment",
+   "target": "Doc:Payment",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Receive Result Appeal from Prefecture",
+   "target": "Doc:Receive Result Appeal from Prefecture",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Send Appeal to Prefecture",
+   "target": "Doc:Send Appeal to Prefecture",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "Act:Send Fine",
+   "target": "Doc:Send Fine",
+   "type": "OF_DOCTYPE",
+   "props": {}
+  },
+  {
+   "source": "CDS:Art200(2)",
+   "target": "Doc:Create Fine",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "redatto verbale"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art201(1)",
+   "target": "Doc:Insert Fine Notification",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "notificazione del verbale"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art201(2-bis)",
+   "target": "Doc:Insert Fine Notification",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "notifica del verbale"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art201(3)",
+   "target": "Doc:Send Fine",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "notificazioni a mezzo del servizio postale"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art201(5-bis)",
+   "target": "Doc:Insert Fine Notification",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "notifica del verbale"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art202(2)",
+   "target": "Doc:Payment",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "corrispondere la somma dovuta"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art203(1)",
+   "target": "Doc:Insert Date Appeal to Prefecture",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "proporre ricorso al prefetto"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art203(2)",
+   "target": "Doc:Insert Date Appeal to Prefecture",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "deposito o dal ricevimento del ricorso"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art203(2)",
+   "target": "Doc:Send Appeal to Prefecture",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "trasmettere gli atti al prefetto"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art204(1)",
+   "target": "Doc:Notify Result Appeal to Offender",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "notificata all'autore della violazione"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art204(2)",
+   "target": "Doc:Notify Result Appeal to Offender",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "ordinanza-ingiunzione di pagamento della sanzione amministrativa pecuniaria deve essere notificata"
+    ]
+   }
+  },
+  {
+   "source": "CDS:Art204(2)",
+   "target": "Doc:Payment",
+   "type": "MAPS_TO",
+   "props": {
+    "approved_by": "HMC",
+    "terms": [
+     "pagamento della somma ingiunta"
+    ]
+   }
+  }
+ ],
+ "meta": {
+  "ontology_approved_by": "HMC",
+  "ontology_approved_at": "8/12/2026",
+  "provisions_with_text": 53,
+  "provisions_mapped": 10,
+  "maps_to_per_doctype": {
+   "Doc:Create Fine": 1,
+   "Doc:Insert Date Appeal to Prefecture": 2,
+   "Doc:Insert Fine Notification": 3,
+   "Doc:Notify Result Appeal to Offender": 2,
+   "Doc:Payment": 2,
+   "Doc:Send Appeal to Prefecture": 1,
+   "Doc:Send Fine": 1
+  },
+  "unmapped_activities": []
+ }
+}

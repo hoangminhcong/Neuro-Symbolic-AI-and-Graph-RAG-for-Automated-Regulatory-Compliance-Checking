@@ -1,7 +1,7 @@
 """
 v2: xuất luật đã kiểm chứng của một cấu hình vào KG (src/kg/constraint_export.py).
 
-Chạy:  python scripts/export_verified_constraints.py --pred-dir results/cap_cerebras --config Z
+Chạy:  python scripts/export_verified_constraints.py --pred-dir results/traffic_appeals --config Z
 Đọc:   <pred-dir>/predictions_<config>.json      Ghi: <pred-dir>/verified_constraints_<config>.json
 Không gọi API. Nạp vào Neo4j cùng các tầng khác nếu cần trình bày (id node khớp tầng Pháp lý và Tiến trình).
 """

@@ -1,5 +1,5 @@
 """
-Chấm điểm TN5–TN8 bộ CAP: so dự đoán của hệ thống (mỗi khoản luật một kết quả) với gold đã duyệt.
+Chấm điểm TN5–TN8: so dự đoán của hệ thống (mỗi khoản luật một kết quả) với gold đã duyệt.
 
 Dự đoán của một khoản (`outcome`): RULE (có AST), BASELESS (hệ thống kết luận khoản không có ràng buộc kiểm được),
 FAILED (hết số vòng tự sửa, không có kết quả).

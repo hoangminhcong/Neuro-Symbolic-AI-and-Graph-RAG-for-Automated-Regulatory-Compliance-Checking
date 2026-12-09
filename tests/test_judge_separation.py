@@ -37,10 +37,10 @@ class Recorder:
 def _run(judge=None):
     from src.evaluation.real_llm_client import run_single_rule_with_real_llm
     from src.neural.graph_context import clause_only_chunk
-    from src.symbolic.domain_profiles import CAP_PROFILE_NO_DUTY
+    from src.symbolic.domain_profiles import TRAFFIC_PROFILE_NO_DUTY
     gen = Recorder("gen")
     res = run_single_rule_with_real_llm({"rule_id": "t"}, clause_only_chunk(CLAUSE), GAMMA, gen,
-                                        profile=CAP_PROFILE_NO_DUTY, **({"judge_llm": judge} if judge else {}))
+                                        profile=TRAFFIC_PROFILE_NO_DUTY, **({"judge_llm": judge} if judge else {}))
     return res, gen
 
 

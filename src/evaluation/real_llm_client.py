@@ -8,7 +8,7 @@ Thiết kế bám sát Mục 4.1.2 của bài OCL2026 (OVAS):
   để tái lập thực nghiệm 100% và không tốn quota API khi chạy lại.
 - Lưu toàn bộ lịch sử sai–sửa (`trajectory`) qua Tầng 1, Tầng 2 và Tầng 3 (Entity Matcher + Roundtrip) để đưa vào bài báo.
 - Kiểm rỗng trên log (B) và phân tích nghĩa vụ (D) CHỈ chạy khi được bật (tham số `grounding`,
-  `profile.abstain_enabled` — bộ CAP). Trước 2026-11-09 vòng lặp này KHÔNG có kiểm rỗng dù docstring cũ ghi
+  `profile.abstain_enabled`). Trước 2026-11-09 vòng lặp này KHÔNG có kiểm rỗng dù docstring cũ ghi
   'Tầng 3 (Roundtrip & Vacuity)'.
 - TUYỆT ĐỐI KHÔNG chứa bất kỳ câu mớm bẫy viết cứng (`phi_auditor_claims`) hay gợi ý đáp án nào:
   Chỉ truyền duy nhất 2 thông tin nguyên bản là Văn bản luật thô (`retrieved_chunk['text']`) và Lược đồ quy trình (`process_schema`).
@@ -22,6 +22,7 @@ import re
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple, Union
+from urllib.parse import urlsplit
 
 try:
     from dotenv import load_dotenv
@@ -41,6 +42,7 @@ from src.symbolic.process_checks import ProcessV2, activity_notes, event_attribu
 
 ALLOWED_DECLARE_TEMPLATES = UNARY_TEMPLATES | BINARY_TEMPLATES
 KNOWN_KEY_VARS = ("GROQ_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "API_KEY")
+GROQ_KEY_VARS = ("GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3")
 # Máy chủ có key riêng: CHỈ nhận biến của chính nó, để không bao giờ gửi key nhà cung cấp khác ra ngoài.
 PROVIDER_KEY_VARS = {"api.cerebras.ai": ("CEREBRAS_API_KEY",)}
 RATE_LIMIT_FALLBACK_STEP_S = 10.0  # 429 không kèm thời gian chờ: 10, 20, ..., 60 s (token bucket hồi dần)
@@ -74,6 +76,53 @@ class LLMCallError(RuntimeError):
 class TruncatedResponseError(LLMCallError):
     """Câu trả lời bị cắt vì chạm max_completion_tokens (finish_reason = 'length') — lỗi NGÂN SÁCH của lần gọi, không
     phải câu trả lời của mô hình: không cache, không thử lại cùng tham số (sẽ bị cắt y như vậy)."""
+
+class GroqAuthenticationError(LLMCallError):
+    """Groq từ chối tất cả key đã cấu hình cho lần chạy."""
+
+
+class GroqDailyQuotaError(LLMCallError):
+    """Groq hết hạn mức ngày (TPD/RPD) ở tất cả key đã cấu hình cho lần chạy."""
+
+
+def is_daily_quota_error(exc: Exception) -> bool:
+    """Phân biệt 429 hết hạn mức NGÀY (TPD/RPD — đổi key ngay) với 429 quá tốc độ PHÚT (TPM/RPM — chờ rồi thử lại)."""
+    err_str = str(exc).lower()
+    is_429 = getattr(exc, "status_code", None) == 429 or "429" in err_str or "rate limit" in err_str
+    if not is_429:
+        return False
+    return any(tok in err_str for tok in ("tokens per day", "requests per day", "(tpd)", "(rpd)"))
+
+
+def _extra_groq_key_vars() -> Tuple[str, ...]:
+    """Tìm thêm các biến GROQ_API_KEY_4, GROQ_API_KEY_5, ... trong môi trường và .env theo thứ tự số."""
+    found: Dict[int, str] = {}
+    pattern = re.compile(r"^GROQ_API_KEY_(\d+)$")
+
+    def _collect(name: str) -> None:
+        m = pattern.fullmatch(name)
+        if m and int(m.group(1)) >= 4:
+            found[int(m.group(1))] = name
+
+    for env_name, val in os.environ.items():
+        if val and val.strip():
+            _collect(env_name)
+    for env_file in (PROJECT_ROOT / ".env", Path.home() / ".env"):
+        if not env_file.exists():
+            continue
+        try:
+            lines = env_file.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            s = line.strip()
+            if not s or s.startswith("#") or "=" not in s:
+                continue
+            name, val = s.split("=", 1)
+            if val.strip().strip('"').strip("'"):
+                _collect(name.strip().removeprefix("export ").strip())
+    return tuple(found[i] for i in sorted(found))
+
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -154,8 +203,30 @@ class RealLLMClient:
         min_interval: float = 0.0,
         key_var: Optional[str] = None,
         max_completion_tokens: Optional[int] = None,
+        rotate_keys: Optional[bool] = None,
     ) -> None:
-        resolved_key = _resolve_api_key(api_key, base_url, key_var)
+        endpoint = urlsplit(base_url)
+        groq_keys: Dict[str, str] = {}
+        if not api_key and key_var is None and endpoint.scheme == "https" and endpoint.hostname == "api.groq.com":
+            for name in (*GROQ_KEY_VARS, *_extra_groq_key_vars()):
+                value = _resolve_api_key(base_url=base_url, key_var=name)
+                if value and value not in groq_keys.values():
+                    groq_keys[name] = value
+
+        self._groq_pool: List[Tuple[str, str]] = list(groq_keys.items())
+        self._groq_idx: int = 0
+        self._active_groq_key, resolved_key = self._groq_pool[0] if self._groq_pool else (None, None)
+        if rotate_keys is None:
+            self._groq_rotate = (
+                len(self._groq_pool) > 1
+                and os.environ.get("GROQ_ROTATE_KEYS", "").strip().lower() in ("1", "true", "yes")
+            )
+        else:
+            self._groq_rotate = bool(rotate_keys) and len(self._groq_pool) > 1
+        self._groq_auth_error: Optional[str] = None
+        self._groq_quota_error: Optional[str] = None
+        if resolved_key is None:
+            resolved_key = _resolve_api_key(api_key, base_url, key_var)
         if not resolved_key:
             raise ValueError(f"Missing API key for {base_url}! "
                              f"Please set {' / '.join(key_vars_for(base_url, key_var))} in .env.")
@@ -230,10 +301,58 @@ class RealLLMClient:
         self._last_request_at = time.monotonic()
 
     def _create(self, **kwargs: Any) -> Any:
-        self._throttle()
+        if self._groq_auth_error:
+            raise GroqAuthenticationError(self._groq_auth_error)
+        if self._groq_quota_error:
+            raise GroqDailyQuotaError(self._groq_quota_error)
         if self.max_completion_tokens:
             kwargs.setdefault("max_completion_tokens", self.max_completion_tokens)
-        response = self.client.chat.completions.create(**kwargs)
+        tpm_rotations = 0
+        while True:
+            self._throttle()
+            try:
+                response = self.client.chat.completions.create(**kwargs)
+                break
+            except Exception as exc:
+                if self._active_groq_key is None:
+                    raise
+                is_auth = getattr(exc, "status_code", None) == 401
+                is_daily = is_daily_quota_error(exc)
+                err_str = str(exc).lower()
+                is_429 = getattr(exc, "status_code", None) == 429 or "429" in err_str or "rate limit" in err_str
+                if is_auth or is_daily:
+                    rejected = self._active_groq_key
+                    if self._groq_pool:
+                        self._groq_pool.pop(self._groq_idx)
+                    if not self._groq_pool:
+                        self._active_groq_key = None
+                        if is_auth:
+                            self._groq_auth_error = f"Groq từ chối {rejected} (401); đã hết key dự phòng."
+                            raise GroqAuthenticationError(self._groq_auth_error) from None
+                        self._groq_quota_error = (
+                            f"Groq hết hạn mức ngày ở {rejected} (429 TPD/RPD); đã hết key dự phòng."
+                        )
+                        raise GroqDailyQuotaError(self._groq_quota_error) from None
+                    self._groq_idx %= len(self._groq_pool)
+                    next_name, next_key = self._groq_pool[self._groq_idx]
+                    self.client.api_key = next_key
+                    self._active_groq_key = next_name
+                    reason = "từ chối (401)" if is_auth else "hết hạn mức ngày (429 TPD/RPD)"
+                    sys.stderr.write(f"Groq {reason} ở {rejected}; chuyển sang {next_name} (còn {len(self._groq_pool)} key).\n")
+                    continue
+                if self._groq_rotate and is_429 and len(self._groq_pool) > 1 and tpm_rotations < len(self._groq_pool) - 1:
+                    tpm_rotations += 1
+                    self._groq_idx = (self._groq_idx + 1) % len(self._groq_pool)
+                    next_name, next_key = self._groq_pool[self._groq_idx]
+                    self.client.api_key = next_key
+                    self._active_groq_key = next_name
+                    continue
+                raise
+        if self._groq_rotate and len(self._groq_pool) > 1:
+            self._groq_idx = (self._groq_idx + 1) % len(self._groq_pool)
+            next_name, next_key = self._groq_pool[self._groq_idx]
+            self.client.api_key = next_key
+            self._active_groq_key = next_name
         if self.max_completion_tokens and getattr(response.choices[0], "finish_reason", None) == "length":
             raise TruncatedResponseError(f"Câu trả lời bị cắt ở max_completion_tokens={self.max_completion_tokens} — "
                                          "tăng --max-tokens (prompt + giới hạn phải dưới hạn mức token / phút).")
@@ -291,8 +410,8 @@ class RealLLMClient:
                     content = (response.choices[0].message.content or "{}").strip()
                     last_err = None
                     break
-                except TruncatedResponseError:
-                    raise  # bị cắt do ngân sách: thử lại cùng tham số cho kết quả y hệt → báo ngay, không cache
+                except (TruncatedResponseError, GroqAuthenticationError, GroqDailyQuotaError):
+                    raise
                 except Exception as exc:
                     last_err = exc
                     err_str = str(exc).lower()
@@ -312,6 +431,8 @@ class RealLLMClient:
                                 content = "{}"
                             last_err = None
                             break
+                        except (GroqAuthenticationError, GroqDailyQuotaError):
+                            raise
                         except Exception as fb_exc:
                             last_err = fb_exc
                             break
@@ -320,8 +441,8 @@ class RealLLMClient:
                     else:
                         time.sleep(1.0)
             if last_err is None:
-                # Tránh gọi dồn dập vượt TPM (Tokens Per Minute)
-                time.sleep(1.2)
+                # Tránh gọi dồn dập vượt TPM (khi xoay vòng >= 4 key thì mỗi key tự giãn cách rồi)
+                time.sleep(0.1 if (self._groq_rotate and len(self._groq_pool) >= 4) else 1.2)
                 break
         if last_err is not None:
             # F-CACHE (kiểm toán 2026-11-09): trước đây trả '{}' VÀ ghi vào cache → lỗi mạng / hết hạn mức bị tính
@@ -465,7 +586,7 @@ def run_single_rule_with_real_llm(
 
     for attempt in range(1, max_retry + 1):
         raw_output = llm.chat_json(messages, temperature=0.0)
-        decision = assess_obligation(raw_output) if profile.abstain_enabled else None
+        decision = assess_obligation(raw_output, profile.duty_bearers) if profile.abstain_enabled else None
         if decision is not None:
             if decision.error:
                 _retry(messages, trajectory, attempt, raw_output, "FAILED_OBLIGATION_ANALYSIS", decision.error,
@@ -528,7 +649,7 @@ def run_single_rule_with_real_llm(
 
         ground = None
         if grounding is not None:
-            # Tập Đức: khoản có 'years' → chỉ hồ sơ của các năm đó (bộ CAP: không có 'years', như cũ)
+            # Khoản có 'years' chỉ áp cho hồ sơ của các năm đó.
             years = retrieved_chunk.get("years")
             n_cases = grounding.cases_in(years) if years else grounding.num_cases
             ground = grounding_record(grounding.witness_cases(ast_dict, years=years) if years

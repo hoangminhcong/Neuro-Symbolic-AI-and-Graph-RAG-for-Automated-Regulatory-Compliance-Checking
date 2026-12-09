@@ -3,7 +3,6 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, Optional, Union
 import pandas as pd
-import pm4py
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -33,6 +32,8 @@ def load_bpic2017_dataframe(
         raise FileNotFoundError(f"Không tìm thấy file XES tại: {xes_path}")
 
     print(f"Đang đọc file XES bằng pm4py: {xes_path} ...")
+    import pm4py
+
     df = pm4py.read_xes(str(xes_path))
 
     if parquet_cache_path is not None:
@@ -97,6 +98,8 @@ def extract_bpic2017_schema(
             event_attributes[col] = {"type": mapped_type, "samples": samples}
 
     # 4. Khám phá các cặp sự kiện nối tiếp phổ biến (Directly-Follows Graph)
+    import pm4py
+
     dfg, start_acts, end_acts = pm4py.discover_dfg(df)
     # Chỉ giữ lại các cặp chuyển trạng thái xuất hiện >= 500 lần để lọc nhiễu
     frequent_transitions = [

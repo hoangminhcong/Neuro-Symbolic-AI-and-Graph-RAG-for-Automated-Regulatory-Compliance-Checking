@@ -20,7 +20,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 import src.evaluation.real_llm_client as rlc  # noqa: E402
 from src.evaluation.cap_notation import NotationError, notation_to_ast  # noqa: E402
-from src.symbolic.domain_profiles import CAP_PROFILE  # noqa: E402
+from src.symbolic.domain_profiles import TRAFFIC_PROFILE  # noqa: E402
 from src.symbolic.verbalizer_roundtrip import (  # noqa: E402
     JudgeOutputError,
     check_roundtrip_fidelity,
@@ -121,14 +121,14 @@ class TestJudgeFailureHandling(unittest.TestCase):
         for reply in ("{}", '{"verdict": "OK"}', '{"diagnostic_feedback": "x"}'):
             with self.subTest(reply=reply), self.assertRaises(JudgeOutputError):
                 check_roundtrip_fidelity(self.AST, self.CHUNK, SimpleNamespace(chat_json=lambda *a, r=reply, **k: r),
-                                         profile=CAP_PROFILE)
+                                         profile=TRAFFIC_PROFILE)
 
     def test_valid_verdicts_still_work(self) -> None:
         ok, _ = check_roundtrip_fidelity(self.AST, self.CHUNK, SimpleNamespace(
-            chat_json=lambda *a, **k: '{"verdict": "EQUIVALENT"}'), profile=CAP_PROFILE)
+            chat_json=lambda *a, **k: '{"verdict": "EQUIVALENT"}'), profile=TRAFFIC_PROFILE)
         self.assertTrue(ok)
         ok, msg = check_roundtrip_fidelity(self.AST, self.CHUNK, SimpleNamespace(
-            chat_json=lambda *a, **k: {"verdict": "BASELESS", "diagnostic_feedback": "d"}), profile=CAP_PROFILE)
+            chat_json=lambda *a, **k: {"verdict": "BASELESS", "diagnostic_feedback": "d"}), profile=TRAFFIC_PROFILE)
         self.assertFalse(ok)
         self.assertIn("BASELESS", msg)
 

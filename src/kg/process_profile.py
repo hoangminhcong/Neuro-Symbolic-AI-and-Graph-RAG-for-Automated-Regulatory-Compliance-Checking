@@ -1,15 +1,15 @@
 """
-v2 — hồ sơ tầng Tiến trình (docs/V2_DANG_KY_TRUOC.md mục 4, thành phần 1, 3, 4, 5, 11).
+Hồ sơ tầng tiến trình của từng cohort.
 
 Làm giàu "KG thay UML" bằng những gì log ghi được mà Γ v1 bỏ qua, tất định, không dùng LLM:
-  - năm hoạt động của từng activity (log BPIC2018 đổi loại giấy tờ theo năm);
+  - năm hoạt động của từng activity;
   - activity CÙNG BƯỚC ở loại giấy tờ khác (cùng tiến trình con + hành động) — ứng viên nhóm '{A | B}';
   - vai trò thực hiện (org:resource: máy tự động / nhân viên / không rõ), tỉ lệ theo event;
   - bước trước / sau thường gặp (DIRECTLY_FOLLOWS);
   - thuộc tính event có giá trị ở activity (HAS_ATTRIBUTE);
   - quan hệ hồ sơ → tài liệu (docid) → loại giấy tờ: số tài liệu mỗi hồ sơ.
 
-Ghi ra file riêng (data/processed/bpic2018_process_profile.json); Γ v1 (gamma_bpic2018.json) KHÔNG đổi.
+Ghi ra data/processed/<dataset>_process_profile.json.
 Đầu vào: event log đã ghép tên activity (process_graph_builder.with_composite_activity) + bảng hồ sơ.
 """
 
@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
+from src.datasets import TRAFFIC_DATASETS
 from .process_graph_builder import (
     ACTIVITY_COL,
     CASE_COL,
@@ -34,7 +35,7 @@ DOC_COL = "docid"
 NEIGHBOURS = 3  # số bước trước / sau ghi cho mỗi activity
 ROLE_KINDS = ("automated", "staff", "unknown")
 _AUTOMATED = re.compile(r"automaton|processor|scheduler|export|import", re.IGNORECASE)
-_STAFF_ID = re.compile(r"[0-9a-f]{6}|\d+")  # mã nhân viên ẩn danh của BPIC2018 (hex 6 ký tự hoặc số)
+_STAFF_ID = re.compile(r"[0-9a-f]{6}|\d+")  # mã nhân viên ẩn danh (hex 6 ký tự hoặc số)
 
 
 def resource_kind(name: Optional[str]) -> str:
@@ -96,15 +97,18 @@ def _documents(df: pd.DataFrame) -> Dict[str, Dict[str, Any]]:
     return out
 
 
-def build_process_profile(events: pd.DataFrame, cases: pd.DataFrame) -> Dict[str, Any]:
+def build_process_profile(events: pd.DataFrame, cases: pd.DataFrame, *,
+                          dataset: str = "generic") -> Dict[str, Any]:
     """Hồ sơ tầng Tiến trình. Sắp theo (hồ sơ, thời điểm) ỔN ĐỊNH: event cùng thời điểm giữ thứ tự của log, như
-    process_graph_builder (rà soát 2026-11-18 H1: 13% event BPIC2018 trùng thời điểm; xếp theo tên activity đảo
-    thứ tự bước trước / sau)."""
+    process_graph_builder."""
     df = events.sort_values([CASE_COL, TIME_COL], kind="mergesort").reset_index(drop=True)
     year_of = cases.set_index(CASE_COL)[YEAR_ATTR] if YEAR_ATTR in cases.columns else pd.Series(dtype=object)
-    years = df[CASE_COL].map(year_of)
+    traffic = dataset in TRAFFIC_DATASETS
+    years = df[TIME_COL].dt.tz_convert("Europe/Rome").dt.year if traffic else df[CASE_COL].map(year_of)
     total_cases = df[CASE_COL].nunique()
-    neighbours, roles, attrs = _neighbours(df), _roles(df), _event_attributes(df)
+    neighbours, attrs = _neighbours(df), _event_attributes(df)
+    # BPIC resource IDs encode roles. Traffic resource IDs have no verified role semantics.
+    roles = {} if traffic else _roles(df)
     grouped = df.assign(_year=years).groupby(ACTIVITY_COL, sort=True)
     case_counts = grouped[CASE_COL].nunique()
     act_years = grouped["_year"].agg(lambda s: sorted({int(y) for y in s.dropna()}))
@@ -112,6 +116,7 @@ def build_process_profile(events: pd.DataFrame, cases: pd.DataFrame) -> Dict[str
     for name in case_counts.index:
         activities[name] = {
             **_parts(name),
+            **({"doctype": name} if traffic else {}),
             "years": act_years[name],
             "case_count": int(case_counts[name]),
             "case_ratio": round(case_counts[name] / total_cases, RATIO_DIGITS),
@@ -127,7 +132,7 @@ def build_process_profile(events: pd.DataFrame, cases: pd.DataFrame) -> Dict[str
     doctype_years: Dict[str, List[int]] = {}
     for a in activities.values():
         doctype_years[a["doctype"]] = sorted(set(doctype_years.get(a["doctype"], [])) | set(a["years"]))
-    return {"dataset": "bpic2018", "years": all_years, "num_cases": int(total_cases),
+    return {"dataset": dataset, "years": all_years, "num_cases": int(total_cases),
             "activities": activities, "documents": _documents(df), "doctype_years": dict(sorted(doctype_years.items())),
             "doctype_replacements": doctype_replacements(doctype_years, all_years)}
 

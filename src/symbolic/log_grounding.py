@@ -2,8 +2,7 @@
 Kiểm B — kiểm rỗng trên log (log-grounded vacuity) TRONG vòng lặp sinh (real_llm_client.py).
 
 Ràng buộc mà sự kiện kích hoạt (thoả điều kiện dữ liệu) không xuất hiện ở hồ sơ nào thì không nói gì về log:
-Response/Precedence thoả rỗng ở mọi hồ sơ, Existence vi phạm ở mọi hồ sơ. VD R1306:Art70(2) sinh
-'Precedence[…] | A.case:year == 2018' trong khi log chỉ có 2015–2017.
+Response/Precedence thoả rỗng ở mọi hồ sơ, Existence vi phạm ở mọi hồ sơ.
 
 Chỉ là PHẢN HỒI, không loại: một ràng buộc đúng vẫn có thể rỗng (luật nói về sự việc chưa xảy ra trong log).
 Vòng lặp báo một lần cho mỗi ràng buộc; LLM giữ nguyên → chấp nhận, gắn cờ `vacuous` trong kết quả.
@@ -27,7 +26,7 @@ class LogGroundingChecker:
         return self.engine.num_cases
 
     def cases_in(self, years: Optional[Sequence[int]] = None) -> int:
-        """Số hồ sơ của các năm (tập Đức); None = mọi hồ sơ."""
+        """Số hồ sơ của các năm; None = mọi hồ sơ."""
         return self.num_cases if years is None else self.engine.cases_in(years)
 
     def witness_cases(self, ast: Mapping[str, Any], years: Optional[Sequence[int]] = None) -> int:

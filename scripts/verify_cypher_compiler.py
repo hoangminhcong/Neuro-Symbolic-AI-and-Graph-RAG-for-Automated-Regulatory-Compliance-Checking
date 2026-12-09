@@ -6,8 +6,8 @@ Chạy:  python scripts/verify_cypher_compiler.py --synthetic
            (1) 17 mẫu × (không / có điều kiện hồ sơ) trên MỌI vết độ dài 1..3 của {A, B, C} — kiểm ngữ nghĩa vét cạn
            (2) 9 mẫu có thời hạn × 9 cửa sổ (ngày, tuần, tháng lịch, ngày làm việc, giờ) + điều kiện ngày, trên log
                có thời điểm rơi vào cuối tuần, cuối tháng, tháng 2 năm nhuận, ngày đổi giờ, 23:30 giờ Đức
-       python scripts/verify_cypher_compiler.py --pred-dir results/cap_cerebras_v12 --config Y --cases 2000
-           mọi luật dịch được của cấu hình, trên 2000 hồ sơ BPIC2018 chọn ngẫu nhiên (seed 2018)
+       python scripts/verify_cypher_compiler.py --pred-dir results/traffic_appeals --config Y --cases 2000
+           mọi luật dịch được của cấu hình, trên tối đa 2000 hồ sơ của cohort trong file dự đoán
 Ghi đè nhãn :EvCase / :Ev trong Neo4j (không đụng node KG). Thoát mã 1 nếu có hồ sơ lệch.
 """
 
@@ -55,7 +55,7 @@ SEQUENCES = ("AB", "BA", "ABB", "AAB", "ABA", "BAB")
 
 
 def synthetic_timed() -> Tuple[Declare4Py, Dict[str, Dict[str, Any]]]:
-    """Log có thời gian (giờ Đức) — mọi ca biên của Quy định 1182/71 mà engine xử lý; engine như bộ CAP."""
+    """Log có thời gian (giờ Đức) — mọi ca biên của Quy định 1182/71 mà engine xử lý."""
     rows, cases = [], []
     for base in BASES:
         for clock in CLOCKS:
@@ -93,7 +93,7 @@ def real(pred_dir: Path, config: str) -> Tuple[Declare4Py, Dict[str, Dict[str, A
     from scripts.run_cap_generation import load_grounding
     doc = json.loads((pred_dir / f"predictions_{config}.json").read_text(encoding="utf-8"))
     rules = {n: p["ast"] for n, p in doc["predictions"].items() if p.get("outcome") == "RULE" and p.get("ast")}
-    return load_grounding().engine, rules
+    return load_grounding(doc["dataset"]).engine, rules
 
 
 def engine_violated(engine: Declare4Py, decl: str, case_ids: set) -> set:

@@ -1,16 +1,4 @@
-"""
-Chuyển event log XES rất lớn sang parquet bằng cách đọc tuần tự (streaming) – dùng cho BPIC2018 (1,9 GB),
-quá lớn để nạp một lần bằng pm4py.read_xes.
-
-Kết quả gồm hai bảng (tránh lặp ~60 thuộc tính hồ sơ trên 2,5 triệu event):
-  events.parquet : case:concept:name + các thuộc tính event (concept:name, time:timestamp, ...)
-  cases.parquet  : case:concept:name + các thuộc tính hồ sơ, tiền tố 'case:' (quy ước pm4py)
-
-Lược đồ cột lấy từ khai báo <global scope="trace|event"> ở đầu file XES; kiểu dữ liệu theo thẻ XES.
-Thuộc tính kiểu 'id' (UUID kỹ thuật) bị bỏ. Thuộc tính HỒ SƠ không khai báo vẫn được giữ (kiểu theo thẻ
-XES; BPIC2018 có amount_applied1..3, ...); thuộc tính EVENT không khai báo bị bỏ và cảnh báo.
-Thuộc tính lồng (nested) chỉ lấy cấp ngoài cùng.
-"""
+"""Stream XES logs into separate event and case parquet files using the declared XES schema."""
 
 import warnings
 from pathlib import Path
@@ -19,7 +7,7 @@ from typing import Any, Dict, List, Tuple, Union
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
-from lxml import etree
+from xml.etree import ElementTree as etree
 
 CASE_COL = "case:concept:name"
 CASE_PREFIX = "case:"
@@ -36,10 +24,10 @@ Schema = Dict[str, str]  # key -> thẻ XES
 
 
 def _local(tag: Any) -> str:
-    return etree.QName(tag).localname if isinstance(tag, str) else ""
+    return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
 
 
-def _attributes(elem: etree._Element) -> Dict[str, Tuple[str, str]]:
+def _attributes(elem: etree.Element) -> Dict[str, Tuple[str, str]]:
     """Thuộc tính cấp ngoài cùng của một trace/event: key -> (thẻ, giá trị chuỗi)."""
     return {c.get("key"): (_local(c.tag), c.get("value")) for c in elem if _local(c.tag) in _ARROW_TYPES}
 
@@ -118,7 +106,11 @@ def convert_xes(
     n_cases = n_events = 0
     undeclared: set = set()
 
-    for _, elem in etree.iterparse(str(xes_path), events=("end",), huge_tree=True):
+    stream = etree.iterparse(str(xes_path), events=("start", "end"))
+    _, root = next(stream)
+    for event, elem in stream:
+        if event != "end":
+            continue
         name = _local(elem.tag)
         if name == "global":
             schemas[elem.get("scope")] = {k: t for k, (t, _) in _attributes(elem).items() if t != "id"}
@@ -142,8 +134,7 @@ def convert_xes(
         if n_cases % chunk_traces == 0:
             ev_writer.flush()
         elem.clear()
-        while elem.getprevious() is not None:
-            del elem.getparent()[0]
+        root.remove(elem)
 
     if ev_writer is None:
         raise ValueError(f"File XES không có hồ sơ (trace) nào: {xes_path}")

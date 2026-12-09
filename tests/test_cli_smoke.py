@@ -20,9 +20,9 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 PROCESSED = PROJECT_ROOT / "data" / "processed"
 REVIEW = PROJECT_ROOT / "data" / "review"
-NEEDED = [PROCESSED / "gamma_bpic2018.json", PROCESSED / "cap_legal_graph.json", PROCESSED / "cap_mapping_graph.json",
-          PROCESSED / "bpic2018_process_graph.json", REVIEW / "cap_gold_approved.json",
-          REVIEW / "cap_item_candidates.json"]
+NEEDED = [PROCESSED / "gamma_traffic_appeals.json", PROCESSED / "traffic_legal_graph.json", PROCESSED / "traffic_appeals_mapping_graph.json",
+          PROCESSED / "traffic_appeals_process_graph.json",
+          REVIEW / "traffic_item_candidates.json"]
 
 
 def _call(main, argv, *args):
@@ -42,13 +42,18 @@ class TestCliSmoke(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.dir = Path(tempfile.mkdtemp())
-        gamma = json.loads((PROCESSED / "gamma_bpic2018.json").read_text(encoding="utf-8"))
+        gamma = json.loads((PROCESSED / "gamma_traffic_appeals.json").read_text(encoding="utf-8"))
         a, b = sorted(gamma["valid_activities"])[:2]
-        sheet = json.loads((REVIEW / "cap_item_candidates.json").read_text(encoding="utf-8"))
+        sheet = json.loads((REVIEW / "traffic_item_candidates.json").read_text(encoding="utf-8"))
         rule_clause = sheet[0]["node_id"]
         ast = {"article_id": rule_clause, "template_name": "Response", "activation_activity": a, "target_activity": b,
                "activation_attr": None, "activation_op": None, "activation_val": None, "extra_conditions": [],
                "time_min": None, "time_max": None, "time_unit": None}
+        clauses = {c["node_id"]: {"kind": "trap", "tier4": False, "gold": []} for c in sheet}
+        clauses[rule_clause] = {"kind": "positive", "tier4": False, "gold": [ast]}
+        cls.gold = cls.dir / "test_gold.json"
+        cls.gold.write_text(json.dumps({"dataset": "traffic_appeals", "status": "candidate", "clauses": clauses}),
+                            encoding="utf-8")
         for cfg in ("X", "Y"):
             # cùng các trường như một dòng thật của run_cap_generation.run_clause
             preds = {c["node_id"]: {"node_id": c["node_id"], "round": c.get("round"), "outcome": "BASELESS",
@@ -63,7 +68,7 @@ class TestCliSmoke(unittest.TestCase):
                                       "trajectory": [{"round": 1, "status": "PASSED"}]}
             summary = {o: sum(p["outcome"] == o for p in preds.values()) for o in ("RULE", "BASELESS", "FAILED")}
             (cls.dir / f"predictions_{cfg}.json").write_text(json.dumps(
-                {"config": cfg, "model": "m", "provider": "p", "predictions": preds, "summary": summary}),
+                {"dataset": "traffic_appeals", "config": cfg, "model": "m", "provider": "p", "predictions": preds, "summary": summary}),
                 encoding="utf-8")
 
     @classmethod
@@ -88,14 +93,14 @@ class TestCliSmoke(unittest.TestCase):
         import scripts.score_cap as score
         import scripts.verification_funnel as funnel
         d = str(self.dir)
-        steps = [(score.main, ["--pred-dir", d], "scores.json"),
-                 (funnel.main, ["--pred-dir", d], "verification_funnel.json"),
+        steps = [(score.main, ["--pred-dir", d, "--gold", str(self.gold), "--allow-candidate"], "scores.json"),
+                 (funnel.main, ["--pred-dir", d, "--gold", str(self.gold)], "verification_funnel.json"),
                  (export.main, ["--pred-dir", d, "--config", "Y"], "verified_constraints_Y.json"),
                  (full_kg.main, ["--pred-dir", d, "--config", "Y"], "kg_full_Y.json"),
                  (proof.main, ["--pred-dir", d, "--config", "Y"], "proof_traces_Y.json"),
                  (review.main, ["--pred-dir", d, "--configs", "Y", "--no-log"], "review_flags_Y.json"),
                  (report.main, ["--dir", d], "report.html"),
-                 (outputs.main, ["--pred-dir", d], "output_invariants.json")]  # T2: 0 vi phạm trên đầu ra thật
+                 (outputs.main, ["--pred-dir", d, "--gold", str(self.gold)], "output_invariants.json")]  # T2: 0 vi phạm trên đầu ra thật
         for main, argv, produced in steps:
             with self.subTest(step=produced):
                 code, out = _call(main, argv)

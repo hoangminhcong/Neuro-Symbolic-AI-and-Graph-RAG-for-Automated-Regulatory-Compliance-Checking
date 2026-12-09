@@ -6,11 +6,10 @@ Cú pháp (một hoặc nhiều mệnh đề nối bằng 'and'):
     A.<thuộc tính> <op> <giá trị>          op ∈ {==, !=, <, <=, >, >=}
     A.date <op> <ngày>                     ngày = year-MM-DD | year+k-MM-DD | YYYY-MM-DD
 
-- Tên thuộc tính được phép có dấu cách / gạch nối (BPIC2018: 'case:young farmer', 'case:program-id').
+- Tên thuộc tính được phép có dấu cách / gạch nối.
 - Giá trị đọc ở event trước, rồi ở bản ghi hồ sơ dùng chung (khóa '_case', đề xuất 1); tên rút gọn
   'RequestedAmount' được thử thêm dạng 'case:RequestedAmount' (như trước).
-- 'date' là thuộc tính giả: ngày LỊCH của event theo múi giờ `timezone` (BPIC2018: Europe/Berlin — log gốc
-  ghi giờ Đức, parquet lưu UTC). 'year' = giá trị `year_attr` của hồ sơ (mặc định case:year).
+- 'date' là thuộc tính giả: ngày LỊCH của event theo múi giờ `timezone`. 'year' = giá trị `year_attr` của hồ sơ (mặc định case:year).
   Thiếu năm / năm không phải số / thiếu thời điểm -> mệnh đề KHÔNG thỏa.
 - Mệnh đề không phân tích được -> coi là luôn đúng (giữ hành vi cũ của engine, tương thích BPIC2017).
 """
@@ -98,7 +97,7 @@ def _equal(val: Any, target: Any) -> bool:
     """
     Bằng nhau; một chuỗi số trong log so với một số trong dòng .decl được so như số.
     (format_condition không đặt nháy cho chuỗi toàn chữ số, nên 'A.case:year == 2016' đọc ra số 2016.0 trong khi
-    log BPIC2018 lưu case:year là chuỗi '2016' — trước 2026-11-09 phép so này luôn sai.)
+    log có thể lưu case:year là chuỗi '2016' — trước 2026-11-09 phép so này luôn sai.)
     """
     if val == target:
         return True

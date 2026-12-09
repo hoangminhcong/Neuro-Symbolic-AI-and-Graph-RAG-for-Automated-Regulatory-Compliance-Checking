@@ -1,11 +1,4 @@
-"""
-Bước 0 của MDE trên KG: ghi môi trường kiểu Γ dựng từ tầng Tiến trình của KG, và so với Γ cũ (BPIC2017).
-
-Chạy:  python scripts/build_gamma_from_kg.py [--check]   (--check: chỉ kiểm Γ trên đĩa khớp KG, không ghi)
-Đọc:   data/processed/process_graph.json (TN3), data/processed/bpic2018_process_graph.json (C3),
-       data/processed/process_schema.json (Γ cũ, chỉ để so sánh — không bị ghi đè)
-Ghi:   data/processed/gamma_bpic2017.json, data/processed/gamma_bpic2018.json
-"""
+"""Dựng hoặc kiểm môi trường kiểu Γ từ đồ thị tiến trình."""
 
 import argparse
 import json
@@ -16,13 +9,13 @@ from typing import Any, Dict, Mapping
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.datasets import DISABLED_REASON, bpic2017_enabled  # noqa: E402
+from src.datasets import DISABLED_REASON, TRAFFIC_DATASETS, bpic2017_enabled  # noqa: E402
 from src.mde.schema_from_kg import MetamodelViolation, gamma_from_kg  # noqa: E402
 
 PROCESSED = PROJECT_ROOT / "data" / "processed"
 DATASETS = {
+    **{d: (PROCESSED / f"{d}_process_graph.json", PROCESSED / f"gamma_{d}.json") for d in TRAFFIC_DATASETS},
     "BPIC2017": (PROCESSED / "process_graph.json", PROCESSED / "gamma_bpic2017.json"),
-    "BPIC2018": (PROCESSED / "bpic2018_process_graph.json", PROCESSED / "gamma_bpic2018.json"),
 }
 OLD_SCHEMA = PROCESSED / "process_schema.json"
 
@@ -62,13 +55,17 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     p.add_argument("--check", action="store_true", help="chỉ kiểm Γ trên đĩa khớp KG (exit 1 nếu lệch), không ghi")
+    p.add_argument("--dataset", choices=DATASETS)
     args = p.parse_args()
     all_ok = True
     for dataset, (graph_path, out_path) in DATASETS.items():
+        if args.dataset and args.dataset != dataset:
+            continue
         if dataset == "BPIC2017" and not bpic2017_enabled():
             sys.stdout.write(f"{dataset}: bỏ qua — {DISABLED_REASON}\n")
             continue
         if not graph_path.exists():
+            all_ok &= args.dataset is None
             sys.stdout.write(f"{dataset}: bỏ qua, chưa có {graph_path.relative_to(PROJECT_ROOT)}\n")
             continue
         try:

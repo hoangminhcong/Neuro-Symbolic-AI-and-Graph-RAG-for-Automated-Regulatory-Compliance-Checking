@@ -1,14 +1,4 @@
-"""
-TN5–TN6, TN8 bộ CAP — bước CHẤM: so dự đoán (results/cap/predictions_<config>.json) với gold đã duyệt.
-
-  TN5  độ chính xác từng cấu hình (khoản có ràng buộc: EQ; khoản bẫy: BASELESS), khoảng tin cậy Wilson 95%
-  TN6  X (chỉ khoản luật) vs Y (Graph-RAG): so cặp McNemar chính xác — trên mọi khoản và riêng Tier 4
-  TN8  ablation: Y vs Y-noL12 / Y-noL3 / Y-retry1 / X (= tắt graph)
-
-Chạy:  python scripts/score_cap.py [--gold data/review/cap_gold_approved.json] [--pred-dir results/cap]
-       --allow-candidate: chấm bằng gold CHƯA duyệt (kết quả gắn nhãn UNAPPROVED, chỉ để thử pipeline)
-Ghi:   <pred-dir>/scores.json
-"""
+"""Chấm dự đoán Traffic theo gold của cohort tương ứng."""
 
 import argparse
 import json
@@ -19,6 +9,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.datasets import TRAFFIC_DATASETS
 from src.evaluation.cap_gold import scored_clauses  # noqa: E402
 from src.evaluation.run_inputs import input_conflicts  # noqa: E402
 from src.evaluation.cap_scoring import (  # noqa: E402
@@ -31,22 +22,19 @@ from src.evaluation.cap_scoring import (  # noqa: E402
 
 BASELINE = "always-BASELESS"
 
-DEFAULT_GOLD = PROJECT_ROOT / "data" / "review" / "cap_gold_approved.json"
-DEFAULT_PRED = PROJECT_ROOT / "results" / "cap"
+DEFAULT_GOLD = PROJECT_ROOT / "data" / "review" / "traffic_appeals_gold_approved.json"
+DEFAULT_PRED = PROJECT_ROOT / "results" / "traffic_appeals"
+
+
+def default_gold_path(dataset: str) -> Path:
+    if dataset not in TRAFFIC_DATASETS:
+        raise ValueError(f"Unknown Traffic dataset: {dataset}")
+    return DEFAULT_GOLD.with_name(f"{dataset}_gold_approved.json")
+
+
 Z_ABLATIONS = ["Z-noLegal", "Z-noProcess", "Z-noMass", "Z-noNotes", "Z-noHint"]  # mỗi cái so với Z
 CONFIG_ORDER = ["X", "Y", "Y-noL12", "Y-noL3", "Y-retry1", "Y-noVac", "Y-noDomain", "Y-noDuty", "R", "N", "Z",
                 *Z_ABLATIONS]
-DE_CANDIDATES = PROJECT_ROOT / "data" / "review" / "de_item_candidates.json"
-TEMPORAL = PROJECT_ROOT / "data" / "review" / "cap_temporal_versions.json"  # scripts/check_cap_versions.py
-
-
-def eu_ref_subset(candidates_path: Path = DE_CANDIDATES) -> List[str]:
-    """B4: khoản tập Đức có dẫn chiếu (trong phạm vi) tới 4 Quy định CAP — nơi duy nhất ngữ cảnh dẫn chiếu có thể
-    tạo khác biệt; so R vs Y và X vs Y CHỈ trên các khoản này."""
-    if not candidates_path.exists():
-        return []
-    items = json.loads(candidates_path.read_text(encoding="utf-8"))
-    return sorted(c["node_id"] for c in items if any(r["kind"] == "eu" and r["in_scope"] for r in c.get("refs", [])))
 ABLATIONS = ["Y-noL12", "Y-noL3", "Y-retry1", "Y-noVac", "Y-noDomain", "Y-noDuty"]  # "tắt graph" = X (TN6)
 V2_CONFIGS = ["Z"]  # so với Y; docs/V2_DANG_KY_TRUOC.md — kết luận chỉ trên tập positive mới
 
@@ -93,17 +81,11 @@ def refuse_on_errors(pred_dir: Path, allow_errors: bool) -> None:
 
 
 def score_all(gold: Mapping[str, Any], preds: Mapping[str, Mapping[str, Any]],
-              eu_subset: Optional[List[str]] = None) -> Dict[str, Any]:
+              dataset: str = "traffic_appeals") -> Dict[str, Any]:
     clauses = scored_clauses(gold)
     scores = {cfg: score_config(clauses, p) for cfg, p in preds.items()}
     t4 = tier4_ids(clauses)
     paired: Dict[str, Any] = {}
-    if eu_subset:  # B4 — tập Đức
-        subset = [n for n in eu_subset if n in clauses]
-        for a in ("R", "X"):
-            if a in scores and "Y" in scores:
-                paired[f"B4 {a} vs Y (khoản Đức có dẫn chiếu EU, n={len(subset)})"] = paired_comparison(
-                    scores[a], scores["Y"], subset)
     if "X" in scores and "Y" in scores:
         paired["TN6 X vs Y (mọi khoản)"] = paired_comparison(scores["X"], scores["Y"])
         paired["TN6 X vs Y (Tier 4)"] = paired_comparison(scores["X"], scores["Y"], t4)
@@ -116,9 +98,10 @@ def score_all(gold: Mapping[str, Any], preds: Mapping[str, Mapping[str, Any]],
     for abl in Z_ABLATIONS:
         if "Z" in scores and abl in scores:
             paired[f"v2 {abl} vs Z"] = paired_comparison(scores[abl], scores["Z"])
-    if "N" in scores and "Y" in scores:  # B6: tập Đức = đánh giá chính; CAP = tập phát triển (thiết kế sau khi xem CAP)
-        label = "B6 N vs Y " + ("(tập Đức — chính)" if eu_subset is not None else "(CAP — tập phát triển)")
-        paired[label] = paired_comparison(scores["N"], scores["Y"])
+    if "N" in scores and "Y" in scores:
+        paired["Traffic N vs Y"] = paired_comparison(scores["N"], scores["Y"])
+    if dataset in TRAFFIC_DATASETS and "R" in scores and "Y" in scores:
+        paired["Traffic R vs Y"] = paired_comparison(scores["R"], scores["Y"])
     baselines = {BASELINE: score_config(clauses, always_baseless_predictions(clauses))}
     if "Y" in scores:
         paired["Y vs luôn BASELESS"] = paired_comparison(scores["Y"], baselines[BASELINE])
@@ -139,7 +122,7 @@ def prediction_meta(pred_dir: Path) -> Dict[str, tuple]:
         path = pred_dir / f"predictions_{cfg}.json"
         if path.exists():
             d = json.loads(path.read_text(encoding="utf-8"))
-            out[cfg] = (d.get("dataset", "cap"), d.get("model"), d.get("provider"), d.get("judge_model"))
+            out[cfg] = (d.get("dataset"), d.get("model"), d.get("provider"), d.get("judge_model"))
     return out
 
 
@@ -187,28 +170,6 @@ def _fmt(r: Mapping[str, Any]) -> str:
     return f"{r['correct']:>3}/{r['n']:<3} {100 * r['rate']:5.1f}% [{100 * r['ci95'][0]:.0f}–{100 * r['ci95'][1]:.0f}]"
 
 
-def temporal_sensitivity(gold: Mapping[str, Any], preds: Mapping[str, Mapping[str, Any]],
-                         amended: Sequence[str]) -> Dict[str, Any]:
-    """B5 (độ nhạy, mô tả): chấm lại CAP sau khi BỎ các khoản có sửa đổi nội dung trong 2015–2017 (hệ thống và gold
-    đều dùng bản gốc). Kết luận không đổi → hiệu lực thời gian không chi phối kết quả."""
-    kept = {k: v for k, v in gold["clauses"].items() if k not in set(amended)}
-    res = score_all({**gold, "clauses": kept}, preds)
-    return {"excluded": sorted(set(amended) & set(gold["clauses"])), "n_scored": res["n_scored"],
-            "overall": {c: s["overall"] for c, s in {**res["configs"], **res["baselines"]}.items()},
-            "paired": res["paired"]}
-
-
-def print_temporal(sens: Mapping[str, Any]) -> None:
-    w = sys.stdout.write
-    w(f"\nB5 — độ nhạy theo hiệu lực thời gian: bỏ {len(sens['excluded'])} khoản có sửa đổi 2015–2017 "
-      f"(còn {sens['n_scored']} khoản chấm):\n")
-    for cfg, r in sens["overall"].items():
-        w(f"  {cfg:<16}{_fmt(r)}\n")
-    for name, pc in sens["paired"].items():
-        w(f"  {name:<28} n={pc['n']:<4} chỉ trái={len(pc['only_a']):<3} chỉ phải={len(pc['only_b']):<3} "
-          f"p={paired_p(pc)}\n")
-
-
 def print_tables(result: Mapping[str, Any]) -> None:
     w = sys.stdout.write
     if result["gold_status"] != "approved":
@@ -242,31 +203,36 @@ def print_tables(result: Mapping[str, Any]) -> None:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    p.add_argument("--gold", default=str(DEFAULT_GOLD))
-    p.add_argument("--pred-dir", default=str(DEFAULT_PRED))
+    p.add_argument("--dataset", choices=TRAFFIC_DATASETS)
+    p.add_argument("--gold", type=Path)
+    p.add_argument("--pred-dir", type=Path)
     p.add_argument("--allow-candidate", action="store_true")
     p.add_argument("--allow-errors", action="store_true", help="vẫn chấm khi còn khoản ERROR (tính là FAILED)")
     p.add_argument("--allow-missing", action="store_true", help="vẫn chấm khi cấu hình thiếu khoản (tính FAILED)")
     p.add_argument("--allow-mixed", action="store_true", help="vẫn chấm khi file thuộc các lần chạy khác nhau")
     args = p.parse_args()
+    args.pred_dir = args.pred_dir or DEFAULT_PRED.with_name(args.dataset or "traffic_appeals")
+    meta = prediction_meta(args.pred_dir)
+    dataset = args.dataset or next((m[0] for m in meta.values()), "traffic_appeals")
+    if dataset not in TRAFFIC_DATASETS:
+        raise SystemExit(f"File dự đoán thiếu tên cohort Traffic hợp lệ (dataset={dataset!r}).")
+    if args.dataset and any(m[0] != dataset for m in meta.values()):
+        raise SystemExit("Prediction dataset differs from --dataset.")
+    args.gold = args.gold or default_gold_path(dataset)
     gold = load_gold(Path(args.gold), args.allow_candidate)
+    if gold.get("dataset", dataset) != dataset:
+        raise SystemExit("Gold dataset differs from the prediction dataset.")
     refuse_on_errors(Path(args.pred_dir), args.allow_errors)
     preds = load_predictions(Path(args.pred_dir))
     if not preds:
         raise SystemExit(f"Chưa có predictions_*.json trong {args.pred_dir} — chạy run_cap_generation.py trước.")
-    meta = prediction_meta(Path(args.pred_dir))
-    is_de = any(m[0] == "de" for m in meta.values())
-    result = score_all(gold, preds, eu_ref_subset() if is_de else None)
-    if not is_de and TEMPORAL.exists():
-        amended = list(json.loads(TEMPORAL.read_text(encoding="utf-8"))["amended"])
-        result["sensitivity_temporal"] = temporal_sensitivity(gold, preds, amended)
+    result = score_all(gold, preds, dataset=dataset)
+    result["dataset"] = dataset
     check_predictions(result, meta, args.allow_missing, args.allow_mixed)
     result["inputs_check"] = check_inputs(Path(args.pred_dir), args.allow_mixed)
     out = Path(args.pred_dir) / "scores.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print_tables(result)
-    if "sensitivity_temporal" in result:
-        print_temporal(result["sensitivity_temporal"])
     sys.stdout.write(f"\nĐã ghi {out}\n")
     return 0
 

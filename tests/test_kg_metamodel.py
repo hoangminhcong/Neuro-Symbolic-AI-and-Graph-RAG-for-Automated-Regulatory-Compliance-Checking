@@ -95,8 +95,7 @@ class TestBuiltGraphsConform(unittest.TestCase):
     """Mọi đồ thị đã dựng trong data/processed phải tuân thủ metamodel (bỏ qua file chưa dựng)."""
 
     def test_all_built_graphs(self) -> None:
-        names = ("cap_legal_graph.json", "cap_legal_graph_v2.json", "de_legal_graph.json",
-                 "bpic2018_process_graph.json")
+        names = ("traffic_legal_graph.json", "traffic_process_graph.json", "traffic_appeals_process_graph.json")
         paths = [PROJECT_ROOT / "data" / "processed" / n for n in names]
         present = [p for p in paths if p.exists()]
         if not present:

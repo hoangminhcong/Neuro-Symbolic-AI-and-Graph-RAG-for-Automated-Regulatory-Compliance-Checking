@@ -20,6 +20,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional
 
+from ..kg.metamodel import RELATIONS
 from ..mde.constraint_ast import DeclareConstraintAST
 from ..mde.typing_environment import check_layer1_and_layer2
 from .cap_scoring import mcnemar_exact, score_clause
@@ -46,6 +47,8 @@ def _check_one_prediction(where: str, p: Mapping[str, Any], gamma: Mapping[str, 
         if last != "PASSED":
             bad.append(f"{where}: RULE nhưng vòng cuối {last}")
         if l1_l2_enabled:
+            if chunk and "node_id" in chunk:
+                chunk = {**chunk, "article_id": chunk["node_id"]}
             ok, res = check_layer1_and_layer2(json.dumps(p["ast"]), gamma, chunk)
             if not ok:
                 bad.append(f"{where}: RULE không còn qua Tầng 1–2 với Γ hiện tại: {str(res)[:160]}")
@@ -117,7 +120,13 @@ def check_funnel(funnel: Mapping[str, Any], preds_by_cfg: Mapping[str, Mapping[s
 def _check_kg(cfg: str, kg: Mapping[str, Any], n_rules: int) -> List[str]:
     bad = []
     ids = Counter(x["id"] for x in kg["nodes"])
-    dangling = [e for e in kg["edges"] if e["source"] not in ids or e["target"] not in ids]
+    dangling = []
+    for edge in kg["edges"]:
+        relation = RELATIONS.get(edge.get("type"))
+        external = (relation and relation.dangling_allowed_if_out_of_scope
+                    and edge.get("props", {}).get("in_scope") is False)
+        if edge["source"] not in ids or (edge["target"] not in ids and not external):
+            dangling.append(edge)
     if dangling:
         bad.append(f"{cfg}: KG đầy đủ có {len(dangling)} cạnh treo, VD {dangling[0]}")
     dup = [k for k, v in ids.items() if v > 1]

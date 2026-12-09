@@ -1,5 +1,5 @@
 """
-Gold ứng viên cho bộ CAP từ phiếu gán nhãn `CAP_ITEM_CANDIDATES_<tên>.txt` (khối "Mẫu trả lời").
+Gold ứng viên cho Traffic từ phiếu gán nhãn (khối "Mẫu trả lời").
 
 Mỗi khoản thành một mục, phân loại theo nhãn — KHÔNG tự sửa nhãn (quyết định gold thuộc người duyệt):
   positive   Quan sát được = Có, có ≥ 1 ràng buộc chuyển được sang AST → đáp án đúng là (một trong) các AST
@@ -20,8 +20,7 @@ from ..symbolic.verbalizer_roundtrip import verify_generic_numeric_entities
 from .cap_notation import NotationError, notation_to_ast
 
 FIELD = r"\*{0,2}\s*%s\s*:\s*\*{0,2}"
-# Mã khoản: CAP 'R809:Art22(1)'; tập Đức (v2) 'DE-InVeKoSV:§7(3)@2016' (@năm khi văn bản khác nhau giữa các năm)
-NODE_ID = r"(R\d+:Art[\w()]+|DE-\w+:§[0-9a-z()]+(?:@[0-9-]+)?)"
+NODE_ID = r"(R\d+:Art[\w()]+|(?:CDS|L689):Art\d+\((?:p?\d+)(?:-[a-z]+)?\)|DE-\w+:§[0-9a-z()]+(?:@[0-9-]+)?)"
 _LINE = re.compile(
     r"^\s*" + NODE_ID + r"\s*:\s*" + FIELD % "Quan sát được" + r"(.*?)\s*·\s*"
     + FIELD % "Ràng buộc mới" + r"(.*?)\s*·\s*" + FIELD % "Cần điều tham chiếu" + r"(.*?)\s*·\s*"
@@ -185,12 +184,11 @@ MIN_GOLD_OVERLAP = 0.5  # tỉ lệ khoản dự đoán phải có trong gold �
 
 
 def check_gold_matches(gold_ids: Sequence[str], pred_ids: Sequence[str], gold_name: str) -> None:
-    """Rà soát 2026-11-20 (lỗi 11): phễu / nhãn REVIEW mặc định dùng gold CAP — chạy cho tập Đức mà quên --gold thì
-    mọi khoản thành 'không chấm' mà không báo. Dừng khi phần lớn khoản dự đoán không có trong gold."""
+    """Dừng khi phần lớn khoản dự đoán không có trong gold."""
     preds = set(pred_ids)
     if not preds or not gold_ids:
         return
     overlap = len(preds & set(gold_ids)) / len(preds)
     if overlap < MIN_GOLD_OVERLAP:
         raise SystemExit(f"Gold {gold_name} chỉ chứa {overlap:.0%} khoản của các file dự đoán — có vẻ là gold của bộ "
-                         "dữ liệu khác. Truyền --gold đúng bộ (VD tập Đức: data/review/de_gold/cap_gold_approved.json).")
+                         "dữ liệu khác. Truyền --gold đúng bộ.")

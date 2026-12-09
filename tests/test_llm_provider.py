@@ -163,6 +163,138 @@ class TestRateLimitWait(unittest.TestCase):
         self.assertIn(10.0, clock.sleeps)
 
 
+class TestGroqKeyFallback(unittest.TestCase):
+    def _client(self, status_by_key, key_var=None, extra_keys=None, rotate_keys=False):
+        keys = dict(zip(rlc.GROQ_KEY_VARS, ("test-cap18", "test-cap10", "test-cap22")))
+        if extra_keys:
+            keys.update(extra_keys)
+        calls = []
+        client = SimpleNamespace()
+
+        def create(**kwargs):
+            calls.append((client.api_key, kwargs["model"]))
+            status = status_by_key.get(client.api_key)
+            if status:
+                if isinstance(status, tuple):
+                    code, msg = status
+                    error = RuntimeError(msg)
+                    error.status_code = code
+                else:
+                    error = RuntimeError(f"HTTP {status}")
+                    error.status_code = status
+                raise error
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='{"ok": true}'))])
+
+        def openai_client(api_key, base_url):
+            client.api_key = api_key
+            client.chat = SimpleNamespace(completions=SimpleNamespace(create=create))
+            return client
+
+        def resolve_key(explicit_key=None, base_url=None, key_var=None):
+            return keys.get(key_var)
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        extra_vars = tuple(extra_keys.keys()) if extra_keys else ()
+        with mock.patch.object(rlc, "_extra_groq_key_vars", return_value=extra_vars), \
+                mock.patch.object(rlc, "_resolve_api_key", side_effect=resolve_key), \
+                mock.patch("openai.OpenAI", side_effect=openai_client):
+            llm = rlc.RealLLMClient(base_url=GROQ, key_var=key_var, cache_file=Path(tmp.name) / "cache.json",
+                                    rotate_keys=rotate_keys)
+        return llm, calls
+
+    def test_switches_on_401_and_keeps_the_working_key(self):
+        llm, calls = self._client({"test-cap18": 401, "test-cap10": 401})
+        with mock.patch.object(rlc, "time", FakeClock()):
+            llm.chat_json("first clause")
+            llm.chat_json("second clause")
+        self.assertEqual(calls, [(key, "openai/gpt-oss-120b") for key in
+                                 ("test-cap18", "test-cap10", "test-cap22", "test-cap22")])
+
+    def test_switches_on_429_daily_quota_and_keeps_working_key(self):
+        tpd = (429, "Rate limit reached for model on tokens per day (TPD): Limit 200000")
+        rpd = (429, "Rate limit reached for model on requests per day (RPD): Limit 1000")
+        llm, calls = self._client({"test-cap18": tpd, "test-cap10": rpd})
+        clock = FakeClock()
+        with mock.patch.object(rlc, "time", clock):
+            llm.chat_json("first clause")
+            llm.chat_json("second clause")
+        self.assertEqual(calls, [(key, "openai/gpt-oss-120b") for key in
+                                 ("test-cap18", "test-cap10", "test-cap22", "test-cap22")])
+        self.assertNotIn(10.0, clock.sleeps)
+
+    def test_429_tpm_still_waits_and_retries_same_key(self):
+        tpm = (429, "Rate limit reached for model on tokens per minute (TPM): Limit 8000. Please try again in 5s")
+        llm, calls = self._client({"test-cap18": tpm})
+        clock = FakeClock()
+        with mock.patch.object(rlc, "time", clock), self.assertRaises(rlc.LLMCallError):
+            llm.chat_json("tpm limited clause")
+        self.assertEqual([key for key, _ in calls], ["test-cap18"] * 6)
+        self.assertIn(6.5, clock.sleeps)
+
+    def test_429_daily_quota_exhausted_all_keys_stops_immediately(self):
+        tpd = (429, "Rate limit reached on tokens per day (TPD)")
+        llm, calls = self._client(dict.fromkeys(("test-cap18", "test-cap10", "test-cap22"), tpd))
+        with mock.patch.object(rlc, "time", FakeClock()):
+            for clause in ("first clause", "second clause"):
+                with self.assertRaises(rlc.GroqDailyQuotaError):
+                    llm.chat_json(clause)
+        self.assertEqual([key for key, _ in calls], ["test-cap18", "test-cap10", "test-cap22"])
+
+    def test_supports_extra_numbered_groq_keys(self):
+        tpd = (429, "Rate limit reached on tokens per day (TPD)")
+        llm, calls = self._client(
+            {"test-cap18": tpd, "test-cap10": tpd, "test-cap22": tpd},
+            extra_keys={"GROQ_API_KEY_4": "test-cap44"},
+        )
+        with mock.patch.object(rlc, "time", FakeClock()):
+            llm.chat_json("clause needing 4th key")
+        self.assertEqual([key for key, _ in calls], ["test-cap18", "test-cap10", "test-cap22", "test-cap44"])
+
+    def test_round_robin_rotates_every_call_and_skips_tpm_without_sleep(self):
+        tpm = (429, "Rate limit reached on tokens per minute (TPM)")
+        llm, calls = self._client({"test-cap10": tpm}, rotate_keys=True)
+        clock = FakeClock()
+        with mock.patch.object(rlc, "time", clock):
+            llm.chat_json("c1")
+            llm.chat_json("c2")
+            llm.chat_json("c3")
+        # c1 -> cap18 (ok, advances to cap10); c2 -> cap10 (TPM -> jumps to cap22, ok, advances to cap18); c3 -> cap18
+        self.assertEqual([key for key, _ in calls], ["test-cap18", "test-cap10", "test-cap22", "test-cap18"])
+        self.assertNotIn(10.0, clock.sleeps)
+
+    def test_round_robin_evicts_tpd_key_permanently(self):
+        tpd = (429, "Rate limit reached on tokens per day (TPD)")
+        llm, calls = self._client({"test-cap10": tpd}, rotate_keys=True)
+        with mock.patch.object(rlc, "time", FakeClock()):
+            for i in range(4):
+                llm.chat_json(f"c{i}")
+        # cap10 is evicted on c1, so subsequent calls alternate only between cap18 and cap22
+        self.assertEqual([key for key, _ in calls], ["test-cap18", "test-cap10", "test-cap22", "test-cap18", "test-cap22"])
+
+    def test_429_waits_and_retries_the_same_key(self):
+        llm, calls = self._client({"test-cap18": 429})
+        clock = FakeClock()
+        with mock.patch.object(rlc, "time", clock), self.assertRaises(rlc.LLMCallError):
+            llm.chat_json("rate limited clause")
+        self.assertEqual([key for key, _ in calls], ["test-cap18"] * 6)
+        self.assertIn(10.0, clock.sleeps)
+
+    def test_explicit_key_stays_pinned(self):
+        llm, calls = self._client({"test-cap10": 401}, key_var="GROQ_API_KEY_2")
+        with mock.patch.object(rlc, "time", FakeClock()), self.assertRaises(rlc.LLMCallError):
+            llm.chat_json("pinned key")
+        self.assertEqual({key for key, _ in calls}, {"test-cap10"})
+
+    def test_exhausted_keys_are_not_retried_on_later_clauses(self):
+        llm, calls = self._client(dict.fromkeys(("test-cap18", "test-cap10", "test-cap22"), 401))
+        with mock.patch.object(rlc, "time", FakeClock()):
+            for clause in ("first clause", "second clause"):
+                with self.assertRaises(rlc.GroqAuthenticationError):
+                    llm.chat_json(clause)
+        self.assertEqual([key for key, _ in calls], ["test-cap18", "test-cap10", "test-cap22"])
+
+
 class TestGenerationEndpoint(unittest.TestCase):
     def _args(self, **kw) -> argparse.Namespace:
         base = {"provider": "groq", "model": None, "base_url": None, "cache_file": None,

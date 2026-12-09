@@ -5,7 +5,7 @@ Không gọi API: sao file cache sang thư mục tạm, chạy run_cap_generatio
 (outcome, AST, trạng thái từng vòng) với file gốc. Thư mục kết quả gốc KHÔNG bị ghi.
 Cấu hình có kiểm rỗng (B) nạp log ~40 s mỗi cấu hình.
 
-Chạy:  python scripts/replay_check.py --pred-dir results/cap_cerebras_v12 [--configs Y X] [--report out.json]
+Chạy:  python scripts/replay_check.py --pred-dir results/traffic_appeals [--configs Y X] [--report out.json]
 Exit 1 nếu có khoản khác — kèm danh sách để biết đổi là CỐ Ý (một lần sửa lỗi) hay không.
 """
 

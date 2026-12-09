@@ -1,0 +1,424 @@
+{
+  "dataset": "traffic_appeals",
+  "years": [
+    2007,
+    2008
+  ],
+  "num_cases": 322,
+  "activities": {
+    "Add penalty": {
+      "doctype": "Add penalty",
+      "subprocess": "",
+      "action": "Add penalty",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 320,
+      "case_ratio": 0.9938,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Insert Date Appeal to Prefecture",
+          "count": 256
+        },
+        {
+          "activity": "Insert Fine Notification",
+          "count": 51
+        },
+        {
+          "activity": "Send Appeal to Prefecture",
+          "count": 7
+        }
+      ],
+      "successors": [
+        {
+          "activity": "Send Appeal to Prefecture",
+          "count": 258
+        },
+        {
+          "activity": "Insert Date Appeal to Prefecture",
+          "count": 50
+        },
+        {
+          "activity": "Receive Result Appeal from Prefecture",
+          "count": 7
+        }
+      ],
+      "event_attributes": [
+        "amount"
+      ],
+      "same_step": []
+    },
+    "Appeal to Judge": {
+      "doctype": "Appeal to Judge",
+      "subprocess": "",
+      "action": "Appeal to Judge",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 8,
+      "case_ratio": 0.0248,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Notify Result Appeal to Offender",
+          "count": 8
+        }
+      ],
+      "successors": [],
+      "event_attributes": [
+        "dismissal",
+        "matricola"
+      ],
+      "same_step": []
+    },
+    "Create Fine": {
+      "doctype": "Create Fine",
+      "subprocess": "",
+      "action": "Create Fine",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 322,
+      "case_ratio": 1.0,
+      "roles": {},
+      "predecessors": [],
+      "successors": [
+        {
+          "activity": "Send Fine",
+          "count": 322
+        }
+      ],
+      "event_attributes": [
+        "amount",
+        "dismissal",
+        "vehicleClass",
+        "totalPaymentAmount",
+        "article",
+        "points"
+      ],
+      "same_step": []
+    },
+    "Insert Date Appeal to Prefecture": {
+      "doctype": "Insert Date Appeal to Prefecture",
+      "subprocess": "",
+      "action": "Insert Date Appeal to Prefecture",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 322,
+      "case_ratio": 1.0,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Insert Fine Notification",
+          "count": 269
+        },
+        {
+          "activity": "Add penalty",
+          "count": 50
+        },
+        {
+          "activity": "Send Fine",
+          "count": 3
+        }
+      ],
+      "successors": [
+        {
+          "activity": "Add penalty",
+          "count": 256
+        },
+        {
+          "activity": "Send Appeal to Prefecture",
+          "count": 61
+        },
+        {
+          "activity": "Payment",
+          "count": 3
+        }
+      ],
+      "event_attributes": [],
+      "same_step": []
+    },
+    "Insert Fine Notification": {
+      "doctype": "Insert Fine Notification",
+      "subprocess": "",
+      "action": "Insert Fine Notification",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 320,
+      "case_ratio": 0.9938,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Send Fine",
+          "count": 319
+        },
+        {
+          "activity": "Insert Date Appeal to Prefecture",
+          "count": 1
+        }
+      ],
+      "successors": [
+        {
+          "activity": "Insert Date Appeal to Prefecture",
+          "count": 269
+        },
+        {
+          "activity": "Add penalty",
+          "count": 51
+        }
+      ],
+      "event_attributes": [
+        "notificationType",
+        "lastSent"
+      ],
+      "same_step": []
+    },
+    "Notify Result Appeal to Offender": {
+      "doctype": "Notify Result Appeal to Offender",
+      "subprocess": "",
+      "action": "Notify Result Appeal to Offender",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 44,
+      "case_ratio": 0.1366,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Receive Result Appeal from Prefecture",
+          "count": 42
+        },
+        {
+          "activity": "Add penalty",
+          "count": 2
+        }
+      ],
+      "successors": [
+        {
+          "activity": "Payment",
+          "count": 33
+        },
+        {
+          "activity": "Appeal to Judge",
+          "count": 8
+        },
+        {
+          "activity": "Add penalty",
+          "count": 2
+        }
+      ],
+      "event_attributes": [],
+      "same_step": []
+    },
+    "Payment": {
+      "doctype": "Payment",
+      "subprocess": "",
+      "action": "Payment",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 39,
+      "case_ratio": 0.1211,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Notify Result Appeal to Offender",
+          "count": 33
+        },
+        {
+          "activity": "Add penalty",
+          "count": 3
+        },
+        {
+          "activity": "Insert Date Appeal to Prefecture",
+          "count": 3
+        }
+      ],
+      "successors": [
+        {
+          "activity": "Add penalty",
+          "count": 2
+        },
+        {
+          "activity": "Receive Result Appeal from Prefecture",
+          "count": 1
+        }
+      ],
+      "event_attributes": [
+        "totalPaymentAmount",
+        "paymentAmount"
+      ],
+      "same_step": []
+    },
+    "Receive Result Appeal from Prefecture": {
+      "doctype": "Receive Result Appeal from Prefecture",
+      "subprocess": "",
+      "action": "Receive Result Appeal from Prefecture",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 45,
+      "case_ratio": 0.1398,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Send Appeal to Prefecture",
+          "count": 36
+        },
+        {
+          "activity": "Add penalty",
+          "count": 7
+        },
+        {
+          "activity": "Insert Date Appeal to Prefecture",
+          "count": 1
+        }
+      ],
+      "successors": [
+        {
+          "activity": "Notify Result Appeal to Offender",
+          "count": 42
+        },
+        {
+          "activity": "Add penalty",
+          "count": 2
+        },
+        {
+          "activity": "Payment",
+          "count": 1
+        }
+      ],
+      "event_attributes": [],
+      "same_step": []
+    },
+    "Send Appeal to Prefecture": {
+      "doctype": "Send Appeal to Prefecture",
+      "subprocess": "",
+      "action": "Send Appeal to Prefecture",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 319,
+      "case_ratio": 0.9907,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Add penalty",
+          "count": 258
+        },
+        {
+          "activity": "Insert Date Appeal to Prefecture",
+          "count": 61
+        }
+      ],
+      "successors": [
+        {
+          "activity": "Receive Result Appeal from Prefecture",
+          "count": 36
+        },
+        {
+          "activity": "Add penalty",
+          "count": 7
+        }
+      ],
+      "event_attributes": [
+        "dismissal"
+      ],
+      "same_step": []
+    },
+    "Send Fine": {
+      "doctype": "Send Fine",
+      "subprocess": "",
+      "action": "Send Fine",
+      "years": [
+        2007,
+        2008
+      ],
+      "case_count": 322,
+      "case_ratio": 1.0,
+      "roles": {},
+      "predecessors": [
+        {
+          "activity": "Create Fine",
+          "count": 322
+        }
+      ],
+      "successors": [
+        {
+          "activity": "Insert Fine Notification",
+          "count": 319
+        },
+        {
+          "activity": "Insert Date Appeal to Prefecture",
+          "count": 3
+        }
+      ],
+      "event_attributes": [
+        "expense"
+      ],
+      "same_step": []
+    }
+  },
+  "documents": {},
+  "doctype_years": {
+    "Add penalty": [
+      2007,
+      2008
+    ],
+    "Appeal to Judge": [
+      2007,
+      2008
+    ],
+    "Create Fine": [
+      2007,
+      2008
+    ],
+    "Insert Date Appeal to Prefecture": [
+      2007,
+      2008
+    ],
+    "Insert Fine Notification": [
+      2007,
+      2008
+    ],
+    "Notify Result Appeal to Offender": [
+      2007,
+      2008
+    ],
+    "Payment": [
+      2007,
+      2008
+    ],
+    "Receive Result Appeal from Prefecture": [
+      2007,
+      2008
+    ],
+    "Send Appeal to Prefecture": [
+      2007,
+      2008
+    ],
+    "Send Fine": [
+      2007,
+      2008
+    ]
+  },
+  "doctype_replacements": {},
+  "source": {
+    "file": "Road_Traffic_Fine_Management_Process.xes",
+    "sha256": "5fd307c2742db76dfa788f73dca6b47a80e78672da5cd7df146745d338f82261",
+    "scope": "all observed events within 2007–2008, retaining every event of every case containing 'Insert Date Appeal to Prefecture'",
+    "timezone": "Europe/Rome"
+  }
+}

@@ -1,5 +1,5 @@
 """
-TN7 bộ CAP: so phán quyết TỪNG HỒ SƠ của ràng buộc hệ thống sinh với ràng buộc gold trên toàn bộ log BPIC2018.
+TN7 so phán quyết từng hồ sơ của quy tắc sinh được với quy tắc gold trên log đã chọn.
 
 Một ràng buộc cho mỗi hồ sơ một trạng thái engine: Satisfied | Violated | Vacuously Satisfied (không kích hoạt).
 Lớp nhị phân dùng để so: "vi phạm" (Violated) vs "không vi phạm" — đúng câu hỏi kiểm toán "hồ sơ nào vi phạm?".

@@ -3,7 +3,7 @@ Bước 0 của MDE trên KG: dựng môi trường kiểu Γ (Tầng 2) từ t�
 
 Trước đây Γ đọc process_schema.json, sinh bởi một script riêng cho BPIC2017 (extract_process_schema.py).
 Module này lấy Γ trực tiếp từ KG (process_graph_builder.py, TN3) nên dùng được cho mọi log đã dựng KG
-(BPIC2017, BPIC2018) — KG đóng vai trò mô hình miền thay cho sơ đồ lớp UML của OVAS.
+— KG đóng vai trò mô hình miền thay cho sơ đồ lớp UML của OVAS.
 
 Đầu ra cùng định dạng process_schema mà ProcessTypingEnvironment, rag_retriever, synthesis_loop đang đọc:
   valid_activities, activities_by_origin, case_attributes, event_attributes, frequent_transitions
@@ -15,7 +15,7 @@ from typing import Any, Dict, List, Mapping
 
 from src.kg.metamodel import ATTRIBUTE_TYPES, NODE_CLASSES, RELATIONS, summary, validate_graph
 
-COMPOSITE_SEP = " / "  # tên activity ghép của BPIC2018: 'loại giấy tờ / tiến trình con / hành động'
+COMPOSITE_SEP = " / "  # tên activity ghép: 'loại giấy tờ / tiến trình con / hành động'
 DEFAULT_ORIGIN = "Process"
 TIME_ATTRIBUTE = "time:timestamp"
 MAX_TRANSITIONS = 30

@@ -57,7 +57,7 @@ def _roll_weekend(day: date) -> date:
     return day
 
 
-def within_calendar(early_local: datetime, late_local: datetime, window: TimeWindow) -> bool:
+def within_calendar(early_local: datetime, late_local: datetime, window: TimeWindow, roll_weekends: bool = True) -> bool:
     """
     F-DAYS (kiểm toán đợt 2) — thời hạn ngày / tuần / tháng theo Quy định (EEC, Euratom) số 1182/71: không tính ngày
     xảy ra sự kiện, hạn chót là HẾT ngày cuối (so theo ngày lịch địa phương, không theo n×24 giờ); tháng: cùng
@@ -65,20 +65,23 @@ def within_calendar(early_local: datetime, late_local: datetime, window: TimeWin
     """
     da, db = early_local.date(), late_local.date()
     lower = _add_period(da, int(window.lo), window.unit)
-    upper = _roll_weekend(_add_period(da, int(window.hi), window.unit))
+    upper = _add_period(da, int(window.hi), window.unit)
+    if roll_weekends:
+        upper = _roll_weekend(upper)
     return lower <= db <= upper
 
 
-def within(ts_a: float, ts_b: float, window: Optional[TimeWindow], tz: ZoneInfo, calendar_periods: bool = False) -> bool:
+def within(ts_a: float, ts_b: float, window: Optional[TimeWindow], tz: ZoneInfo, calendar_periods: bool = False,
+           roll_weekends: bool = True) -> bool:
     """
     Khoảng cách giữa hai sự kiện (giây epoch, không phân biệt thứ tự — như engine cũ) nằm trong cửa sổ.
-    calendar_periods=True (bộ CAP): d / w / mo tính theo ngày lịch (within_calendar); mặc định: n×24 giờ như cũ.
+    calendar_periods=True: d / w / mo tính theo ngày lịch (within_calendar); mặc định: n×24 giờ như cũ.
     """
     if window is None:
         return True
     early, late = sorted((float(ts_a), float(ts_b)))
     if calendar_periods and window.unit in CALENDAR_PERIOD_UNITS:
-        return within_calendar(datetime.fromtimestamp(early, tz), datetime.fromtimestamp(late, tz), window)
+        return within_calendar(datetime.fromtimestamp(early, tz), datetime.fromtimestamp(late, tz), window, roll_weekends)
     if window.unit in FIXED_SECONDS:
         scale = FIXED_SECONDS[window.unit]
         return window.lo * scale <= late - early <= window.hi * scale
@@ -88,6 +91,11 @@ def within(ts_a: float, ts_b: float, window: Optional[TimeWindow], tz: ZoneInfo,
     # v1.2 (rà soát lõi C4): sự kiện vào cuối tuần được tính như xảy ra ngày làm việc liền trước (thứ Sáu), nên thứ
     # Hai là ngày làm việc 1 (Reg 1182/71 không đếm ngày của sự kiện). Trước đây đếm từ chính thứ Bảy → lệch một ngày
     # (thứ Bảy → thứ Tư vẫn '≤ 2 ngày làm việc').
+    if not roll_weekends:
+        # Traffic counts weekdays reached after the start date, including the end date.
+        next_day = timedelta(days=1)
+        n = np.busday_count(da.date() + next_day, db.date() + next_day)
+        return bool(window.lo <= n <= window.hi)
     start = np.busday_offset(da.date(), 0, roll="backward")
     n = int(np.busday_count(start, db.date()))
     return window.lo <= n <= window.hi

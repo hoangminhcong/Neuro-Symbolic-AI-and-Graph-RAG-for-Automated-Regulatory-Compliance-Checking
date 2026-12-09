@@ -1,7 +1,7 @@
 """
 Phễu kiểm chứng cho mọi cấu hình trong một thư mục kết quả (src/evaluation/verification_funnel.py). Không gọi API.
 
-Chạy:  python scripts/verification_funnel.py --pred-dir results/cap_cerebras_v12 [--gold data/review/cap_gold_approved.json]
+Chạy:  python scripts/verification_funnel.py --pred-dir results/traffic_appeals [--gold data/review/traffic_appeals_gold_approved.json]
 Đọc:   <pred-dir>/predictions_*.json (+ gold nếu có, chỉ để đếm luật sai lọt qua ở khoản bẫy)
 Ghi:   <pred-dir>/verification_funnel.json và .md (bảng dán thẳng vào bài / báo cáo)
 """
@@ -14,6 +14,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts.score_cap import default_gold_path
 from src.evaluation.cap_gold import check_gold_matches  # noqa: E402
 from src.evaluation.verification_funnel import funnel, markdown_table  # noqa: E402
 
@@ -25,16 +26,17 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     p.add_argument("--pred-dir", required=True)
-    p.add_argument("--gold", default=str(PROJECT_ROOT / "data" / "review" / "cap_gold_approved.json"))
+    p.add_argument("--gold", type=Path)
     args = p.parse_args()
     pred_dir = Path(args.pred_dir)
-    gold_path = Path(args.gold)
-    gold = json.loads(gold_path.read_text(encoding="utf-8"))["clauses"] if gold_path.exists() else None
     results = {}
     for cfg in ORDER:
         path = pred_dir / f"predictions_{cfg}.json"
         if path.exists():
-            preds = json.loads(path.read_text(encoding="utf-8"))["predictions"]
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            preds = doc["predictions"]
+            gold_path = args.gold or default_gold_path(doc["dataset"])
+            gold = json.loads(gold_path.read_text(encoding="utf-8"))["clauses"] if gold_path.exists() else None
             if gold is not None:
                 check_gold_matches(list(gold), list(preds), gold_path.name)
             results[cfg] = funnel(preds, gold)

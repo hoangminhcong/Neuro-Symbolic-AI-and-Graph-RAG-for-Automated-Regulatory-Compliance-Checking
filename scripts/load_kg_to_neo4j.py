@@ -25,8 +25,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("graph_json", type=Path, nargs="+",
                         help="một hoặc nhiều file; nhiều file được gộp rồi mới kiểm cạnh treo — tầng Cầu nối cần nạp "
-                             "CÙNG đồ thị luật + tiến trình, VD cap_legal_graph.json bpic2018_process_graph.json "
-                             "cap_mapping_graph.json")
+                             "CÙNG đồ thị luật + tiến trình, VD traffic_legal_graph.json traffic_appeals_process_graph.json "
+                             "traffic_appeals_mapping_graph.json")
     parser.add_argument("--replace", action="store_true", help="xoá node cùng nhãn trước khi nạp")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")

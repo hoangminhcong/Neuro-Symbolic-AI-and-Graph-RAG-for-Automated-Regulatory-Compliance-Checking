@@ -85,12 +85,12 @@ class TestFix1TimeOnlyOnTimedTemplates(unittest.TestCase):
 
 
 def _args(**kw):
-    base = dict(dataset="cap", model="gpt-oss-120b", provider="cerebras", force=False, only=None, limit=None,
+    base = dict(dataset="traffic_appeals", model="gpt-oss-120b", provider="cerebras", force=False, only=None, limit=None,
                 judge_provider=None, judge_model=None)
     return argparse.Namespace(**{**base, **kw})
 
 
-DOC = {"model": "gpt-oss-120b", "provider": "cerebras", "predictions": {"c": {}}}
+DOC = {"dataset": "traffic_appeals", "model": "gpt-oss-120b", "provider": "cerebras", "predictions": {"c": {}}}
 
 
 class TestFix2And3Resume(unittest.TestCase):
@@ -119,16 +119,17 @@ class TestFix4And5MetaAndCode(unittest.TestCase):
     def test_mixed_judges_refused_by_score_cap(self) -> None:
         from scripts.score_cap import check_predictions
         result = {"configs": {"Y": {"missing_predictions": []}, "N": {"missing_predictions": []}}}
-        meta = {"Y": ("cap", "m", "p", None), "N": ("cap", "m", "p", "judge-x")}
+        meta = {"Y": ("traffic_appeals", "m", "p", None), "N": ("traffic_appeals", "m", "p", "judge-x")}
         with self.assertRaisesRegex(SystemExit, "giám khảo"):
             check_predictions(result, meta, allow_missing=False, allow_mixed=False)
 
     def test_prediction_meta_reads_judge(self) -> None:
         from scripts.score_cap import prediction_meta
         with tempfile.TemporaryDirectory() as d:
-            Path(d, "predictions_Y.json").write_text(json.dumps({"model": "m", "provider": "p", "judge_model": "j",
+            Path(d, "predictions_Y.json").write_text(json.dumps({"dataset": "traffic_appeals", "model": "m",
+                                                                 "provider": "p", "judge_model": "j",
                                                                  "predictions": {}}), encoding="utf-8")
-            self.assertEqual(prediction_meta(Path(d))["Y"], ("cap", "m", "p", "j"))
+            self.assertEqual(prediction_meta(Path(d))["Y"], ("traffic_appeals", "m", "p", "j"))
 
     def test_code_mixture_within_file_reported(self) -> None:
         from src.evaluation.run_inputs import input_conflicts
@@ -190,10 +191,10 @@ class TestFix9EntityMatcherBaselessKept(unittest.TestCase):
 
     def test_number_without_any_anchor_is_baseless_for_every_profile(self) -> None:
         from src.evaluation.real_llm_client import is_baseless_message
-        from src.symbolic.domain_profiles import BPIC2017_PROFILE, CAP_PROFILE, CAP_PROFILE_NO_DUTY, CAP_PROFILE_NORM
+        from src.symbolic.domain_profiles import BPIC2017_PROFILE, TRAFFIC_PROFILE, TRAFFIC_PROFILE_NO_DUTY, TRAFFIC_PROFILE_NORM
         from src.symbolic.verbalizer_roundtrip import check_roundtrip_fidelity
         judge = mock.Mock()
-        for prof in (CAP_PROFILE, CAP_PROFILE_NO_DUTY, CAP_PROFILE_NORM, BPIC2017_PROFILE):
+        for prof in (TRAFFIC_PROFILE, TRAFFIC_PROFILE_NO_DUTY, TRAFFIC_PROFILE_NORM, BPIC2017_PROFILE):
             with self.subTest(profile=prof.name):
                 ok, msg = check_roundtrip_fidelity(_ast(time_max=30), self.CHUNK, judge, profile=prof)
                 self.assertFalse(ok)

@@ -32,7 +32,8 @@ def _line(nid: str, obs: str = "Có", cons: str = f"Existence({MAIL})", ref: str
 
 
 def _targets(text: str, doc: str):
-    return {r["target"] for r in find_references(text, doc)}
+    return {r["target"] for r in find_references(text, doc, {"1306/2013": "R1306", "1307/2013": "R1307",
+                                                                "640/2014": "R640", "809/2014": "R809"})}
 
 
 class TestReferenceLists(unittest.TestCase):

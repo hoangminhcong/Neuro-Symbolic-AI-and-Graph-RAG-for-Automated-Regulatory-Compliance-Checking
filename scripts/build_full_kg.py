@@ -1,13 +1,4 @@
-"""
-Gộp MỌI tầng của KG thành một đồ thị cho một cấu hình: Pháp lý + Tiến trình + Cầu nối + Chuẩn tắc + Ràng buộc.
-Kiểm metamodel trên toàn đồ thị (thế giới đóng, mọi cạnh liên tầng phải trỏ đúng lớp). Không gọi API.
-
-Chạy:  python scripts/build_full_kg.py --pred-dir results/cap_cerebras_v12 --config Y
-Đọc:   <pred-dir>/verified_constraints_<cfg>.json (scripts/export_verified_constraints.py), đồ thị luật của bộ dữ liệu,
-       data/processed/bpic2018_process_graph.json, data/processed/<bộ>_mapping_graph.json (nếu đã dựng)
-Ghi:   <pred-dir>/kg_full_<cfg>.json — nạp Neo4j bằng MỘT lệnh:
-       python scripts/load_kg_to_neo4j.py <pred-dir>/kg_full_<cfg>.json --replace
-"""
+"""Dựng kết quả theo đồ thị luật và đồ thị tiến trình của cohort Traffic."""
 
 import argparse
 import json
@@ -20,8 +11,10 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.kg.metamodel import NODE_CLASSES, summary, validate_graph  # noqa: E402
 
+from src.datasets import TRAFFIC_DATASETS
+
 PROCESSED = PROJECT_ROOT / "data" / "processed"
-LEGAL = {"cap": ("cap_legal_graph_v2.json", "cap_legal_graph.json"), "de": ("de_legal_graph.json",)}
+LEGAL = {dataset: ("traffic_legal_graph.json",) for dataset in TRAFFIC_DATASETS}
 
 
 def _load(path: Path) -> Dict[str, Any]:
@@ -59,11 +52,13 @@ def main() -> int:
     constraints_path = pred_dir / f"verified_constraints_{args.config}.json"
     if not constraints_path.exists():
         raise SystemExit(f"Chưa có {constraints_path.name} — chạy export_verified_constraints.py trước.")
-    dataset = _load(pred_dir / f"predictions_{args.config}.json").get("dataset", "cap")
+    dataset = _load(pred_dir / f"predictions_{args.config}.json").get("dataset")
+    if dataset not in LEGAL:
+        raise SystemExit(f"File dự đoán thiếu tên cohort Traffic hợp lệ (dataset={dataset!r}).")
     legal_path = next((PROCESSED / n for n in LEGAL[dataset] if (PROCESSED / n).exists()), None)
     if legal_path is None:
         raise SystemExit(f"Chưa dựng đồ thị luật cho bộ '{dataset}'")
-    parts = {"legal": _load(legal_path), "process": _load(PROCESSED / "bpic2018_process_graph.json")}
+    parts = {"legal": _load(legal_path), "process": _load(PROCESSED / f"{dataset}_process_graph.json")}
     bridge = PROCESSED / f"{dataset}_mapping_graph.json"
     if bridge.exists():
         parts["bridge"] = _load(bridge)

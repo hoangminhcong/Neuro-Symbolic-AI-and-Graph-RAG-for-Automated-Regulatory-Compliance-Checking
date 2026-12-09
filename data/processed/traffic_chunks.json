@@ -1,0 +1,1486 @@
+[
+  {
+    "node_id": "CDS:Art195(1)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art195",
+    "article_title": "Applicazione delle sanzioni amministrative pecuniarie",
+    "paragraph": "1",
+    "language": "it",
+    "text_it": "1. La sanzione amministrativa pecuniaria consiste nel pagamento di una somma di danaro tra un limite minimo ed un limite massimo fissato dalla singola norma, sempre entro il limite minimo generale di lire trentamila ed il limite massimo generale di lire diciotto milioni. Tale limite massimo generale può essere superato solo quando si tratti di sanzioni proporzionali, ovvero di più violazioni ai sensi dell'art. 198, ovvero nelle ipotesi di aggiornamento di cui al comma 3.",
+    "text": "1. La sanzione amministrativa pecuniaria consiste nel pagamento di una somma di danaro tra un limite minimo ed un limite massimo fissato dalla singola norma, sempre entro il limite minimo generale di lire trentamila ed il limite massimo generale di lire diciotto milioni. Tale limite massimo generale può essere superato solo quando si tratti di sanzioni proporzionali, ovvero di più violazioni ai sensi dell'art. 198, ovvero nelle ipotesi di aggiornamento di cui al comma 3.",
+    "source_file": "CDS_Art195.html",
+    "act_links": {},
+    "source_sha256": "e5f53daa36faa1bebd7e258408a6322978a42aaefc963d8f81bb74d2ea31476f",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-2005",
+    "effective_until": "7-8-2009",
+    "refs": [
+      {
+        "target": "CDS:Art198",
+        "kind": "internal",
+        "cited_as": "art. 198",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art195(3)",
+        "kind": "internal",
+        "cited_as": "comma 3",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art195(2)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art195",
+    "article_title": "Applicazione delle sanzioni amministrative pecuniarie",
+    "paragraph": "2",
+    "language": "it",
+    "text_it": "2. Nella determinazione della sanzione amministrativa pecuniaria fissata dal presente codice, tra un limite minimo ed un limite massimo, si ha riguardo alla gravità della violazione, all'opera svolta dall'agente per l'eliminazione o attenuazione delle conseguenze della violazione, nonché alla personalità del trasgressore e alle sue condizioni economiche.",
+    "text": "2. Nella determinazione della sanzione amministrativa pecuniaria fissata dal presente codice, tra un limite minimo ed un limite massimo, si ha riguardo alla gravità della violazione, all'opera svolta dall'agente per l'eliminazione o attenuazione delle conseguenze della violazione, nonché alla personalità del trasgressore e alle sue condizioni economiche.",
+    "source_file": "CDS_Art195.html",
+    "act_links": {},
+    "source_sha256": "e5f53daa36faa1bebd7e258408a6322978a42aaefc963d8f81bb74d2ea31476f",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-2005",
+    "effective_until": "7-8-2009",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art195(3)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art195",
+    "article_title": "Applicazione delle sanzioni amministrative pecuniarie",
+    "paragraph": "3",
+    "language": "it",
+    "text_it": "3. La misura delle sanzioni amministrative pecuniarie è aggiornata ogni due anni in misura pari all'intera variazione, accertata dall'ISTAT, dell'indice dei prezzi al consumo per le famiglie di operai e impiegati (media nazionale) verificatasi nei due anni precedenti. All'uopo, entro il 1 dicembre di ogni biennio, il Ministro della giustizia, di concerto con i Ministri dell'economia e delle finanze, delle infrastrutture e dei trasporti, fissa, seguendo i criteri di cui sopra, i nuovi limiti delle sanzioni amministrative pecuniarie, che si applicano dal 1 gennaio dell'anno successivo. Tali limiti possono superare quelli massimi di cui al comma 1.",
+    "text": "3. La misura delle sanzioni amministrative pecuniarie è aggiornata ogni due anni in misura pari all'intera variazione, accertata dall'ISTAT, dell'indice dei prezzi al consumo per le famiglie di operai e impiegati (media nazionale) verificatasi nei due anni precedenti. All'uopo, entro il 1 dicembre di ogni biennio, il Ministro della giustizia, di concerto con i Ministri dell'economia e delle finanze, delle infrastrutture e dei trasporti, fissa, seguendo i criteri di cui sopra, i nuovi limiti delle sanzioni amministrative pecuniarie, che si applicano dal 1 gennaio dell'anno successivo. Tali limiti possono superare quelli massimi di cui al comma 1.",
+    "source_file": "CDS_Art195.html",
+    "act_links": {},
+    "source_sha256": "e5f53daa36faa1bebd7e258408a6322978a42aaefc963d8f81bb74d2ea31476f",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-2005",
+    "effective_until": "7-8-2009",
+    "refs": [
+      {
+        "target": "CDS:Art195(1)",
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art195(3-bis)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art195",
+    "article_title": "Applicazione delle sanzioni amministrative pecuniarie",
+    "paragraph": "3-bis",
+    "language": "it",
+    "text_it": "((3-bis. A decorrere dal 1 gennaio 2005, la misura delle sanzioni amministrative pecuniarie, aggiornata ai sensi del comma 3, è oggetto di arrotondamento all'unità di euro, per eccesso se la frazione decimale è pari o superiore a 50 centesimi di euro, ovvero per difetto se è inferiore a detto limite))",
+    "text": "((3-bis. A decorrere dal 1 gennaio 2005, la misura delle sanzioni amministrative pecuniarie, aggiornata ai sensi del comma 3, è oggetto di arrotondamento all'unità di euro, per eccesso se la frazione decimale è pari o superiore a 50 centesimi di euro, ovvero per difetto se è inferiore a detto limite))",
+    "source_file": "CDS_Art195.html",
+    "act_links": {},
+    "source_sha256": "e5f53daa36faa1bebd7e258408a6322978a42aaefc963d8f81bb74d2ea31476f",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-2005",
+    "effective_until": "7-8-2009",
+    "refs": [
+      {
+        "target": "CDS:Art195(3)",
+        "kind": "internal",
+        "cited_as": "comma 3",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art196(1)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art196",
+    "article_title": "Principio di solidarietà",
+    "paragraph": "1",
+    "language": "it",
+    "text_it": "1. Per le violazioni punibili con la sanzione amministrativa pecuniaria il proprietario del veicolo, o, in sua vece, l'usufruttuario, l'acquirente con patto di riservato dominio o l'utilizzatore a titolo di locazione finanziaria, è obbligato in solido con l'autore della violazione al pagamento della somma da questi dovuta, se non prova che la circolazione del veicolo è avvenuta contro la sua volontà. Nelle ipotesi di cui all'art. 84 risponde solidalmente il locatario ((e, per i cicolomotori, l'intestatario del contrassegno di identificazione.))",
+    "text": "1. Per le violazioni punibili con la sanzione amministrativa pecuniaria il proprietario del veicolo, o, in sua vece, l'usufruttuario, l'acquirente con patto di riservato dominio o l'utilizzatore a titolo di locazione finanziaria, è obbligato in solido con l'autore della violazione al pagamento della somma da questi dovuta, se non prova che la circolazione del veicolo è avvenuta contro la sua volontà. Nelle ipotesi di cui all'art. 84 risponde solidalmente il locatario ((e, per i cicolomotori, l'intestatario del contrassegno di identificazione.))",
+    "source_file": "CDS_Art196.html",
+    "act_links": {},
+    "source_sha256": "23f1a49af092a096d99c96f3f2aad028dec347c5c53b12157ddf7f1fc91a06f6",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-10-1993",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "CDS:Art84",
+        "kind": "internal",
+        "cited_as": "art. 84",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art196(2)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art196",
+    "article_title": "Principio di solidarietà",
+    "paragraph": "2",
+    "language": "it",
+    "text_it": "2. Se la violazione è commessa da persona capace di intendere e di volere, ma soggetta all'altrui autorità, direzione o vigilanza, la persona rivestita dell'autorità o incaricata della direzione o della vigilanza è obbligata, in solido con l'autore della violazione, al pagamento della somma da questi dovuta, salvo che provi di non aver potuto impedire il fatto.",
+    "text": "2. Se la violazione è commessa da persona capace di intendere e di volere, ma soggetta all'altrui autorità, direzione o vigilanza, la persona rivestita dell'autorità o incaricata della direzione o della vigilanza è obbligata, in solido con l'autore della violazione, al pagamento della somma da questi dovuta, salvo che provi di non aver potuto impedire il fatto.",
+    "source_file": "CDS_Art196.html",
+    "act_links": {},
+    "source_sha256": "23f1a49af092a096d99c96f3f2aad028dec347c5c53b12157ddf7f1fc91a06f6",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-10-1993",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art196(3)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art196",
+    "article_title": "Principio di solidarietà",
+    "paragraph": "3",
+    "language": "it",
+    "text_it": "3. Se la violazione è commessa dal rappresentante o dal dipendente di una persona giuridica o di un ente o associazione privi di personalità giuridica o comunque da un imprenditore, nell'esercizio delle proprie funzioni o incombenze, la persona giuridica o l'ente o associazione o l'imprenditore è obbligato, in solido con l'autore della violazione, al pagamento della somma da questi dovuta.",
+    "text": "3. Se la violazione è commessa dal rappresentante o dal dipendente di una persona giuridica o di un ente o associazione privi di personalità giuridica o comunque da un imprenditore, nell'esercizio delle proprie funzioni o incombenze, la persona giuridica o l'ente o associazione o l'imprenditore è obbligato, in solido con l'autore della violazione, al pagamento della somma da questi dovuta.",
+    "source_file": "CDS_Art196.html",
+    "act_links": {},
+    "source_sha256": "23f1a49af092a096d99c96f3f2aad028dec347c5c53b12157ddf7f1fc91a06f6",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-10-1993",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art196(4)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art196",
+    "article_title": "Principio di solidarietà",
+    "paragraph": "4",
+    "language": "it",
+    "text_it": "4. Nei casi di cui ai commi 1, 2 e 3, chi ha versato la somma stabilita per la violazione ha diritto di regresso per l'intero nei confronti dell'autore della violazione stessa.",
+    "text": "4. Nei casi di cui ai commi 1, 2 e 3, chi ha versato la somma stabilita per la violazione ha diritto di regresso per l'intero nei confronti dell'autore della violazione stessa.",
+    "source_file": "CDS_Art196.html",
+    "act_links": {},
+    "source_sha256": "23f1a49af092a096d99c96f3f2aad028dec347c5c53b12157ddf7f1fc91a06f6",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-10-1993",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "CDS:Art196(1)",
+        "kind": "internal",
+        "cited_as": "commi 1, 2 e 3",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art196(2)",
+        "kind": "internal",
+        "cited_as": "commi 1, 2 e 3",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art196(3)",
+        "kind": "internal",
+        "cited_as": "commi 1, 2 e 3",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art200(1)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art200",
+    "article_title": "Contestazione e verbalizzazione delle violazioni",
+    "paragraph": "1",
+    "language": "it",
+    "text_it": "1. La violazione, quando è possibile, deve essere immediatamente contestata tanto al trasgressore quanto alla persona che sia obbligata in solido al pagamento della somma dovuta.",
+    "text": "1. La violazione, quando è possibile, deve essere immediatamente contestata tanto al trasgressore quanto alla persona che sia obbligata in solido al pagamento della somma dovuta.",
+    "source_file": "CDS_Art200.html",
+    "act_links": {},
+    "source_sha256": "b9b188e8bdd98bfb7456b3e8cd0a4f201ea8a6b3da06a6b6516d21e34338ba5d",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-1993",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art200(2)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art200",
+    "article_title": "Contestazione e verbalizzazione delle violazioni",
+    "paragraph": "2",
+    "language": "it",
+    "text_it": "2. Dell'avvenuta contestazione deve essere redatto verbale contenente anche le dichiarazioni che gli interessati chiedono che vi siano inserite. Nel regolamento è indicato il relativo modello.",
+    "text": "2. Dell'avvenuta contestazione deve essere redatto verbale contenente anche le dichiarazioni che gli interessati chiedono che vi siano inserite. Nel regolamento è indicato il relativo modello.",
+    "source_file": "CDS_Art200.html",
+    "act_links": {},
+    "source_sha256": "b9b188e8bdd98bfb7456b3e8cd0a4f201ea8a6b3da06a6b6516d21e34338ba5d",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-1993",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art200(3)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art200",
+    "article_title": "Contestazione e verbalizzazione delle violazioni",
+    "paragraph": "3",
+    "language": "it",
+    "text_it": "3. Copia del verbale deve essere consegnata al trasgressore e, se presente, alla persona obbligata in solido.",
+    "text": "3. Copia del verbale deve essere consegnata al trasgressore e, se presente, alla persona obbligata in solido.",
+    "source_file": "CDS_Art200.html",
+    "act_links": {},
+    "source_sha256": "b9b188e8bdd98bfb7456b3e8cd0a4f201ea8a6b3da06a6b6516d21e34338ba5d",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-1993",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art200(4)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art200",
+    "article_title": "Contestazione e verbalizzazione delle violazioni",
+    "paragraph": "4",
+    "language": "it",
+    "text_it": "4. Copia del verbale è consegnata immediatamente all'ufficio o comando da cui dipende l'agente accertatore.",
+    "text": "4. Copia del verbale è consegnata immediatamente all'ufficio o comando da cui dipende l'agente accertatore.",
+    "source_file": "CDS_Art200.html",
+    "act_links": {},
+    "source_sha256": "b9b188e8bdd98bfb7456b3e8cd0a4f201ea8a6b3da06a6b6516d21e34338ba5d",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-1993",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art201(1)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "1",
+    "language": "it",
+    "text_it": "1. Qualora la violazione non possa essere immediatamente contestata, il verbale, con gli estremi precisi e dettagliati della violazione e con la indicazione dei motivi che hanno reso impossibile la contestazione immediata, deve, entro centocinquanta giorni dall'accertamento, essere notificato all'effettivo trasgressore o, quando questi non sia stato identificato e si tratti di violazione commessa dal conducente di un veicolo a motore, munito di targa, ad uno dei soggetti indicati nell'art. 196, quale risulta dai pubblici registri alla data dell'accertamento. Se si tratta di ciclomotore la notificazione deve essere fatta all'intestatario del contrassegno di identificazione. Nel caso di accertamento della violazione nei confronti dell'intestatario del veicolo che abbia dichiarato il domicilio legale ai sensi dell'articolo 134, comma 1-bis, la notificazione del verbale è validamente eseguita quando sia stata effettuata presso il medesimo domicilio legale dichiarato dall'interessato. Qualora l'effettivo trasgressore od altro dei soggetti obbligati sia identificato successivamente alla commissione della violazione la notificazione può essere effettuata agli stessi entro centocinquanta giorni dalla data in cui risultino dai pubblici registri o nell'archivio nazionale dei veicoli l'intestazione del veicolo e le altre indicazioni identificative degli interessati o comunque dalla data in cui la pubblica amministrazione è posta in grado di provvedere alla loro identificazione. Per i residenti all'estero la notifica deve essere effettuata entro trecentosessanta giorni dall'accertamento. (17)",
+    "text": "1. Qualora la violazione non possa essere immediatamente contestata, il verbale, con gli estremi precisi e dettagliati della violazione e con la indicazione dei motivi che hanno reso impossibile la contestazione immediata, deve, entro centocinquanta giorni dall'accertamento, essere notificato all'effettivo trasgressore o, quando questi non sia stato identificato e si tratti di violazione commessa dal conducente di un veicolo a motore, munito di targa, ad uno dei soggetti indicati nell'art. 196, quale risulta dai pubblici registri alla data dell'accertamento. Se si tratta di ciclomotore la notificazione deve essere fatta all'intestatario del contrassegno di identificazione. Nel caso di accertamento della violazione nei confronti dell'intestatario del veicolo che abbia dichiarato il domicilio legale ai sensi dell'articolo 134, comma 1-bis, la notificazione del verbale è validamente eseguita quando sia stata effettuata presso il medesimo domicilio legale dichiarato dall'interessato. Qualora l'effettivo trasgressore od altro dei soggetti obbligati sia identificato successivamente alla commissione della violazione la notificazione può essere effettuata agli stessi entro centocinquanta giorni dalla data in cui risultino dai pubblici registri o nell'archivio nazionale dei veicoli l'intestazione del veicolo e le altre indicazioni identificative degli interessati o comunque dalla data in cui la pubblica amministrazione è posta in grado di provvedere alla loro identificazione. Per i residenti all'estero la notifica deve essere effettuata entro trecentosessanta giorni dall'accertamento. (17)",
+    "source_file": "CDS_Art201.html",
+    "act_links": {},
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "CDS:Art196",
+        "kind": "internal",
+        "cited_as": "art. 196",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art134(1-bis)",
+        "kind": "internal",
+        "cited_as": "articolo 134, comma 1-bis",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art201(1-bis)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "1-bis",
+    "language": "it",
+    "text_it": "1-bis. Fermo restando quanto indicato dal comma 1, nei seguenti casi la contestazione immediata non è necessaria e agli interessati sono notificati gli estremi della violazione nei termini di cui al comma 1: a) impossibilità di raggiungere un veicolo lanciato ad eccessiva velocità; b) attraversamento di un incrocio con il semaforo indicante la luce rossa; c) sorpasso vietato; d) accertamento della violazione in assenza del trasgressore e del proprietario del veicolo; e) accertamento della violazione per mezzo di appositi apparecchi di rilevamento direttamente gestiti dagli organi di Polizia stradale e nella loro disponibilità che consentono la determinazione dell'illecito in tempo successivo poiché il veicolo oggetto del rilievo è a distanza dal posto di accertamento o comunque nell'impossibilità di essere fermato in tempo utile o nei modi regolamentari; f) accertamento effettuato con i dispositivi di cui all'articolo 4 del decreto-legge 20 giugno 2002, n. 121, convertito, con modificazioni, dalla legge 1 agosto 2002, n. 168, e successive modificazioni; g) rilevazione degli accessi di veicoli nelle zone a traffico limitato e circolazione sulle corsie riservate attraverso i dispositivi previsti dall'articolo 17, comma 133-bis, della legge 15 maggio 1997, n. 127.",
+    "text": "1-bis. Fermo restando quanto indicato dal comma 1, nei seguenti casi la contestazione immediata non è necessaria e agli interessati sono notificati gli estremi della violazione nei termini di cui al comma 1: a) impossibilità di raggiungere un veicolo lanciato ad eccessiva velocità; b) attraversamento di un incrocio con il semaforo indicante la luce rossa; c) sorpasso vietato; d) accertamento della violazione in assenza del trasgressore e del proprietario del veicolo; e) accertamento della violazione per mezzo di appositi apparecchi di rilevamento direttamente gestiti dagli organi di Polizia stradale e nella loro disponibilità che consentono la determinazione dell'illecito in tempo successivo poiché il veicolo oggetto del rilievo è a distanza dal posto di accertamento o comunque nell'impossibilità di essere fermato in tempo utile o nei modi regolamentari; f) accertamento effettuato con i dispositivi di cui all'articolo 4 del decreto-legge 20 giugno 2002, n. 121, convertito, con modificazioni, dalla legge 1 agosto 2002, n. 168, e successive modificazioni; g) rilevazione degli accessi di veicoli nelle zone a traffico limitato e circolazione sulle corsie riservate attraverso i dispositivi previsti dall'articolo 17, comma 133-bis, della legge 15 maggio 1997, n. 127.",
+    "source_file": "CDS_Art201.html",
+    "act_links": {
+      "articolo 4 del decreto-legge 20 giugno 2002, n. 121": "urn:nir:stato:decreto.legge:2002-06-20;121~art4",
+      "legge 1 agosto 2002, n. 168": "urn:nir:stato:legge:2002-08-01;168",
+      "articolo 17, comma 133-bis, della legge 15 maggio 1997, n. 127": "urn:nir:stato:legge:1997-05-15;127~art17-com133bis"
+    },
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "DL121-2002:Art4",
+        "kind": "external",
+        "cited_as": "articolo 4 del decreto-legge 20 giugno 2002, n. 121",
+        "in_scope": false
+      },
+      {
+        "target": "L127-1997:Art17(133-bis)",
+        "kind": "external",
+        "cited_as": "articolo 17, comma 133-bis, della legge 15 maggio 1997, n. 127",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art201(1)",
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      },
+      {
+        "target": "urn:nir:stato:legge:2002-08-01;168",
+        "kind": "external",
+        "cited_as": "legge 1 agosto 2002, n. 168",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art201(1-ter)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "1-ter",
+    "language": "it",
+    "text_it": "1-ter. Nei casi diversi da quelli di cui al comma 1-bis nei quali non è avvenuta la contestazione immediata, il verbale notificato agli interessati deve contenere anche l'indicazione dei motivi che hanno reso impossibile la contestazione immediata. Nei casi previsti alle lettere b), f) e g) del comma 1-bis non è necessaria la presenza degli organi di polizia qualora l'accertamento avvenga mediante rilievo con apposite apparecchiature debitamente omologate.",
+    "text": "1-ter. Nei casi diversi da quelli di cui al comma 1-bis nei quali non è avvenuta la contestazione immediata, il verbale notificato agli interessati deve contenere anche l'indicazione dei motivi che hanno reso impossibile la contestazione immediata. Nei casi previsti alle lettere b), f) e g) del comma 1-bis non è necessaria la presenza degli organi di polizia qualora l'accertamento avvenga mediante rilievo con apposite apparecchiature debitamente omologate.",
+    "source_file": "CDS_Art201.html",
+    "act_links": {},
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "CDS:Art201(1-bis)",
+        "kind": "internal",
+        "cited_as": "comma 1-bis",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 1
+  },
+  {
+    "node_id": "CDS:Art201(2)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "2",
+    "language": "it",
+    "text_it": "2. Qualora la residenza, la dimora o il domicilio del soggetto cui deve essere effettuata la notifica non siano noti, la notifica stessa non è obbligatoria nei confronti di quel soggetto e si effettua agli altri soggetti di cui al comma 1.",
+    "text": "2. Qualora la residenza, la dimora o il domicilio del soggetto cui deve essere effettuata la notifica non siano noti, la notifica stessa non è obbligatoria nei confronti di quel soggetto e si effettua agli altri soggetti di cui al comma 1.",
+    "source_file": "CDS_Art201.html",
+    "act_links": {},
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "CDS:Art201(1)",
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art201(2-bis)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "2-bis",
+    "language": "it",
+    "text_it": "((2-bis. Le informazioni utili ai fini della notifica del verbale all'effettivo trasgressore ed agli altri soggetti obbligati possono essere assunte anche dall'Anagrafe tributaria))",
+    "text": "((2-bis. Le informazioni utili ai fini della notifica del verbale all'effettivo trasgressore ed agli altri soggetti obbligati possono essere assunte anche dall'Anagrafe tributaria))",
+    "source_file": "CDS_Art201.html",
+    "act_links": {},
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art201(3)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "3",
+    "language": "it",
+    "text_it": "3. Alla notificazione si provvede a mezzo degli organi indicati nell' art. 12, dei messi comunali o di un funzionario dell'amministrazione che ha accertato la violazione, con le modalità previste dal codice di procedura civile, ovvero a mezzo della posta, secondo le norme sulle notificazioni a mezzo del servizio postale. Nelle medesime forme si effettua la notificazione dei provvedimenti di revisione, sospensione e revoca della patente di guida e di sospensione della carta di circolazione. Comunque, le notificazioni si intendono validamente eseguite quando siano fatte alla residenza, domicilio o sede del soggetto, risultante dalla carta di circolazione o dall'archivio nazionale dei veicoli istituito presso il Dipartimento per i trasporti terrestri o dal P.R.A. o dalla patente di guida del conducente.",
+    "text": "3. Alla notificazione si provvede a mezzo degli organi indicati nell' art. 12, dei messi comunali o di un funzionario dell'amministrazione che ha accertato la violazione, con le modalità previste dal codice di procedura civile, ovvero a mezzo della posta, secondo le norme sulle notificazioni a mezzo del servizio postale. Nelle medesime forme si effettua la notificazione dei provvedimenti di revisione, sospensione e revoca della patente di guida e di sospensione della carta di circolazione. Comunque, le notificazioni si intendono validamente eseguite quando siano fatte alla residenza, domicilio o sede del soggetto, risultante dalla carta di circolazione o dall'archivio nazionale dei veicoli istituito presso il Dipartimento per i trasporti terrestri o dal P.R.A. o dalla patente di guida del conducente.",
+    "source_file": "CDS_Art201.html",
+    "act_links": {
+      "codice di procedura civile": "urn:nir:stato:codice.procedura.civile:1940-10-28;1443"
+    },
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "CDS:Art12",
+        "kind": "internal",
+        "cited_as": "art. 12",
+        "in_scope": false
+      },
+      {
+        "target": "urn:nir:stato:codice.procedura.civile:1940-10-28;1443",
+        "kind": "external",
+        "cited_as": "codice di procedura civile",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art201(4)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "4",
+    "language": "it",
+    "text_it": "4. Le spese di accertamento e di notificazione sono poste a carico di chi è tenuto al pagamento della sanzione amministrativa pecuniaria.",
+    "text": "4. Le spese di accertamento e di notificazione sono poste a carico di chi è tenuto al pagamento della sanzione amministrativa pecuniaria.",
+    "source_file": "CDS_Art201.html",
+    "act_links": {},
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art201(5)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "5",
+    "language": "it",
+    "text_it": "5. L'obbligo di pagare la somma dovuta per la violazione, a titolo di sanzione amministrativa pecuniaria, si estingue nei confronti del soggetto a cui la notificazione non sia stata effettuata nel termine prescritto.",
+    "text": "5. L'obbligo di pagare la somma dovuta per la violazione, a titolo di sanzione amministrativa pecuniaria, si estingue nei confronti del soggetto a cui la notificazione non sia stata effettuata nel termine prescritto.",
+    "source_file": "CDS_Art201.html",
+    "act_links": {},
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art201(5-bis)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art201",
+    "article_title": "Notificazione delle violazioni",
+    "paragraph": "5-bis",
+    "language": "it",
+    "text_it": "5-bis. Nel caso di accertamento di violazione per divieto di fermata e di sosta ovvero di violazione del divieto di accesso o transito nelle zone a traffico limitato, nelle aree pedonali o in zone interdette alla circolazione, mediante apparecchi di rilevamento a distanza, quando dal pubblico registro automobilistico o dal registro della motorizzazione il veicolo risulta intestato a soggetto pubblico istituzionale, individuato con decreto del Ministro dell'interno, il comando o l'ufficio che procede interrompe la procedura sanzionatoria per comunicare al soggetto intestatario del veicolo l'inizio del procedimento al fine di conoscere, tramite il responsabile dell'ufficio da cui dipende il conducente del veicolo, se lo stesso, in occasione della commessa violazione, si trovava in una delle condizioni previste dall'articolo 4 della legge 24 novembre 1981, n. 689. In caso di sussistenza dell'esclusione della responsabilità, il comando o l'ufficio procedente trasmette gli atti al prefetto ai sensi dell'articolo 203 per l'archiviazione. In caso contrario, si procede alla notifica del verbale al soggetto interessato ai sensi dell'articolo 196, comma 1; dall'interruzione della procedura fino alla risposta del soggetto intestatario del veicolo rimangono sospesi i termini per la notifica.",
+    "text": "5-bis. Nel caso di accertamento di violazione per divieto di fermata e di sosta ovvero di violazione del divieto di accesso o transito nelle zone a traffico limitato, nelle aree pedonali o in zone interdette alla circolazione, mediante apparecchi di rilevamento a distanza, quando dal pubblico registro automobilistico o dal registro della motorizzazione il veicolo risulta intestato a soggetto pubblico istituzionale, individuato con decreto del Ministro dell'interno, il comando o l'ufficio che procede interrompe la procedura sanzionatoria per comunicare al soggetto intestatario del veicolo l'inizio del procedimento al fine di conoscere, tramite il responsabile dell'ufficio da cui dipende il conducente del veicolo, se lo stesso, in occasione della commessa violazione, si trovava in una delle condizioni previste dall'articolo 4 della legge 24 novembre 1981, n. 689. In caso di sussistenza dell'esclusione della responsabilità, il comando o l'ufficio procedente trasmette gli atti al prefetto ai sensi dell'articolo 203 per l'archiviazione. In caso contrario, si procede alla notifica del verbale al soggetto interessato ai sensi dell'articolo 196, comma 1; dall'interruzione della procedura fino alla risposta del soggetto intestatario del veicolo rimangono sospesi i termini per la notifica.",
+    "source_file": "CDS_Art201.html",
+    "act_links": {
+      "articolo 4 della legge 24 novembre 1981, n. 689": "urn:nir:stato:legge:1981-11-24;689~art4"
+    },
+    "source_sha256": "72b05d896e98fecf49023b84e8c22e56027577c7bbbadd1202e9f26954cddc79",
+    "snapshot": "2009-01-01",
+    "effective_from": "10-8-2005",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "L689:Art4",
+        "kind": "external",
+        "cited_as": "articolo 4 della legge 24 novembre 1981, n. 689",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art203",
+        "kind": "internal",
+        "cited_as": "articolo 203",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art196(1)",
+        "kind": "internal",
+        "cited_as": "articolo 196, comma 1",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art202(1)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art202",
+    "article_title": "Pagamento in misura ridotta",
+    "paragraph": "1",
+    "language": "it",
+    "text_it": "1. Per le violazioni per le quali il presente codice stabilisce una sanzione amministrativa pecuniaria ferma restando l'applicazione delle eventuali sanzioni accessorie, il trasgressore è ammesso a pagare, entro sessanta giorni dalla contestazione o dalla notificazione, una somma pari al minimo fissato dalle singole norme.",
+    "text": "1. Per le violazioni per le quali il presente codice stabilisce una sanzione amministrativa pecuniaria ferma restando l'applicazione delle eventuali sanzioni accessorie, il trasgressore è ammesso a pagare, entro sessanta giorni dalla contestazione o dalla notificazione, una somma pari al minimo fissato dalle singole norme.",
+    "source_file": "CDS_Art202.html",
+    "act_links": {},
+    "source_sha256": "e7b63718ea5547afd51c845bc338a24cbd350f36f0cade2948590b44b54cfc98",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-1-2000",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art202(2)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art202",
+    "article_title": "Pagamento in misura ridotta",
+    "paragraph": "2",
+    "language": "it",
+    "text_it": "2. Il trasgressore può corrispondere la somma dovuta presso l'ufficio dal quale dipende l'agente accertatore oppure a mezzo di versamento in conto corrente postale, oppure, se l'amministrazione lo prevede, a mezzo di conto corrente bancario. All'uopo, nel verbale contestato o notificato devono essere indicate le modalità di pagamento, con il richiamo delle norme sui versamenti in conto corrente postale, o, eventualmente, su quelli in conto corrente bancario.",
+    "text": "2. Il trasgressore può corrispondere la somma dovuta presso l'ufficio dal quale dipende l'agente accertatore oppure a mezzo di versamento in conto corrente postale, oppure, se l'amministrazione lo prevede, a mezzo di conto corrente bancario. All'uopo, nel verbale contestato o notificato devono essere indicate le modalità di pagamento, con il richiamo delle norme sui versamenti in conto corrente postale, o, eventualmente, su quelli in conto corrente bancario.",
+    "source_file": "CDS_Art202.html",
+    "act_links": {},
+    "source_sha256": "e7b63718ea5547afd51c845bc338a24cbd350f36f0cade2948590b44b54cfc98",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-1-2000",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art202(3)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art202",
+    "article_title": "Pagamento in misura ridotta",
+    "paragraph": "3",
+    "language": "it",
+    "text_it": "3. Il pagamento in misura ridotta non è consentito quando il trasgressore non abbia ottemperato all'invito a fermarsi ovvero, trattandosi di conducente di veicolo a motore, si sia rifiutato di esibire il documento di circolazione, la patente di guida o qualsiasi altro documento che, ai sensi delle presenti norme, deve avere con sé; in tal caso il verbale di contestazione della violazione deve essere trasmesso al prefetto entro dieci giorni dall'identificazione.",
+    "text": "3. Il pagamento in misura ridotta non è consentito quando il trasgressore non abbia ottemperato all'invito a fermarsi ovvero, trattandosi di conducente di veicolo a motore, si sia rifiutato di esibire il documento di circolazione, la patente di guida o qualsiasi altro documento che, ai sensi delle presenti norme, deve avere con sé; in tal caso il verbale di contestazione della violazione deve essere trasmesso al prefetto entro dieci giorni dall'identificazione.",
+    "source_file": "CDS_Art202.html",
+    "act_links": {},
+    "source_sha256": "e7b63718ea5547afd51c845bc338a24cbd350f36f0cade2948590b44b54cfc98",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-1-2000",
+    "effective_until": "12-8-2010",
+    "refs": [],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art202(3-bis)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art202",
+    "article_title": "Pagamento in misura ridotta",
+    "paragraph": "3-bis",
+    "language": "it",
+    "text_it": "3-bis. Il pagamento in misura ridotta non è inoltre consentito per le violazioni previste dagli articoli 83, comma 6; 88, comma 3; 97, comma 9; 100, comma 12; 113, comma 5; 114, comma 7; 116, comma 13; 124, comma 4; 136, comma 6; 168, comma 8; 176, comma 19; 216, comma 6; 217, comma 6; 218, comma 6. Per tali violazioni il verbale di contestazione è trasmesso al prefetto del luogo della commessa violazione entro dieci giorni.",
+    "text": "3-bis. Il pagamento in misura ridotta non è inoltre consentito per le violazioni previste dagli articoli 83, comma 6; 88, comma 3; 97, comma 9; 100, comma 12; 113, comma 5; 114, comma 7; 116, comma 13; 124, comma 4; 136, comma 6; 168, comma 8; 176, comma 19; 216, comma 6; 217, comma 6; 218, comma 6. Per tali violazioni il verbale di contestazione è trasmesso al prefetto del luogo della commessa violazione entro dieci giorni.",
+    "source_file": "CDS_Art202.html",
+    "act_links": {},
+    "source_sha256": "e7b63718ea5547afd51c845bc338a24cbd350f36f0cade2948590b44b54cfc98",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-1-2000",
+    "effective_until": "12-8-2010",
+    "refs": [
+      {
+        "target": "CDS:Art83(6)",
+        "kind": "internal",
+        "cited_as": "articoli 83, comma 6",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art88(3)",
+        "kind": "internal",
+        "cited_as": "; 88, comma 3",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art97(9)",
+        "kind": "internal",
+        "cited_as": "; 97, comma 9",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art100(12)",
+        "kind": "internal",
+        "cited_as": "; 100, comma 12",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art113(5)",
+        "kind": "internal",
+        "cited_as": "; 113, comma 5",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art114(7)",
+        "kind": "internal",
+        "cited_as": "; 114, comma 7",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art116(13)",
+        "kind": "internal",
+        "cited_as": "; 116, comma 13",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art124(4)",
+        "kind": "internal",
+        "cited_as": "; 124, comma 4",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art136(6)",
+        "kind": "internal",
+        "cited_as": "; 136, comma 6",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art168(8)",
+        "kind": "internal",
+        "cited_as": "; 168, comma 8",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art176(19)",
+        "kind": "internal",
+        "cited_as": "; 176, comma 19",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art216(6)",
+        "kind": "internal",
+        "cited_as": "; 216, comma 6",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art217(6)",
+        "kind": "internal",
+        "cited_as": "; 217, comma 6",
+        "in_scope": false
+      },
+      {
+        "target": "CDS:Art218(6)",
+        "kind": "internal",
+        "cited_as": "; 218, comma 6",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art203(1)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art203",
+    "article_title": "Ricorso al prefetto",
+    "paragraph": "1",
+    "language": "it",
+    "text_it": "1. Il trasgressore o gli altri soggetti indicati nell'art. 196, nel termine di giorni sessanta dalla contestazione o dalla notificazione, qualora non sia stato effettuato il pagamento in misura ridotta nei casi in cui è consentito, possono proporre ricorso al prefetto del luogo della commessa violazione, da presentarsi all'ufficio o comando cui appartiene l'organo accertatore ovvero da inviarsi agli stessi con raccomandata con ricevuta di ritorno. Con il ricorso possono essere presentati i documenti ritenuti idonei e può essere richiesta l'audizione personale. PERIODO SOPPRESSO DAL D.LGS. 10 SETTEMBRE 1993, N. 360.",
+    "text": "1. Il trasgressore o gli altri soggetti indicati nell'art. 196, nel termine di giorni sessanta dalla contestazione o dalla notificazione, qualora non sia stato effettuato il pagamento in misura ridotta nei casi in cui è consentito, possono proporre ricorso al prefetto del luogo della commessa violazione, da presentarsi all'ufficio o comando cui appartiene l'organo accertatore ovvero da inviarsi agli stessi con raccomandata con ricevuta di ritorno. Con il ricorso possono essere presentati i documenti ritenuti idonei e può essere richiesta l'audizione personale. PERIODO SOPPRESSO DAL D.LGS. 10 SETTEMBRE 1993, N. 360.",
+    "source_file": "CDS_Art203.html",
+    "act_links": {
+      "D.LGS. 10 SETTEMBRE 1993, N. 360": "urn:nir:stato:decreto.legislativo:1993-09-10;360"
+    },
+    "source_sha256": "db8686180a4f0a4f922f7a9c3d424c19f735f8a214c7e21885f1c1f47858bbb9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": "9-11-2021",
+    "refs": [
+      {
+        "target": "CDS:Art196",
+        "kind": "internal",
+        "cited_as": "art. 196",
+        "in_scope": true
+      },
+      {
+        "target": "urn:nir:stato:decreto.legislativo:1993-09-10;360",
+        "kind": "external",
+        "cited_as": "D.LGS. 10 SETTEMBRE 1993, N. 360",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art203(1-bis)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art203",
+    "article_title": "Ricorso al prefetto",
+    "paragraph": "1-bis",
+    "language": "it",
+    "text_it": "1-bis. Il ricorso di cui al comma 1 può essere presentato direttamente al prefetto mediante lettera raccomandata con avviso di ricevimento. In tale caso, per la necessaria istruttoria, il prefetto trasmette all'ufficio o comando cui appartiene l'organo accertatore il ricorso, corredato dei documenti allegati dal ricorrente, nel termine di trenta giorni dalla sua ricezione.",
+    "text": "1-bis. Il ricorso di cui al comma 1 può essere presentato direttamente al prefetto mediante lettera raccomandata con avviso di ricevimento. In tale caso, per la necessaria istruttoria, il prefetto trasmette all'ufficio o comando cui appartiene l'organo accertatore il ricorso, corredato dei documenti allegati dal ricorrente, nel termine di trenta giorni dalla sua ricezione.",
+    "source_file": "CDS_Art203.html",
+    "act_links": {},
+    "source_sha256": "db8686180a4f0a4f922f7a9c3d424c19f735f8a214c7e21885f1c1f47858bbb9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": "9-11-2021",
+    "refs": [
+      {
+        "target": "CDS:Art203(1)",
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art203(2)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art203",
+    "article_title": "Ricorso al prefetto",
+    "paragraph": "2",
+    "language": "it",
+    "text_it": "2. Il responsabile dell'ufficio o del comando cui appartiene l'organo accertatore, è tenuto a trasmettere gli atti al prefetto nel termine di sessanta giorni dal deposito o dal ricevimento del ricorso nei casi di cui al comma 1 e dal ricevimento degli atti da parte del prefetto nei casi di cui al comma 1-bis. Gli atti, corredati dalla prova della avvenuta contestazione o notificazione, devono essere altresì corredati dalle deduzioni tecniche dell'organo accertatore utili a confutare o confermare le risultanze del ricorso.",
+    "text": "2. Il responsabile dell'ufficio o del comando cui appartiene l'organo accertatore, è tenuto a trasmettere gli atti al prefetto nel termine di sessanta giorni dal deposito o dal ricevimento del ricorso nei casi di cui al comma 1 e dal ricevimento degli atti da parte del prefetto nei casi di cui al comma 1-bis. Gli atti, corredati dalla prova della avvenuta contestazione o notificazione, devono essere altresì corredati dalle deduzioni tecniche dell'organo accertatore utili a confutare o confermare le risultanze del ricorso.",
+    "source_file": "CDS_Art203.html",
+    "act_links": {},
+    "source_sha256": "db8686180a4f0a4f922f7a9c3d424c19f735f8a214c7e21885f1c1f47858bbb9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": "9-11-2021",
+    "refs": [
+      {
+        "target": "CDS:Art203(1)",
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art203(1-bis)",
+        "kind": "internal",
+        "cited_as": "comma 1-bis",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art203(3)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art203",
+    "article_title": "Ricorso al prefetto",
+    "paragraph": "3",
+    "language": "it",
+    "text_it": "3. Qualora nei termini previsti non sia stato proposto ricorso e non sia avvenuto il pagamento in misura ridotta, il verbale, in deroga alle disposizioni di cui all'art. 17 della legge 24 novembre 1981, n. 689, costituisce titolo esecutivo per una somma pari alla metà del massimo della sanzione amministrativa edittale e per le spese di procedimento.",
+    "text": "3. Qualora nei termini previsti non sia stato proposto ricorso e non sia avvenuto il pagamento in misura ridotta, il verbale, in deroga alle disposizioni di cui all'art. 17 della legge 24 novembre 1981, n. 689, costituisce titolo esecutivo per una somma pari alla metà del massimo della sanzione amministrativa edittale e per le spese di procedimento.",
+    "source_file": "CDS_Art203.html",
+    "act_links": {
+      "art. 17 della legge 24 novembre 1981, n. 689": "urn:nir:stato:legge:1981-11-24;689~art17"
+    },
+    "source_sha256": "db8686180a4f0a4f922f7a9c3d424c19f735f8a214c7e21885f1c1f47858bbb9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": "9-11-2021",
+    "refs": [
+      {
+        "target": "L689:Art17",
+        "kind": "external",
+        "cited_as": "art. 17 della legge 24 novembre 1981, n. 689",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art204(1)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art204",
+    "article_title": "Provvedimenti del prefetto",
+    "paragraph": "1",
+    "language": "it",
+    "text_it": "1. Il prefetto, esaminati il verbale e gli atti prodotti dall'ufficio o comando accertatore, nonché il ricorso e i documenti allegati, sentiti gli interessati che ne abbiano fatta richiesta, se ritiene fondato l'accertamento ((adotta, entro centoventi giorni decorrenti dalla data di ricezione degli atti da parte dell'ufficio accertatore, secondo quanto stabilito al comma 2 dell'articolo 203)), ordinanza motivata con la quale ingiunge il pagamento di una somma determinata, nel limite non inferiore al doppio del minimo edittale per ogni singola violazione, secondo i criteri dell'articolo 195, comma 2. L'ingiunzione comprende anche le spese ed è notificata all'autore della violazione ed alle altre persone che sono tenute al pagamento ai sensi del presente titolo. Ove, invece, non ritenga fondato l'accertamento, il prefetto, nello stesso termine , emette ordinanza motivata di archiviazione degli atti, comunicandola integralmente all'ufficio o comando cui appartiene l'organo accertatore, il quale ne dà notizia ai ricorrenti. (34) (41)",
+    "text": "1. Il prefetto, esaminati il verbale e gli atti prodotti dall'ufficio o comando accertatore, nonché il ricorso e i documenti allegati, sentiti gli interessati che ne abbiano fatta richiesta, se ritiene fondato l'accertamento ((adotta, entro centoventi giorni decorrenti dalla data di ricezione degli atti da parte dell'ufficio accertatore, secondo quanto stabilito al comma 2 dell'articolo 203)), ordinanza motivata con la quale ingiunge il pagamento di una somma determinata, nel limite non inferiore al doppio del minimo edittale per ogni singola violazione, secondo i criteri dell'articolo 195, comma 2. L'ingiunzione comprende anche le spese ed è notificata all'autore della violazione ed alle altre persone che sono tenute al pagamento ai sensi del presente titolo. Ove, invece, non ritenga fondato l'accertamento, il prefetto, nello stesso termine , emette ordinanza motivata di archiviazione degli atti, comunicandola integralmente all'ufficio o comando cui appartiene l'organo accertatore, il quale ne dà notizia ai ricorrenti. (34) (41)",
+    "source_file": "CDS_Art204.html",
+    "act_links": {},
+    "source_sha256": "c22952234aa5daeef9e1a9ddfa88a1c91dd717d540573d044ea6ff57284033f9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": null,
+    "refs": [
+      {
+        "target": "CDS:Art203(2)",
+        "kind": "internal",
+        "cited_as": "comma 2 dell'articolo 203",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art195(2)",
+        "kind": "internal",
+        "cited_as": "articolo 195, comma 2",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 2
+  },
+  {
+    "node_id": "CDS:Art204(1-bis)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art204",
+    "article_title": "Provvedimenti del prefetto",
+    "paragraph": "1-bis",
+    "language": "it",
+    "text_it": "1-bis. I termini di cui ai commi 1-bis e 2 dell'articolo 203 e al comma 1 del presente articolo sono perentori e si cumulano tra loro ai fini della considerazione di tempestività dell'adozione dell'ordinanza-ingiunzione. Decorsi detti termini senza che sia stata adottata l'ordinanza del prefetto, il ricorso si intende accolto.",
+    "text": "1-bis. I termini di cui ai commi 1-bis e 2 dell'articolo 203 e al comma 1 del presente articolo sono perentori e si cumulano tra loro ai fini della considerazione di tempestività dell'adozione dell'ordinanza-ingiunzione. Decorsi detti termini senza che sia stata adottata l'ordinanza del prefetto, il ricorso si intende accolto.",
+    "source_file": "CDS_Art204.html",
+    "act_links": {},
+    "source_sha256": "c22952234aa5daeef9e1a9ddfa88a1c91dd717d540573d044ea6ff57284033f9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": null,
+    "refs": [
+      {
+        "target": "CDS:Art203(1-bis)",
+        "kind": "internal",
+        "cited_as": "commi 1-bis e 2 dell'articolo 203",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art203(2)",
+        "kind": "internal",
+        "cited_as": "commi 1-bis e 2 dell'articolo 203",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art204(1)",
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "CDS:Art204(1-ter)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art204",
+    "article_title": "Provvedimenti del prefetto",
+    "paragraph": "1-ter",
+    "language": "it",
+    "text_it": "1-ter. Quando il ricorrente ha fatto richiesta di audizione personale, il termine di cui al comma 1 si interrompe con la notifica dell'invito al ricorrente per la presentazione all'audizione. Detto termine resta sospeso fino alla data di espletamento dell'audizione o, in caso di mancata presentazione del ricorrente, comunque fino alla data fissata per l'audizione stessa. Se il ricorrente non si presenta alla data fissata per l'audizione, senza allegare giustificazione della sua assenza, il prefetto decide sul ricorso, senza ulteriori formalità.",
+    "text": "1-ter. Quando il ricorrente ha fatto richiesta di audizione personale, il termine di cui al comma 1 si interrompe con la notifica dell'invito al ricorrente per la presentazione all'audizione. Detto termine resta sospeso fino alla data di espletamento dell'audizione o, in caso di mancata presentazione del ricorrente, comunque fino alla data fissata per l'audizione stessa. Se il ricorrente non si presenta alla data fissata per l'audizione, senza allegare giustificazione della sua assenza, il prefetto decide sul ricorso, senza ulteriori formalità.",
+    "source_file": "CDS_Art204.html",
+    "act_links": {},
+    "source_sha256": "c22952234aa5daeef9e1a9ddfa88a1c91dd717d540573d044ea6ff57284033f9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": null,
+    "refs": [
+      {
+        "target": "CDS:Art204(1)",
+        "kind": "internal",
+        "cited_as": "comma 1",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "CDS:Art204(2)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art204",
+    "article_title": "Provvedimenti del prefetto",
+    "paragraph": "2",
+    "language": "it",
+    "text_it": "2. ((L'ordinanza-ingiunzione di pagamento della sanzione amministrativa pecuniaria deve essere notificata, nel termine di centocinquanta giorni dalla sua adozione, nelle forme previste dall'articolo 201)). Il pagamento della somma ingiunta e delle relative spese deve essere effettuato, entro il termine di trenta giorni dalla notificazione, all'ufficio del registro o al diverso ufficio indicato nella stessa ingiunzione. L'ufficio del registro che ha ricevuto il pagamento, entro trenta giorni dalla sua effettuazione, ne dà comunicazione al prefetto e all'ufficio o comando accertatore.",
+    "text": "2. ((L'ordinanza-ingiunzione di pagamento della sanzione amministrativa pecuniaria deve essere notificata, nel termine di centocinquanta giorni dalla sua adozione, nelle forme previste dall'articolo 201)). Il pagamento della somma ingiunta e delle relative spese deve essere effettuato, entro il termine di trenta giorni dalla notificazione, all'ufficio del registro o al diverso ufficio indicato nella stessa ingiunzione. L'ufficio del registro che ha ricevuto il pagamento, entro trenta giorni dalla sua effettuazione, ne dà comunicazione al prefetto e all'ufficio o comando accertatore.",
+    "source_file": "CDS_Art204.html",
+    "act_links": {},
+    "source_sha256": "c22952234aa5daeef9e1a9ddfa88a1c91dd717d540573d044ea6ff57284033f9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": null,
+    "refs": [
+      {
+        "target": "CDS:Art201",
+        "kind": "internal",
+        "cited_as": "articolo 201",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 3
+  },
+  {
+    "node_id": "CDS:Art204(3)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art204",
+    "article_title": "Provvedimenti del prefetto",
+    "paragraph": "3",
+    "language": "it",
+    "text_it": "3. L'ordinanza-ingiunzione, trascorso il termine per il pagamento della sanzione amministrativa pecuniaria, costituisce titolo esecutivo per l'ammontare della somma ingiunta e delle relative spese.",
+    "text": "3. L'ordinanza-ingiunzione, trascorso il termine per il pagamento della sanzione amministrativa pecuniaria, costituisce titolo esecutivo per l'ammontare della somma ingiunta e delle relative spese.",
+    "source_file": "CDS_Art204.html",
+    "act_links": {},
+    "source_sha256": "c22952234aa5daeef9e1a9ddfa88a1c91dd717d540573d044ea6ff57284033f9",
+    "snapshot": "2009-01-01",
+    "effective_from": "13-8-2003",
+    "effective_until": null,
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "CDS:Art206(1)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art206",
+    "article_title": "Riscossione dei proventi delle sanzioni amministrative pecuniarie",
+    "paragraph": "1",
+    "language": "it",
+    "text_it": "1. Se il pagamento non è effettuato nei termini previsti dagli articoli 202 e 204, salvo quanto disposto dall'ultimo comma dell'art. 22 della legge 24 novembre 1981, n. 689, la riscossione delle somme dovute a titolo di sanzione amministrativa pecuniaria è regolata dall'art. 27 della stessa legge 24 novembre 1981, n. 689.",
+    "text": "1. Se il pagamento non è effettuato nei termini previsti dagli articoli 202 e 204, salvo quanto disposto dall'ultimo comma dell'art. 22 della legge 24 novembre 1981, n. 689, la riscossione delle somme dovute a titolo di sanzione amministrativa pecuniaria è regolata dall'art. 27 della stessa legge 24 novembre 1981, n. 689.",
+    "source_file": "CDS_Art206.html",
+    "act_links": {
+      "legge 24 novembre 1981, n. 689": "urn:nir:stato:legge:1981-11-24;689"
+    },
+    "source_sha256": "9ca5eef25053e47facc2cf08c34bbb01163a27b413ecd8c1b9eb6766fe93193c",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-1993",
+    "effective_until": null,
+    "refs": [
+      {
+        "target": "CDS:Art202",
+        "kind": "internal",
+        "cited_as": "articoli 202 e 204",
+        "in_scope": true
+      },
+      {
+        "target": "CDS:Art204",
+        "kind": "internal",
+        "cited_as": "articoli 202 e 204",
+        "in_scope": true
+      },
+      {
+        "target": "L689:Art22",
+        "kind": "external",
+        "cited_as": "art. 22 della legge 24 novembre 1981, n. 689",
+        "in_scope": false
+      },
+      {
+        "target": "L689:Art27",
+        "kind": "external",
+        "cited_as": "art. 27 della stessa legge 24 novembre 1981, n. 689",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 3
+  },
+  {
+    "node_id": "CDS:Art206(2)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art206",
+    "article_title": "Riscossione dei proventi delle sanzioni amministrative pecuniarie",
+    "paragraph": "2",
+    "language": "it",
+    "text_it": "2. I ruoli per i titoli esecutivi, i cui proventi spettano allo Stato, sono predisposti dal prefetto competente per territorio della commessa violazione. Se i proventi spettano ad ente diverso, i ruoli sono predisposti dalle amministrazioni da cui dipende l'organo accertatore.",
+    "text": "2. I ruoli per i titoli esecutivi, i cui proventi spettano allo Stato, sono predisposti dal prefetto competente per territorio della commessa violazione. Se i proventi spettano ad ente diverso, i ruoli sono predisposti dalle amministrazioni da cui dipende l'organo accertatore.",
+    "source_file": "CDS_Art206.html",
+    "act_links": {},
+    "source_sha256": "9ca5eef25053e47facc2cf08c34bbb01163a27b413ecd8c1b9eb6766fe93193c",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-1993",
+    "effective_until": null,
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "CDS:Art206(3)",
+    "doc_id": "CDS",
+    "article_id": "CDS:Art206",
+    "article_title": "Riscossione dei proventi delle sanzioni amministrative pecuniarie",
+    "paragraph": "3",
+    "language": "it",
+    "text_it": "3. I ruoli di cui al comma 2 sono trasmessi dal prefetto o dall'ente all'intendente di finanza competente, il quale dà in carico all'esattore il ruolo per la riscossione in unica soluzione.",
+    "text": "3. I ruoli di cui al comma 2 sono trasmessi dal prefetto o dall'ente all'intendente di finanza competente, il quale dà in carico all'esattore il ruolo per la riscossione in unica soluzione.",
+    "source_file": "CDS_Art206.html",
+    "act_links": {},
+    "source_sha256": "9ca5eef25053e47facc2cf08c34bbb01163a27b413ecd8c1b9eb6766fe93193c",
+    "snapshot": "2009-01-01",
+    "effective_from": "1-1-1993",
+    "effective_until": null,
+    "refs": [
+      {
+        "target": "CDS:Art206(2)",
+        "kind": "internal",
+        "cited_as": "comma 2",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art17(p1)",
+    "doc_id": "L689",
+    "article_id": "L689:Art17",
+    "article_title": "(Obbligo del rapporto)",
+    "paragraph": "p1",
+    "language": "it",
+    "text_it": "Qualora non sia stato effettuato il pagamento in misura ridotta, il funzionario o l'agente che ha accertato la violazione, salvo che ricorra l'ipotesi prevista nell'articolo 24, deve presentare rapporto, con la prova delle eseguite contestazioni o notificazioni, all'ufficio periferico cui sono demandati attribuzioni e compiti del Ministero nella cui competenza rientra la materia alla quale si riferisce la violazione o, in mancanza, al prefetto.",
+    "text": "Qualora non sia stato effettuato il pagamento in misura ridotta, il funzionario o l'agente che ha accertato la violazione, salvo che ricorra l'ipotesi prevista nell'articolo 24, deve presentare rapporto, con la prova delle eseguite contestazioni o notificazioni, all'ufficio periferico cui sono demandati attribuzioni e compiti del Ministero nella cui competenza rientra la materia alla quale si riferisce la violazione o, in mancanza, al prefetto.",
+    "source_file": "L689_Art17.html",
+    "act_links": {},
+    "source_sha256": "521d7845fe2677ec46f71a785e18718313e83373501c1d47448153e6bcb3e054",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "18-12-2010",
+    "refs": [
+      {
+        "target": "L689:Art24",
+        "kind": "internal",
+        "cited_as": "articolo 24",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art17(p2)",
+    "doc_id": "L689",
+    "article_id": "L689:Art17",
+    "article_title": "(Obbligo del rapporto)",
+    "paragraph": "p2",
+    "language": "it",
+    "text_it": "Deve essere presentato al prefetto il rapporto relativo alle violazioni previste dal testo unico delle norme sulla circolazione stradale, approvato con decreto del Presidente della Repubblica 15 giugno 1959, n. 393, dal testo unico per la tutela delle strade, approvato con regio decreto 8 dicembre 1933, numero 1740, e dalla legge 20 giugno 1935, numero 1349, sui servizi di trasporto merci.",
+    "text": "Deve essere presentato al prefetto il rapporto relativo alle violazioni previste dal testo unico delle norme sulla circolazione stradale, approvato con decreto del Presidente della Repubblica 15 giugno 1959, n. 393, dal testo unico per la tutela delle strade, approvato con regio decreto 8 dicembre 1933, numero 1740, e dalla legge 20 giugno 1935, numero 1349, sui servizi di trasporto merci.",
+    "source_file": "L689_Art17.html",
+    "act_links": {
+      "testo unico delle norme sulla circolazione": "urn:nir:presidente.repubblica:decreto:2002-01-18;54",
+      "decreto del Presidente della Repubblica 15 giugno 1959, n. 393": "urn:nir:presidente.repubblica:decreto:1959-06-15;393",
+      "regio decreto 8 dicembre 1933, numero 1740": "urn:nir:stato:regio.decreto:1933-12-08;1740",
+      "legge 20 giugno 1935, numero 1349": "urn:nir:stato:legge:1935-06-20;1349"
+    },
+    "source_sha256": "521d7845fe2677ec46f71a785e18718313e83373501c1d47448153e6bcb3e054",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "18-12-2010",
+    "refs": [
+      {
+        "target": "urn:nir:presidente.repubblica:decreto:2002-01-18;54",
+        "kind": "external",
+        "cited_as": "testo unico delle norme sulla circolazione",
+        "in_scope": false
+      },
+      {
+        "target": "urn:nir:presidente.repubblica:decreto:1959-06-15;393",
+        "kind": "external",
+        "cited_as": "decreto del Presidente della Repubblica 15 giugno 1959, n. 393",
+        "in_scope": false
+      },
+      {
+        "target": "urn:nir:stato:regio.decreto:1933-12-08;1740",
+        "kind": "external",
+        "cited_as": "regio decreto 8 dicembre 1933, numero 1740",
+        "in_scope": false
+      },
+      {
+        "target": "urn:nir:stato:legge:1935-06-20;1349",
+        "kind": "external",
+        "cited_as": "legge 20 giugno 1935, numero 1349",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art17(p3)",
+    "doc_id": "L689",
+    "article_id": "L689:Art17",
+    "article_title": "(Obbligo del rapporto)",
+    "paragraph": "p3",
+    "language": "it",
+    "text_it": "Nelle materie di competenza delle regioni e negli altri casi, per le funzioni amministrative ad esse delegate, il rapporto è presentato all'ufficio regionale competente.",
+    "text": "Nelle materie di competenza delle regioni e negli altri casi, per le funzioni amministrative ad esse delegate, il rapporto è presentato all'ufficio regionale competente.",
+    "source_file": "L689_Art17.html",
+    "act_links": {},
+    "source_sha256": "521d7845fe2677ec46f71a785e18718313e83373501c1d47448153e6bcb3e054",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "18-12-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art17(p4)",
+    "doc_id": "L689",
+    "article_id": "L689:Art17",
+    "article_title": "(Obbligo del rapporto)",
+    "paragraph": "p4",
+    "language": "it",
+    "text_it": "Per le violazioni dei regolamenti provinciali e comunali il rapporto è presentato, rispettivamente, al presidente della giunta provinciale o al sindaco.",
+    "text": "Per le violazioni dei regolamenti provinciali e comunali il rapporto è presentato, rispettivamente, al presidente della giunta provinciale o al sindaco.",
+    "source_file": "L689_Art17.html",
+    "act_links": {},
+    "source_sha256": "521d7845fe2677ec46f71a785e18718313e83373501c1d47448153e6bcb3e054",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "18-12-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art17(p5)",
+    "doc_id": "L689",
+    "article_id": "L689:Art17",
+    "article_title": "(Obbligo del rapporto)",
+    "paragraph": "p5",
+    "language": "it",
+    "text_it": "L'ufficio territorialmente competente è quello del luogo in cui è stata commessa la violazione.",
+    "text": "L'ufficio territorialmente competente è quello del luogo in cui è stata commessa la violazione.",
+    "source_file": "L689_Art17.html",
+    "act_links": {},
+    "source_sha256": "521d7845fe2677ec46f71a785e18718313e83373501c1d47448153e6bcb3e054",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "18-12-2010",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art17(p6)",
+    "doc_id": "L689",
+    "article_id": "L689:Art17",
+    "article_title": "(Obbligo del rapporto)",
+    "paragraph": "p6",
+    "language": "it",
+    "text_it": "Il funzionario o l'agente che ha proceduto al sequestro previsto dall'articolo 13 deve immediatamente informare l'autorità amministrativa competente a norma dei precedenti commi, inviandole il processo verbale di sequestro.",
+    "text": "Il funzionario o l'agente che ha proceduto al sequestro previsto dall'articolo 13 deve immediatamente informare l'autorità amministrativa competente a norma dei precedenti commi, inviandole il processo verbale di sequestro.",
+    "source_file": "L689_Art17.html",
+    "act_links": {},
+    "source_sha256": "521d7845fe2677ec46f71a785e18718313e83373501c1d47448153e6bcb3e054",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "18-12-2010",
+    "refs": [
+      {
+        "target": "L689:Art13",
+        "kind": "internal",
+        "cited_as": "articolo 13",
+        "in_scope": false
+      },
+      {
+        "target": "L689:Art17(p1)",
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      },
+      {
+        "target": "L689:Art17(p2)",
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      },
+      {
+        "target": "L689:Art17(p3)",
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      },
+      {
+        "target": "L689:Art17(p4)",
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      },
+      {
+        "target": "L689:Art17(p5)",
+        "kind": "internal",
+        "cited_as": "precedenti commi",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art17(p7)",
+    "doc_id": "L689",
+    "article_id": "L689:Art17",
+    "article_title": "(Obbligo del rapporto)",
+    "paragraph": "p7",
+    "language": "it",
+    "text_it": "Con decreto del Presidente della Repubblica, su proposta del Presidente del Consiglio dei ministri, da emanare entro centottanta giorni dalla pubblicazione della presente legge, in sostituzione del decreto del Presidente della Repubblica 13 maggio 1976, n. 407, saranno indicati gli uffici periferici dei singoli Ministeri, previsti nel primo comma, anche per i casi in cui leggi precedenti abbiano regolato diversamente la competenza.",
+    "text": "Con decreto del Presidente della Repubblica, su proposta del Presidente del Consiglio dei ministri, da emanare entro centottanta giorni dalla pubblicazione della presente legge, in sostituzione del decreto del Presidente della Repubblica 13 maggio 1976, n. 407, saranno indicati gli uffici periferici dei singoli Ministeri, previsti nel primo comma, anche per i casi in cui leggi precedenti abbiano regolato diversamente la competenza.",
+    "source_file": "L689_Art17.html",
+    "act_links": {
+      "decreto del Presidente della Repubblica 13 maggio 1976, n. 407": "urn:nir:presidente.repubblica:decreto:1976-05-13;407"
+    },
+    "source_sha256": "521d7845fe2677ec46f71a785e18718313e83373501c1d47448153e6bcb3e054",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "18-12-2010",
+    "refs": [
+      {
+        "target": "L689:Art17(p1)",
+        "kind": "internal",
+        "cited_as": "primo comma",
+        "in_scope": true
+      },
+      {
+        "target": "urn:nir:presidente.repubblica:decreto:1976-05-13;407",
+        "kind": "external",
+        "cited_as": "decreto del Presidente della Repubblica 13 maggio 1976, n. 407",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": true,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art17(p8)",
+    "doc_id": "L689",
+    "article_id": "L689:Art17",
+    "article_title": "(Obbligo del rapporto)",
+    "paragraph": "p8",
+    "language": "it",
+    "text_it": "Con il decreto indicato nel comma precedente saranno stabilite le modalità relative alla esecuzione del sequestro previsto dall'articolo 13, al trasporto ed alla consegna delle cose sequestrate, alla custodia ed alla eventuale alienazione o distruzione delle stesse; sarà altresì stabilita la destinazione delle cose confiscate. Le regioni, per le materie di loro competenza, provvederanno con legge nel termine previsto dal comma precedente.",
+    "text": "Con il decreto indicato nel comma precedente saranno stabilite le modalità relative alla esecuzione del sequestro previsto dall'articolo 13, al trasporto ed alla consegna delle cose sequestrate, alla custodia ed alla eventuale alienazione o distruzione delle stesse; sarà altresì stabilita la destinazione delle cose confiscate. Le regioni, per le materie di loro competenza, provvederanno con legge nel termine previsto dal comma precedente.",
+    "source_file": "L689_Art17.html",
+    "act_links": {},
+    "source_sha256": "521d7845fe2677ec46f71a785e18718313e83373501c1d47448153e6bcb3e054",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "18-12-2010",
+    "refs": [
+      {
+        "target": "L689:Art13",
+        "kind": "internal",
+        "cited_as": "articolo 13",
+        "in_scope": false
+      },
+      {
+        "target": "L689:Art17(p7)",
+        "kind": "internal",
+        "cited_as": "comma precedente",
+        "in_scope": true
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 3
+  },
+  {
+    "node_id": "L689:Art27(p1)",
+    "doc_id": "L689",
+    "article_id": "L689:Art27",
+    "article_title": "(Esecuzione forzata)",
+    "paragraph": "p1",
+    "language": "it",
+    "text_it": "Salvo quanto disposto nell'ultimo comma dell'articolo 22, decorso inutilmente il termine fissato per il pagamento, l'autorità che ha emesso l'ordinanza-ingiunzione procede alla riscossione delle somme dovute in base alle norme previste per la esazione delle imposte dirette, trasmettendo il ruolo all'intendenza di finanza che lo dà in carico all'esattore per la riscossione in unica soluzione, senza l'obbligo del non riscosso come riscosso.",
+    "text": "Salvo quanto disposto nell'ultimo comma dell'articolo 22, decorso inutilmente il termine fissato per il pagamento, l'autorità che ha emesso l'ordinanza-ingiunzione procede alla riscossione delle somme dovute in base alle norme previste per la esazione delle imposte dirette, trasmettendo il ruolo all'intendenza di finanza che lo dà in carico all'esattore per la riscossione in unica soluzione, senza l'obbligo del non riscosso come riscosso.",
+    "source_file": "L689_Art27.html",
+    "act_links": {},
+    "source_sha256": "026f0ff1a79428b734a6db450a2478ff7c7ff9fd4dbc2407134c455322f59f18",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "13-12-2024",
+    "refs": [
+      {
+        "target": "L689:Art22",
+        "kind": "internal",
+        "cited_as": "articolo 22",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 4
+  },
+  {
+    "node_id": "L689:Art27(p2)",
+    "doc_id": "L689",
+    "article_id": "L689:Art27",
+    "article_title": "(Esecuzione forzata)",
+    "paragraph": "p2",
+    "language": "it",
+    "text_it": "È competente l'intendenza di finanza del luogo ove ha sede l'autorità che ha emesso l'ordinanza-ingiunzione.",
+    "text": "È competente l'intendenza di finanza del luogo ove ha sede l'autorità che ha emesso l'ordinanza-ingiunzione.",
+    "source_file": "L689_Art27.html",
+    "act_links": {},
+    "source_sha256": "026f0ff1a79428b734a6db450a2478ff7c7ff9fd4dbc2407134c455322f59f18",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "13-12-2024",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 4
+  },
+  {
+    "node_id": "L689:Art27(p3)",
+    "doc_id": "L689",
+    "article_id": "L689:Art27",
+    "article_title": "(Esecuzione forzata)",
+    "paragraph": "p3",
+    "language": "it",
+    "text_it": "Gli esattori, dopo aver trattenuto l'aggio nella misura ridotta del 50 per cento rispetto a quella ordinaria e comunque non superiore al 2 per cento delle somme riscosse, effettuano il versamento delle somme medesime ai destinatari dei proventi.",
+    "text": "Gli esattori, dopo aver trattenuto l'aggio nella misura ridotta del 50 per cento rispetto a quella ordinaria e comunque non superiore al 2 per cento delle somme riscosse, effettuano il versamento delle somme medesime ai destinatari dei proventi.",
+    "source_file": "L689_Art27.html",
+    "act_links": {},
+    "source_sha256": "026f0ff1a79428b734a6db450a2478ff7c7ff9fd4dbc2407134c455322f59f18",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "13-12-2024",
+    "refs": [],
+    "has_numeric_bound": true,
+    "round": 4
+  },
+  {
+    "node_id": "L689:Art27(p4)",
+    "doc_id": "L689",
+    "article_id": "L689:Art27",
+    "article_title": "(Esecuzione forzata)",
+    "paragraph": "p4",
+    "language": "it",
+    "text_it": "Le regioni possono avvalersi anche delle procedure previste per la riscossione delle proprie entrate.",
+    "text": "Le regioni possono avvalersi anche delle procedure previste per la riscossione delle proprie entrate.",
+    "source_file": "L689_Art27.html",
+    "act_links": {},
+    "source_sha256": "026f0ff1a79428b734a6db450a2478ff7c7ff9fd4dbc2407134c455322f59f18",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "13-12-2024",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 4
+  },
+  {
+    "node_id": "L689:Art27(p5)",
+    "doc_id": "L689",
+    "article_id": "L689:Art27",
+    "article_title": "(Esecuzione forzata)",
+    "paragraph": "p5",
+    "language": "it",
+    "text_it": "Se la somma è dovuta in virtù di una sentenza o di un decreto penale di condanna ai sensi dell'articolo 24, si procede alla riscossione con l'osservanza delle norme sul recupero delle spese processuali.",
+    "text": "Se la somma è dovuta in virtù di una sentenza o di un decreto penale di condanna ai sensi dell'articolo 24, si procede alla riscossione con l'osservanza delle norme sul recupero delle spese processuali.",
+    "source_file": "L689_Art27.html",
+    "act_links": {},
+    "source_sha256": "026f0ff1a79428b734a6db450a2478ff7c7ff9fd4dbc2407134c455322f59f18",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "13-12-2024",
+    "refs": [
+      {
+        "target": "L689:Art24",
+        "kind": "internal",
+        "cited_as": "articolo 24",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 4
+  },
+  {
+    "node_id": "L689:Art27(p6)",
+    "doc_id": "L689",
+    "article_id": "L689:Art27",
+    "article_title": "(Esecuzione forzata)",
+    "paragraph": "p6",
+    "language": "it",
+    "text_it": "Salvo quanto previsto nell'articolo 26, in caso di ritardo nel pagamento la somma dovuta è maggiorata di un decimo per ogni semestre a decorrere da quello in cui la sanzione è divenuta esigibile e fino a quello in cui il ruolo è trasmesso all'esattore.",
+    "text": "Salvo quanto previsto nell'articolo 26, in caso di ritardo nel pagamento la somma dovuta è maggiorata di un decimo per ogni semestre a decorrere da quello in cui la sanzione è divenuta esigibile e fino a quello in cui il ruolo è trasmesso all'esattore.",
+    "source_file": "L689_Art27.html",
+    "act_links": {},
+    "source_sha256": "026f0ff1a79428b734a6db450a2478ff7c7ff9fd4dbc2407134c455322f59f18",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "13-12-2024",
+    "refs": [
+      {
+        "target": "L689:Art26",
+        "kind": "internal",
+        "cited_as": "articolo 26",
+        "in_scope": false
+      }
+    ],
+    "has_numeric_bound": false,
+    "round": 4
+  },
+  {
+    "node_id": "L689:Art27(p7)",
+    "doc_id": "L689",
+    "article_id": "L689:Art27",
+    "article_title": "(Esecuzione forzata)",
+    "paragraph": "p7",
+    "language": "it",
+    "text_it": "La maggiorazione assorbe gli interessi eventualmente previsti dalle disposizioni vigenti.",
+    "text": "La maggiorazione assorbe gli interessi eventualmente previsti dalle disposizioni vigenti.",
+    "source_file": "L689_Art27.html",
+    "act_links": {},
+    "source_sha256": "026f0ff1a79428b734a6db450a2478ff7c7ff9fd4dbc2407134c455322f59f18",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "13-12-2024",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 4
+  },
+  {
+    "node_id": "L689:Art27(p8)",
+    "doc_id": "L689",
+    "article_id": "L689:Art27",
+    "article_title": "(Esecuzione forzata)",
+    "paragraph": "p8",
+    "language": "it",
+    "text_it": "Le disposizioni relative alla competenza dell'esattore si applicano fino alla riforma del sistema di riscossione delle imposte dirette.",
+    "text": "Le disposizioni relative alla competenza dell'esattore si applicano fino alla riforma del sistema di riscossione delle imposte dirette.",
+    "source_file": "L689_Art27.html",
+    "act_links": {},
+    "source_sha256": "026f0ff1a79428b734a6db450a2478ff7c7ff9fd4dbc2407134c455322f59f18",
+    "snapshot": "2009-01-01",
+    "effective_from": "15-12-1981",
+    "effective_until": "13-12-2024",
+    "refs": [],
+    "has_numeric_bound": false,
+    "round": 4
+  }
+]

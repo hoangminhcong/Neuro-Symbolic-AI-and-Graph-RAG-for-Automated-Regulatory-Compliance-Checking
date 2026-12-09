@@ -17,7 +17,7 @@ class NodeLabel:
     # Tầng Pháp lý
     ARTICLE = "Article"
     PARAGRAPH = "Paragraph"
-    ANNEX = "Annex"  # Phụ lục (bộ CAP, kiểm toán đợt 2 F-ANNEX)
+    ANNEX = "Annex"  # Phụ lục
     DEFINED_TERM = "DefinedTerm"  # v2 (src/kg/legal_enrichment.py)
     LEGAL_CONCEPT = "LegalConcept"  # dự trữ (kế hoạch M2 cũ, chưa dựng)
     # Tầng Chuẩn tắc (src/kg/constraint_export.py, khung chuẩn tắc của cấu hình N)

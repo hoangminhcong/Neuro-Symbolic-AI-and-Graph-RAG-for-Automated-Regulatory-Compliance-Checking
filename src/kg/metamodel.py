@@ -3,8 +3,8 @@ Metamodel (tầng M2) của Knowledge Graph — viết tay, đóng vai metamodel
 
   M2  metamodel này (lớp node, quan hệ được phép, thuộc tính bắt buộc, nguồn gốc của cạnh)
       + schema AST ràng buộc DECLARE (src/mde/constraint_ast.py)
-  M1  đồ thị cụ thể: cap_legal_graph(_v2).json, de_legal_graph.json, bpic2018_process_graph.json; Γ;
-      cầu nối cap_mapping_graph.json / de_mapping_graph.json (ontology loại giấy tờ đã duyệt + MAPS_TO) — cạnh của
+  M1  đồ thị cụ thể: traffic_legal_graph.json và đồ thị tiến trình của cohort; Γ;
+      cầu nối traffic_mapping_graph.json / traffic_appeals_mapping_graph.json (ontology loại giấy tờ đã duyệt + MAPS_TO) — cạnh của
       cầu nối trỏ vào node của đồ thị luật và đồ thị tiến trình, nên được kiểm trên HỢP của ba đồ thị
   M0  log sự kiện (hồ sơ / event)
 
@@ -12,7 +12,7 @@ Thế giới ĐÓNG: lớp / quan hệ / cặp (lớp nguồn, lớp đích) kh�
 đồ thị (vòng tròn: sẽ hợp thức hoá cả lỗi); `drift` chỉ liệt kê chỗ lệch để NGƯỜI quyết sửa metamodel hay bộ dựng.
 
 Nguồn gốc (provenance) của mỗi quan hệ — mọi cạnh phải truy được về nguồn:
-  structural   suy từ cấu trúc văn bản (mã khoản 'R1306:Art7(3)' thuộc Điều 'R1306:Art7')
+  structural   suy từ cấu trúc văn bản (mã khoản 'CDS:Art203(2)' thuộc Điều 'CDS:Art203')
   textual      trích từ chữ trong khoản; cạnh REFERS_TO mang `cited_as` (đích như đọc được)
   definitional khoản nguồn chính là khoản định nghĩa (= thuộc tính `source` của DefinedTerm)
   statistical  đếm trên log; cạnh mang `count`
@@ -103,10 +103,10 @@ NODE_CLASSES: Dict[str, NodeClass] = {c.name: c for c in (
                ("non_null_ratio", _is_ratio)),
               (("values", lambda v: isinstance(v, list)), ("min", _any), ("max", _any), ("distinct_count", _is_count)),
               "Thuộc tính hồ sơ / sự kiện; miền giá trị (values hoặc min–max) dùng cho kiểm C của Tầng 2"),
-    # tầng Cầu nối (data/processed/*_mapping_graph.json): ontology loại giấy tờ ĐÃ DUYỆT (data/review/bpic2018_ontology.json)
+    # tầng Cầu nối (data/processed/*_mapping_graph.json): ontology loại giấy tờ ĐÃ DUYỆT (data/review/traffic_appeals_ontology.json)
     NodeClass("DocumentType", "bridge",
               (("name", _is_str), ("meaning", _is_str), ("confidence", _one_of("high", "medium", "low"))), (),
-              "Loại giấy tờ của tiến trình (phần đầu tên activity ghép BPIC2018); nghĩa do người duyệt"),
+              "Loại giấy tờ của tiến trình; nghĩa do người duyệt"),
     # tầng Chuẩn tắc (M2 Norm Extractor): khung chuẩn tắc LLM điền cho một khoản (cấu hình N), xuất bởi
     # src/kg/constraint_export.py — kể cả khi KHÔNG thành ràng buộc (loại không diễn đạt được → expressible=False)
     NodeClass("Norm", "normative",

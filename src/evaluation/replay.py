@@ -14,7 +14,7 @@ def run_command(python: str, script: str, cfg: str, doc: Mapping[str, Any], out_
     """Lệnh run_cap_generation chỉ phát lại cache (không gọi API) với đúng model / nhà cung cấp / bộ dữ liệu /
     giám khảo của file gốc."""
     cmd = [python, script, "--config", cfg, "--provider", doc["provider"], "--model", doc["model"],
-           "--dataset", doc.get("dataset", "cap"), "--out-dir", out_dir, "--cache-only", "--force"]
+           "--dataset", doc["dataset"], "--out-dir", out_dir, "--cache-only", "--force"]
     if doc.get("judge_provider"):
         cmd += ["--judge-provider", doc["judge_provider"], "--judge-model", doc["judge_model"]]
     if only:

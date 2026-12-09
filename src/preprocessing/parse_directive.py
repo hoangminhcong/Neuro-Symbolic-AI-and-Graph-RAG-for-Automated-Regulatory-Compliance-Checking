@@ -3,7 +3,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Union
-import pymupdf as fitz  # Cài đặt: pip install pymupdf
+
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -59,6 +59,8 @@ def parse_eu_directive(
 
     if not pdf_path.exists():
         raise FileNotFoundError(f"Không tìm thấy file PDF tại: {pdf_path}")
+
+    import pymupdf as fitz
 
     doc = fitz.open(pdf_path)
     full_text = ""

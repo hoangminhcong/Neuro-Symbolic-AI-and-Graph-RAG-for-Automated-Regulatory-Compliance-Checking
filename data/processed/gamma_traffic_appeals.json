@@ -1,0 +1,297 @@
+{
+  "dataset": "traffic_appeals",
+  "source": "knowledge_graph",
+  "valid_activities": [
+    "Add penalty",
+    "Appeal to Judge",
+    "Create Fine",
+    "Insert Date Appeal to Prefecture",
+    "Insert Fine Notification",
+    "Notify Result Appeal to Offender",
+    "Payment",
+    "Receive Result Appeal from Prefecture",
+    "Send Appeal to Prefecture",
+    "Send Fine"
+  ],
+  "activities_by_origin": {
+    "Process": [
+      "Add penalty",
+      "Appeal to Judge",
+      "Create Fine",
+      "Insert Date Appeal to Prefecture",
+      "Insert Fine Notification",
+      "Notify Result Appeal to Offender",
+      "Payment",
+      "Receive Result Appeal from Prefecture",
+      "Send Appeal to Prefecture",
+      "Send Fine"
+    ]
+  },
+  "case_attributes": {},
+  "event_attributes": {
+    "time:timestamp": {
+      "type": "Timestamp",
+      "samples": []
+    },
+    "amount": {
+      "type": "Float",
+      "samples": [
+        0.0,
+        1485.0
+      ],
+      "domain": {
+        "min": 0.0,
+        "max": 1485.0
+      }
+    },
+    "dismissal": {
+      "type": "String",
+      "samples": [
+        "#",
+        "G",
+        "NIL"
+      ],
+      "domain": {
+        "values": [
+          "#",
+          "G",
+          "NIL"
+        ]
+      }
+    },
+    "vehicleClass": {
+      "type": "String",
+      "samples": [
+        "A",
+        "C",
+        "M"
+      ],
+      "domain": {
+        "values": [
+          "A",
+          "C",
+          "M"
+        ]
+      }
+    },
+    "totalPaymentAmount": {
+      "type": "Float",
+      "samples": [
+        0.0,
+        98.0
+      ],
+      "domain": {
+        "min": 0.0,
+        "max": 98.0
+      }
+    },
+    "article": {
+      "type": "Float",
+      "samples": [
+        7.0,
+        191.0
+      ],
+      "domain": {
+        "min": 7.0,
+        "max": 191.0
+      }
+    },
+    "points": {
+      "type": "Float",
+      "samples": [
+        0.0,
+        6.0
+      ],
+      "domain": {
+        "min": 0.0,
+        "max": 6.0
+      }
+    },
+    "expense": {
+      "type": "Float",
+      "samples": [
+        0.0,
+        26.0
+      ],
+      "domain": {
+        "min": 0.0,
+        "max": 26.0
+      }
+    },
+    "notificationType": {
+      "type": "String",
+      "samples": [
+        "C",
+        "P"
+      ],
+      "domain": {
+        "values": [
+          "C",
+          "P"
+        ]
+      }
+    },
+    "lastSent": {
+      "type": "String",
+      "samples": [
+        "C",
+        "P"
+      ],
+      "domain": {
+        "values": [
+          "C",
+          "P"
+        ]
+      }
+    },
+    "paymentAmount": {
+      "type": "Float",
+      "samples": [
+        11.0,
+        98.0
+      ],
+      "domain": {
+        "min": 11.0,
+        "max": 98.0
+      }
+    },
+    "matricola": {
+      "type": "Float",
+      "samples": [
+        0.0,
+        0.0
+      ],
+      "domain": {
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "frequent_transitions": [
+    {
+      "from": "Create Fine",
+      "to": "Send Fine",
+      "count": 322
+    },
+    {
+      "from": "Send Fine",
+      "to": "Insert Fine Notification",
+      "count": 319
+    },
+    {
+      "from": "Insert Fine Notification",
+      "to": "Insert Date Appeal to Prefecture",
+      "count": 269
+    },
+    {
+      "from": "Add penalty",
+      "to": "Send Appeal to Prefecture",
+      "count": 258
+    },
+    {
+      "from": "Insert Date Appeal to Prefecture",
+      "to": "Add penalty",
+      "count": 256
+    },
+    {
+      "from": "Insert Date Appeal to Prefecture",
+      "to": "Send Appeal to Prefecture",
+      "count": 61
+    },
+    {
+      "from": "Insert Fine Notification",
+      "to": "Add penalty",
+      "count": 51
+    },
+    {
+      "from": "Add penalty",
+      "to": "Insert Date Appeal to Prefecture",
+      "count": 50
+    },
+    {
+      "from": "Receive Result Appeal from Prefecture",
+      "to": "Notify Result Appeal to Offender",
+      "count": 42
+    },
+    {
+      "from": "Send Appeal to Prefecture",
+      "to": "Receive Result Appeal from Prefecture",
+      "count": 36
+    },
+    {
+      "from": "Notify Result Appeal to Offender",
+      "to": "Payment",
+      "count": 33
+    },
+    {
+      "from": "Notify Result Appeal to Offender",
+      "to": "Appeal to Judge",
+      "count": 8
+    },
+    {
+      "from": "Add penalty",
+      "to": "Receive Result Appeal from Prefecture",
+      "count": 7
+    },
+    {
+      "from": "Send Appeal to Prefecture",
+      "to": "Add penalty",
+      "count": 7
+    },
+    {
+      "from": "Add penalty",
+      "to": "Payment",
+      "count": 3
+    },
+    {
+      "from": "Insert Date Appeal to Prefecture",
+      "to": "Payment",
+      "count": 3
+    },
+    {
+      "from": "Send Fine",
+      "to": "Insert Date Appeal to Prefecture",
+      "count": 3
+    },
+    {
+      "from": "Add penalty",
+      "to": "Notify Result Appeal to Offender",
+      "count": 2
+    },
+    {
+      "from": "Notify Result Appeal to Offender",
+      "to": "Add penalty",
+      "count": 2
+    },
+    {
+      "from": "Payment",
+      "to": "Add penalty",
+      "count": 2
+    },
+    {
+      "from": "Receive Result Appeal from Prefecture",
+      "to": "Add penalty",
+      "count": 2
+    },
+    {
+      "from": "Insert Date Appeal to Prefecture",
+      "to": "Insert Fine Notification",
+      "count": 1
+    },
+    {
+      "from": "Insert Date Appeal to Prefecture",
+      "to": "Receive Result Appeal from Prefecture",
+      "count": 1
+    },
+    {
+      "from": "Payment",
+      "to": "Receive Result Appeal from Prefecture",
+      "count": 1
+    },
+    {
+      "from": "Receive Result Appeal from Prefecture",
+      "to": "Payment",
+      "count": 1
+    }
+  ]
+}

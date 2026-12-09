@@ -27,7 +27,7 @@ FRAME = NormFrame(frozenset({"Payment application"}))
 
 
 def _analysis(norm_type="deadline", deadline="within 30 days", **kw):
-    return {"duty_bearer": "paying_agency_case_processing", "observable_in_log": True,
+    return {"duty_bearer": "local_authority", "observable_in_log": True,
             "evidence": "Payment shall be made within 30 days", "norm_type": norm_type,
             "action": "Payment shall be made", "deadline": deadline, **kw}
 
@@ -56,10 +56,10 @@ class ScriptedLLM:
 def _run(outputs, norm=FRAME):
     from src.evaluation.real_llm_client import run_single_rule_with_real_llm
     from src.neural.graph_context import clause_only_chunk
-    from src.symbolic.domain_profiles import CAP_PROFILE_NORM
+    from src.symbolic.domain_profiles import TRAFFIC_PROFILE_NORM
     llm = ScriptedLLM(outputs)
     res = run_single_rule_with_real_llm({"rule_id": "t"}, clause_only_chunk(CLAUSE), GAMMA, llm,
-                                        profile=CAP_PROFILE_NORM, norm=norm)
+                                        profile=TRAFFIC_PROFILE_NORM, norm=norm)
     return res, [t["status"] for t in res["trajectory"]], llm
 
 
@@ -131,9 +131,9 @@ class TestConfigN(unittest.TestCase):
         from scripts.run_cap_generation import CONFIGS, input_paths, profile_for
         from src.evaluation.verification_funnel import LAYER_OF
         self.assertTrue(CONFIGS["N"]["norm"])
-        self.assertEqual(profile_for("N").name, "cap-norm")
-        self.assertEqual(profile_for("N", "de").name, "cap-norm-de")
-        self.assertEqual(profile_for("Y").name, "cap")  # prompt Y không đổi
+        self.assertEqual(profile_for("N").name, "traffic-norm-appeals")
+        self.assertEqual(profile_for("N", "traffic").name, "traffic-norm")
+        self.assertEqual(profile_for("Y").name, "traffic-appeals")  # prompt Y không đổi
         self.assertIn("mapping_graph", input_paths("N"))  # MAPS_TO đọc từ KG cầu nối (một nguồn duy nhất)
         self.assertNotIn("mapping_graph", input_paths("Y"))
         self.assertIn("mapping_graph", input_paths("Z"))
@@ -141,9 +141,9 @@ class TestConfigN(unittest.TestCase):
             self.assertIn(s, LAYER_OF)
 
     def test_norm_prompt_extends_y_prompt_only(self) -> None:
-        from src.symbolic.domain_profiles import CAP_PROFILE, CAP_PROFILE_NORM
-        self.assertTrue(CAP_PROFILE_NORM.generator_system.startswith(CAP_PROFILE.generator_system))
-        self.assertEqual(len(CAP_PROFILE_NORM.examples), len(CAP_PROFILE.examples) + 1)
+        from src.symbolic.domain_profiles import TRAFFIC_PROFILE, TRAFFIC_PROFILE_NORM
+        self.assertTrue(TRAFFIC_PROFILE_NORM.generator_system.startswith(TRAFFIC_PROFILE.generator_system))
+        self.assertEqual(len(TRAFFIC_PROFILE_NORM.examples), len(TRAFFIC_PROFILE.examples))
 
 
 class TestN1QuotesMustBeReal(unittest.TestCase):

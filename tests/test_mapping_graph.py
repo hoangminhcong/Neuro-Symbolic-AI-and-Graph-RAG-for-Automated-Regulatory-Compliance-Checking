@@ -87,15 +87,12 @@ class TestBuildMappingGraph(unittest.TestCase):
 class TestBuiltBridgeMatchesPromptHint(unittest.TestCase):
     """MAPS_TO trong KG = loại giấy tờ mà dòng gợi ý của Z nêu cho đúng khoản đó (không lệch KG ↔ prompt)."""
 
-    def test_cap_and_de(self) -> None:
-        onto = load_ontology(PROJECT_ROOT / "data" / "review" / "bpic2018_ontology.json")
-        if onto is None:
-            self.skipTest("ontology chưa duyệt")
-        for ds in ("cap", "de"):
-            items = PROJECT_ROOT / "data" / "review" / f"{ds}_item_candidates.json"
+    def test_traffic_cohorts(self) -> None:
+        for ds in ("traffic", "traffic_appeals"):
+            onto = load_ontology(PROJECT_ROOT / "data" / "review" / f"{ds}_ontology.json")
+            self.assertIsNotNone(onto)
+            items = PROJECT_ROOT / "data" / "review" / "traffic_item_candidates.json"
             bridge = PROJECT_ROOT / "data" / "processed" / f"{ds}_mapping_graph.json"
-            if not (items.exists() and bridge.exists()):
-                continue
             maps = {}
             for e in json.loads(bridge.read_text(encoding="utf-8"))["edges"]:
                 if e["type"] == "MAPS_TO":
@@ -112,14 +109,11 @@ class TestBridgeIsSingleSource(unittest.TestCase):
     def test_bridge_hint_and_doctypes_equal_ontology_route(self) -> None:
         from src.kg.mapping_graph_builder import load_bridge
         from src.kg.ontology_mapping import generation_hint, hint_from_doctypes
-        onto = load_ontology(PROJECT_ROOT / "data" / "review" / "bpic2018_ontology.json")
-        if onto is None:
-            self.skipTest("ontology chưa duyệt")
-        for ds in ("cap", "de"):
+        for ds in ("traffic", "traffic_appeals"):
+            onto = load_ontology(PROJECT_ROOT / "data" / "review" / f"{ds}_ontology.json")
+            self.assertIsNotNone(onto)
             bridge_path = PROJECT_ROOT / "data" / "processed" / f"{ds}_mapping_graph.json"
-            items_path = PROJECT_ROOT / "data" / "review" / f"{ds}_item_candidates.json"
-            if not (bridge_path.exists() and items_path.exists()):
-                continue
+            items_path = PROJECT_ROOT / "data" / "review" / "traffic_item_candidates.json"
             bridge = load_bridge(json.loads(bridge_path.read_text(encoding="utf-8")))
             for c in json.loads(items_path.read_text(encoding="utf-8")):
                 with self.subTest(ds=ds, clause=c["node_id"]):

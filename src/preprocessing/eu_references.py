@@ -1,5 +1,5 @@
 """
-Nhận diện dẫn chiếu trong một khoản luật EU (bộ CAP) — viết lại sau kiểm toán đợt 2 (2026-11-09).
+Nhận diện dẫn chiếu trong một khoản luật EU — viết lại sau kiểm toán đợt 2 (2026-11-09).
 
   F-REFLIST  danh sách / khoảng: 'Articles 53, 55 and 56', 'Articles 43 to 46', 'Article 5(1), (2) and (4)',
              'Article 30(1) to (4)' → MỌI phần tử (trước đây chỉ phần tử đầu: mất 385 đích)

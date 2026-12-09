@@ -1,0 +1,587 @@
+{
+  "nodes": [
+    {
+      "id": "Act:Add penalty",
+      "label": "Activity",
+      "props": {
+        "name": "Add penalty",
+        "event_count": 320,
+        "case_count": 320,
+        "case_ratio": 0.9938
+      }
+    },
+    {
+      "id": "Act:Appeal to Judge",
+      "label": "Activity",
+      "props": {
+        "name": "Appeal to Judge",
+        "event_count": 8,
+        "case_count": 8,
+        "case_ratio": 0.0248
+      }
+    },
+    {
+      "id": "Act:Create Fine",
+      "label": "Activity",
+      "props": {
+        "name": "Create Fine",
+        "event_count": 322,
+        "case_count": 322,
+        "case_ratio": 1.0
+      }
+    },
+    {
+      "id": "Act:Insert Date Appeal to Prefecture",
+      "label": "Activity",
+      "props": {
+        "name": "Insert Date Appeal to Prefecture",
+        "event_count": 322,
+        "case_count": 322,
+        "case_ratio": 1.0
+      }
+    },
+    {
+      "id": "Act:Insert Fine Notification",
+      "label": "Activity",
+      "props": {
+        "name": "Insert Fine Notification",
+        "event_count": 320,
+        "case_count": 320,
+        "case_ratio": 0.9938
+      }
+    },
+    {
+      "id": "Act:Notify Result Appeal to Offender",
+      "label": "Activity",
+      "props": {
+        "name": "Notify Result Appeal to Offender",
+        "event_count": 44,
+        "case_count": 44,
+        "case_ratio": 0.1366
+      }
+    },
+    {
+      "id": "Act:Payment",
+      "label": "Activity",
+      "props": {
+        "name": "Payment",
+        "event_count": 40,
+        "case_count": 39,
+        "case_ratio": 0.1211
+      }
+    },
+    {
+      "id": "Act:Receive Result Appeal from Prefecture",
+      "label": "Activity",
+      "props": {
+        "name": "Receive Result Appeal from Prefecture",
+        "event_count": 45,
+        "case_count": 45,
+        "case_ratio": 0.1398
+      }
+    },
+    {
+      "id": "Act:Send Appeal to Prefecture",
+      "label": "Activity",
+      "props": {
+        "name": "Send Appeal to Prefecture",
+        "event_count": 319,
+        "case_count": 319,
+        "case_ratio": 0.9907
+      }
+    },
+    {
+      "id": "Act:Send Fine",
+      "label": "Activity",
+      "props": {
+        "name": "Send Fine",
+        "event_count": 322,
+        "case_count": 322,
+        "case_ratio": 1.0
+      }
+    },
+    {
+      "id": "Attr:amount",
+      "label": "Attribute",
+      "props": {
+        "name": "amount",
+        "level": "event",
+        "non_null_ratio": 0.3113,
+        "type": "number",
+        "min": 0.0,
+        "max": 1485.0
+      }
+    },
+    {
+      "id": "Attr:dismissal",
+      "label": "Attribute",
+      "props": {
+        "name": "dismissal",
+        "level": "event",
+        "non_null_ratio": 0.3147,
+        "type": "string",
+        "distinct_count": 3,
+        "values": [
+          "#",
+          "G",
+          "NIL"
+        ]
+      }
+    },
+    {
+      "id": "Attr:vehicleClass",
+      "label": "Attribute",
+      "props": {
+        "name": "vehicleClass",
+        "level": "event",
+        "non_null_ratio": 0.1562,
+        "type": "string",
+        "distinct_count": 3,
+        "values": [
+          "A",
+          "C",
+          "M"
+        ]
+      }
+    },
+    {
+      "id": "Attr:totalPaymentAmount",
+      "label": "Attribute",
+      "props": {
+        "name": "totalPaymentAmount",
+        "level": "event",
+        "non_null_ratio": 0.1756,
+        "type": "number",
+        "min": 0.0,
+        "max": 98.0
+      }
+    },
+    {
+      "id": "Attr:article",
+      "label": "Attribute",
+      "props": {
+        "name": "article",
+        "level": "event",
+        "non_null_ratio": 0.1562,
+        "type": "number",
+        "min": 7.0,
+        "max": 191.0
+      }
+    },
+    {
+      "id": "Attr:points",
+      "label": "Attribute",
+      "props": {
+        "name": "points",
+        "level": "event",
+        "non_null_ratio": 0.1562,
+        "type": "number",
+        "min": 0.0,
+        "max": 6.0
+      }
+    },
+    {
+      "id": "Attr:expense",
+      "label": "Attribute",
+      "props": {
+        "name": "expense",
+        "level": "event",
+        "non_null_ratio": 0.1562,
+        "type": "number",
+        "min": 0.0,
+        "max": 26.0
+      }
+    },
+    {
+      "id": "Attr:notificationType",
+      "label": "Attribute",
+      "props": {
+        "name": "notificationType",
+        "level": "event",
+        "non_null_ratio": 0.1552,
+        "type": "string",
+        "distinct_count": 2,
+        "values": [
+          "C",
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "Attr:lastSent",
+      "label": "Attribute",
+      "props": {
+        "name": "lastSent",
+        "level": "event",
+        "non_null_ratio": 0.1547,
+        "type": "string",
+        "distinct_count": 2,
+        "values": [
+          "C",
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "Attr:paymentAmount",
+      "label": "Attribute",
+      "props": {
+        "name": "paymentAmount",
+        "level": "event",
+        "non_null_ratio": 0.0194,
+        "type": "number",
+        "min": 11.0,
+        "max": 98.0
+      }
+    },
+    {
+      "id": "Attr:matricola",
+      "label": "Attribute",
+      "props": {
+        "name": "matricola",
+        "level": "event",
+        "non_null_ratio": 0.0039,
+        "type": "number",
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "Act:Add penalty",
+      "target": "Act:Insert Date Appeal to Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 50
+      }
+    },
+    {
+      "source": "Act:Add penalty",
+      "target": "Act:Notify Result Appeal to Offender",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 2
+      }
+    },
+    {
+      "source": "Act:Add penalty",
+      "target": "Act:Payment",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 3
+      }
+    },
+    {
+      "source": "Act:Add penalty",
+      "target": "Act:Receive Result Appeal from Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 7
+      }
+    },
+    {
+      "source": "Act:Add penalty",
+      "target": "Act:Send Appeal to Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 258
+      }
+    },
+    {
+      "source": "Act:Create Fine",
+      "target": "Act:Send Fine",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 322
+      }
+    },
+    {
+      "source": "Act:Insert Date Appeal to Prefecture",
+      "target": "Act:Add penalty",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 256
+      }
+    },
+    {
+      "source": "Act:Insert Date Appeal to Prefecture",
+      "target": "Act:Insert Fine Notification",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 1
+      }
+    },
+    {
+      "source": "Act:Insert Date Appeal to Prefecture",
+      "target": "Act:Payment",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 3
+      }
+    },
+    {
+      "source": "Act:Insert Date Appeal to Prefecture",
+      "target": "Act:Receive Result Appeal from Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 1
+      }
+    },
+    {
+      "source": "Act:Insert Date Appeal to Prefecture",
+      "target": "Act:Send Appeal to Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 61
+      }
+    },
+    {
+      "source": "Act:Insert Fine Notification",
+      "target": "Act:Add penalty",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 51
+      }
+    },
+    {
+      "source": "Act:Insert Fine Notification",
+      "target": "Act:Insert Date Appeal to Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 269
+      }
+    },
+    {
+      "source": "Act:Notify Result Appeal to Offender",
+      "target": "Act:Add penalty",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 2
+      }
+    },
+    {
+      "source": "Act:Notify Result Appeal to Offender",
+      "target": "Act:Appeal to Judge",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 8
+      }
+    },
+    {
+      "source": "Act:Notify Result Appeal to Offender",
+      "target": "Act:Payment",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 33
+      }
+    },
+    {
+      "source": "Act:Payment",
+      "target": "Act:Add penalty",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 2
+      }
+    },
+    {
+      "source": "Act:Payment",
+      "target": "Act:Receive Result Appeal from Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 1
+      }
+    },
+    {
+      "source": "Act:Receive Result Appeal from Prefecture",
+      "target": "Act:Add penalty",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 2
+      }
+    },
+    {
+      "source": "Act:Receive Result Appeal from Prefecture",
+      "target": "Act:Notify Result Appeal to Offender",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 42
+      }
+    },
+    {
+      "source": "Act:Receive Result Appeal from Prefecture",
+      "target": "Act:Payment",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 1
+      }
+    },
+    {
+      "source": "Act:Send Appeal to Prefecture",
+      "target": "Act:Add penalty",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 7
+      }
+    },
+    {
+      "source": "Act:Send Appeal to Prefecture",
+      "target": "Act:Receive Result Appeal from Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 36
+      }
+    },
+    {
+      "source": "Act:Send Fine",
+      "target": "Act:Insert Date Appeal to Prefecture",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 3
+      }
+    },
+    {
+      "source": "Act:Send Fine",
+      "target": "Act:Insert Fine Notification",
+      "type": "DIRECTLY_FOLLOWS",
+      "props": {
+        "count": 319
+      }
+    },
+    {
+      "source": "Act:Add penalty",
+      "target": "Attr:amount",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 320,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Appeal to Judge",
+      "target": "Attr:dismissal",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 8,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Appeal to Judge",
+      "target": "Attr:matricola",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 8,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Create Fine",
+      "target": "Attr:amount",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 322,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Create Fine",
+      "target": "Attr:dismissal",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 322,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Create Fine",
+      "target": "Attr:vehicleClass",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 322,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Create Fine",
+      "target": "Attr:totalPaymentAmount",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 322,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Create Fine",
+      "target": "Attr:article",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 322,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Create Fine",
+      "target": "Attr:points",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 322,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Insert Fine Notification",
+      "target": "Attr:notificationType",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 320,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Insert Fine Notification",
+      "target": "Attr:lastSent",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 319,
+        "non_null_ratio": 0.9969
+      }
+    },
+    {
+      "source": "Act:Payment",
+      "target": "Attr:totalPaymentAmount",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 40,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Payment",
+      "target": "Attr:paymentAmount",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 40,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Send Appeal to Prefecture",
+      "target": "Attr:dismissal",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 319,
+        "non_null_ratio": 1.0
+      }
+    },
+    {
+      "source": "Act:Send Fine",
+      "target": "Attr:expense",
+      "type": "HAS_ATTRIBUTE",
+      "props": {
+        "count": 322,
+        "non_null_ratio": 1.0
+      }
+    }
+  ]
+}

@@ -1,18 +1,4 @@
-"""
-Đối chiếu nhãn CAP của NHIỀU AI (HUONG_DAN_GAN_NHAN_CAP.md, mục 10.5) — người chỉ phải xem phần khác nhau.
-
-So từng khoản giữa các AI:
-  Quan sát được (Có / Không / Không chắc);  nếu mọi AI nói Có: Ràng buộc mới (so SAU khi chuyển thành AST — viết
-  khác nhau mà cùng nghĩa vẫn là giống) và Cần điều tham chiếu (Tier 4: Có / Một phần vs Không).
-Khoản ĐỒNG THUẬN = mọi trường trên giống nhau ở mọi AI. Còn lại = BẤT ĐỒNG (người quyết).
-Mẫu kiểm ngẫu nhiên trong nhóm đồng thuận: max(--spot-min, --spot-frac × số khoản đồng thuận), seed cố định.
-
-Chạy:  python scripts/compare_cap_labels.py --labels CAP_ITEM_CANDIDATES_claude.txt CAP_ITEM_CANDIDATES_gemini.txt
-       tập Đức: thêm --candidates data/review/de_item_candidates.json --out-dir data/review/de_ai_compare
-Đọc:   các file nhãn, data/review/cap_item_candidates.json, data/processed/gamma_bpic2018.json
-Ghi:   <out-dir>/DOI_CHIEU.md (người đọc), doi_chieu.json (số liệu), CAP_ITEM_CANDIDATES_final_draft.txt (nháp nhãn
-       cuối: khoản đồng thuận điền sẵn; khoản bất đồng để '___'; dòng '# …' phía trên đánh dấu khoản cần người xem)
-"""
+"""Đối chiếu phiếu gán nhãn độc lập của Traffic và tạo bản nháp cho người duyệt."""
 
 import argparse
 import itertools
@@ -32,15 +18,15 @@ from src.evaluation.cap_gold import needs_reference, parse_label_sheet  # noqa: 
 from src.evaluation.cap_notation import NotationError, notation_to_ast  # noqa: E402
 from src.evaluation.cap_scoring import condition_set, time_exact  # noqa: E402
 
-CANDIDATES = PROJECT_ROOT / "data" / "review" / "cap_item_candidates.json"
-GAMMA = PROJECT_ROOT / "data" / "processed" / "gamma_bpic2018.json"
-DEFAULT_OUT = PROJECT_ROOT / "data" / "review" / "ai_compare"
+CANDIDATES = PROJECT_ROOT / "data" / "review" / "traffic_item_candidates.json"
+GAMMA = PROJECT_ROOT / "data" / "processed" / "gamma_traffic_appeals.json"
+DEFAULT_OUT = PROJECT_ROOT / "data" / "review" / "traffic_appeals_ai_compare"
 OBS_VI = {"yes": "Có", "no": "Không", "unsure": "Không chắc", "blank": "(chưa điền)"}
 SEED = 2018
 
 
 def ai_name(path: Path) -> str:
-    return re.sub(r"^CAP_ITEM_CANDIDATES_", "", path.stem) or path.stem
+    return re.sub(r"^traffic_", "", path.stem) or path.stem
 
 
 def constraint_key(notation: str, gamma: Mapping[str, Any], nid: str) -> str:
@@ -125,7 +111,7 @@ def render_draft(result: Mapping[str, Any], order: Sequence[str]) -> str:
 
 def render_report(result: Mapping[str, Any], texts: Mapping[str, str]) -> str:
     ais = result["ais"]
-    lines = [f"# Đối chiếu nhãn CAP giữa {len(ais)} AI: {', '.join(ais)}", "",
+    lines = [f"# Đối chiếu nhãn Traffic giữa {len(ais)} AI: {', '.join(ais)}", "",
              f"- Số khoản: **{result['n']}** · đồng thuận hoàn toàn: **{len(result['agreed'])}** "
              f"({100 * (result['full_agreement'] or 0):.1f}%) · bất đồng (người quyết): **{len(result['disagreed'])}**",
              f"- Đồng thuận riêng câu (1) Quan sát được: {100 * (result['observable_agreement'] or 0):.1f}% · Cohen's kappa: "
@@ -158,10 +144,11 @@ def main() -> int:
     p.add_argument("--spot-min", type=int, default=20)
     p.add_argument("--spot-frac", type=float, default=0.1)
     p.add_argument("--candidates", default=str(CANDIDATES),
-                   help="phiếu khoản (mặc định CAP); tập Đức: data/review/de_item_candidates.json + --out-dir riêng")
+                   help="phiếu khoản Traffic")
+    p.add_argument("--gamma", type=Path, default=GAMMA)
     args = p.parse_args()
     if Path(args.candidates).resolve() != CANDIDATES.resolve() and Path(args.out_dir).resolve() == DEFAULT_OUT.resolve():
-        raise SystemExit("Phiếu khác CAP: cần --out-dir riêng (VD data/review/de_ai_compare) để không ghi đè đối chiếu CAP.")
+        raise SystemExit("Chọn --out-dir riêng khi dùng phiếu khác phiếu Traffic.")
     if len(args.labels) < 2:
         raise SystemExit("Cần ít nhất 2 file nhãn (2 AI).")
     labels: Dict[str, Dict[str, Any]] = {}
@@ -175,13 +162,13 @@ def main() -> int:
     unknown = {ai: sorted(set(lab) - set(order)) for ai, lab in labels.items() if set(lab) - set(order)}
     if unknown:
         raise SystemExit(f"Có mã khoản không thuộc phiếu: {unknown}")
-    result = compare(labels, order, json.loads(GAMMA.read_text(encoding="utf-8")), args.spot_min, args.spot_frac)
+    result = compare(labels, order, json.loads(args.gamma.read_text(encoding="utf-8")), args.spot_min, args.spot_frac)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "doi_chieu.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "DOI_CHIEU.md").write_text(render_report(result, {c["node_id"]: c["text"] for c in cands}),
                                       encoding="utf-8")
-    (out / "CAP_ITEM_CANDIDATES_final_draft.txt").write_text(render_draft(result, order), encoding="utf-8")
+    (out / "traffic_final_draft.txt").write_text(render_draft(result, order), encoding="utf-8")
     sys.stdout.write(f"{result['n']} khoản · đồng thuận {len(result['agreed'])} · bất đồng {len(result['disagreed'])} · "
                      f"kiểm ngẫu nhiên {len(result['spot_check'])} · kappa {result['kappa_observable']}\nĐã ghi {out}\n")
     return 0

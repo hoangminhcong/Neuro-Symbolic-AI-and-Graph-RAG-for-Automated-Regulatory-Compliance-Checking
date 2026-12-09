@@ -1,7 +1,7 @@
 """
-v2 — nối tầng Pháp lý với tầng Tiến trình qua ontology loại giấy tờ (docs/V2_DANG_KY_TRUOC.md thành phần 6, 9, 10).
+v2 — nối tầng Pháp lý với tầng Tiến trình qua ontology loại giấy tờ.
 
-  ontology   data/review/bpic2018_ontology.json — Claude soạn, NGƯỜI DUYỆT; chỉ dùng khi status = "approved".
+  ontology   data/review/<dataset>_ontology.json; chỉ dùng khi status = "approved".
   MAPS_TO    khoản luật → loại giấy tờ khi khoản nhắc tới một thuật ngữ pháp lý của loại đó (khớp cụm dài nhất).
   gợi ý      một dòng thêm vào câu hỏi sinh nêu các loại giấy tờ liên quan; KHÔNG xoá activity nào khỏi Γ.
 """
@@ -30,7 +30,7 @@ def doctype_terms(text: str, ontology: Optional[Mapping[str, Any]]) -> Dict[str,
         return {}
     term_to_doctypes: Dict[str, Set[str]] = {}
     for doctype, d in ontology.get("doctypes", {}).items():
-        for term in [*d.get("legal_terms", []), *d.get("legal_terms_de", [])]:  # tiếng Đức: tập Đức (v2)
+        for term in [*d.get("legal_terms", []), *d.get("legal_terms_de", []), *d.get("legal_terms_it", [])]:  # tiếng Đức: tập Đức (v2)
             term_to_doctypes.setdefault(term, set()).add(doctype)
     out: Dict[str, Set[str]] = {}
     for term in find_mentions(text, term_to_doctypes):

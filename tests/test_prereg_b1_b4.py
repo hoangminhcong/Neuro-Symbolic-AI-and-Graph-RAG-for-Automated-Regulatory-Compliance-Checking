@@ -84,17 +84,7 @@ class TestRagBaseline(unittest.TestCase):
         self.assertEqual((r["text"], r["context_refs"], r["budget_chars"]), (chunk["text"], [], 0))
 
 
-class TestScoreCapB4(unittest.TestCase):
-    def test_config_r_registered_and_eu_subset(self) -> None:
-        import run_cap_generation
-        import score_cap
-
-        self.assertEqual(run_cap_generation.CONFIGS["R"]["rag"], "bm25")
-        self.assertIn("R", score_cap.CONFIG_ORDER)
-        subset = score_cap.eu_ref_subset()
-        if subset:
-            self.assertTrue(all(s.startswith("DE-") for s in subset))
-
-
-if __name__ == "__main__":
-    unittest.main()
+class TestTrafficRagBaseline(unittest.TestCase):
+    def test_config_r_uses_traffic_corpus(self):
+        from scripts.run_cap_generation import input_paths
+        self.assertEqual(input_paths("R", "traffic_appeals")["clauses"].name, "traffic_chunks.json")

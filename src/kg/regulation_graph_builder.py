@@ -1,8 +1,8 @@
 """
-M1 cho bộ dữ liệu thứ hai: tầng Pháp lý của KG từ 4 Quy định CAP (data/processed/cap_chunks.json).
+Dựng đồ thị điều, khoản và dẫn chiếu từ các quy định đã tách.
 
 Khác legal_graph_builder.py (riêng Directive 2008/48/EC, mã điều là số nguyên): ở đây mã node có tiền tố
-văn bản ('R1306:Art75', 'R1306:Art75(1)') và dẫn chiếu có thể đi SANG văn bản khác.
+văn bản ('R1:Art75', 'R1:Art75(1)') và dẫn chiếu có thể đi SANG văn bản khác.
 
 Node:  Article (mọi điều; điều không có khoản đánh số mang luôn văn bản)   Paragraph (khoản đánh số)
 Cạnh:  HAS_PARAGRAPH  Article -> Paragraph
@@ -22,7 +22,7 @@ _PARAGRAPH = re.compile(r"^(?P<article>.+:Art\d+)\((?P<para>\d+)\)$")
 
 
 def article_of(node_id: str) -> str:
-    """'R1306:Art75(1)' -> 'R1306:Art75'; 'R1306:Art74' -> 'R1306:Art74'."""
+    """'R1:Art75(1)' -> 'R1:Art75'; 'R1:Art74' -> 'R1:Art74'."""
     m = _PARAGRAPH.match(node_id)
     return m.group("article") if m else node_id
 

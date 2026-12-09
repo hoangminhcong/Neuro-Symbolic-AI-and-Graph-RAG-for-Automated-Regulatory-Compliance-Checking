@@ -55,10 +55,11 @@ class Declare4Py:
         timezone: str = DEFAULT_TIMEZONE,
         year_attr: str = DEFAULT_YEAR_ATTR,
         calendar_periods: bool = False,
+        roll_weekends: bool = True,
     ) -> None:
         """
-        cases: bảng hồ sơ riêng (1 dòng / hồ sơ, cột 'case:concept:name' + thuộc tính 'case:…'), VD BPIC2018.
-        timezone: múi giờ tính 'A.date' (BPIC2018: 'Europe/Berlin'); year_attr: thuộc tính năm cho 'year'.
+        cases: bảng hồ sơ riêng (1 dòng / hồ sơ, cột 'case:concept:name' + thuộc tính 'case:…').
+        timezone: múi giờ tính 'A.date'; year_attr: thuộc tính năm cho 'year'.
         Mặc định (không cases, UTC) giữ nguyên hành vi BPIC2017.
         """
         self.log_df: Optional[pd.DataFrame] = None
@@ -66,8 +67,9 @@ class Declare4Py:
         self._trace_index: Dict[str, Dict[str, Any]] = {}
         self.timezone = timezone
         self._tz = ZoneInfo(timezone)
-        # F-DAYS: True (bộ CAP) → thời hạn ngày/tuần/tháng theo ngày lịch, Quy định 1182/71 (time_windows.py)
+        # F-DAYS: True → thời hạn ngày/tuần/tháng theo ngày lịch, Quy định 1182/71 (time_windows.py)
         self.calendar_periods = calendar_periods
+        self.roll_weekends = roll_weekends
         self.year_attr = year_attr
         if log_df is not None:
             self.load_dataframe_log(log_df, cases=cases)
@@ -138,7 +140,7 @@ class Declare4Py:
         epoch = pd.Timestamp("1970-01-01", tz="UTC")
         df["_ts_sec"] = (df["time:timestamp"] - epoch).dt.total_seconds().to_numpy()
 
-        # Một lần to_dict cho cả log rồi chia theo hồ sơ (trước: to_dict từng nhóm, 43.809 lần ≈ 80 s trên BPIC2018).
+        # Một lần to_dict cho cả log rồi chia theo hồ sơ.
         # Thứ tự hồ sơ = lần xuất hiện đầu (như groupby(sort=False)), thứ tự event giữ nguyên, khóa rỗng bị bỏ
         # (như groupby dropna) — tests/test_engine_index_fast_path.py so khớp với cách cũ.
         all_records = df[cols_to_keep + ["_ts_sec"]].to_dict("records")
@@ -269,7 +271,7 @@ class Declare4Py:
 
     def _within_time(self, ev_a: Dict[str, Any], ev_b: Dict[str, Any], window: Optional[TimeWindow]) -> bool:
         """Cửa sổ 'min,max,unit' — s/m/h/d/w cố định; mo (tháng lịch), wd (ngày làm việc) theo giờ địa phương."""
-        return within(ev_a["_ts_sec"], ev_b["_ts_sec"], window, self._tz, self.calendar_periods)
+        return within(ev_a["_ts_sec"], ev_b["_ts_sec"], window, self._tz, self.calendar_periods, self.roll_weekends)
 
     def _check_single_trace(
         self,
@@ -359,8 +361,7 @@ class Declare4Py:
 
         elif tpl in ("Precedence", "Alternate Precedence", "Chain Precedence"):
             # Họ Precedence: KÍCH HOẠT là B (thoả act_cond); trước đó phải có A trong cửa sổ thời gian.
-            # F-PREC (kiểm toán 2026-11-09, quy ước Declare4Py): act_cond CHỈ áp lên B. Trước đây áp lên cả A →
-            # với điều kiện mức event (ngày) lệch chuẩn ở 963/2 000 hồ sơ BPIC2018.
+            # F-PREC (kiểm toán 2026-11-09, quy ước Declare4Py): act_cond chỉ áp lên B.
             for i, ev in enumerate(events):
                 if is_b(ev) and act_cond(ev):
                     num_activations += 1

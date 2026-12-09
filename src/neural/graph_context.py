@@ -1,10 +1,10 @@
 """
-Cấu hình Y (Graph-RAG) của TN5–TN8 bộ CAP: ngữ cảnh = khoản luật + nguyên văn các khoản nó dẫn chiếu,
-lấy bằng cách duyệt đồ thị luật (data/processed/cap_legal_graph.json), KHÔNG dùng phiếu gán nhãn.
+Cấu hình Y (Graph-RAG) của TN5–TN8: ngữ cảnh = khoản luật + nguyên văn các khoản nó dẫn chiếu,
+lấy bằng cách duyệt đồ thị luật (data/processed/traffic_legal_graph.json), KHÔNG dùng phiếu gán nhãn.
 
   khoản ──REFERS_TO──▶ Paragraph            → văn bản khoản đó
   khoản ──REFERS_TO──▶ Article ──HAS_PARAGRAPH──▶ các khoản → ghép theo thứ tự (không có khoản → text của Article)
-Chỉ đi 1 bước; đích ngoài bộ 4 văn bản (in_scope = False) hoặc không có trong đồ thị bị bỏ, ghi ở `skipped_refs`.
+Chỉ đi 1 bước; đích ngoài bộ văn bản (in_scope = False) hoặc không có trong đồ thị bị bỏ, ghi ở `skipped_refs`.
 Mỗi văn bản dẫn chiếu cắt ở MAX_REF_CHARS ký tự, tổng ở MAX_TOTAL_REF_CHARS (giới hạn token của API) — phần bị
 cắt đánh dấu rõ, và số ký tự bị cắt được ghi lại để báo cáo.
 Cấu hình X dùng đúng khoản luật (`clause_only_chunk`) để so sánh công bằng: cùng prompt, chỉ khác ngữ cảnh.
@@ -40,13 +40,15 @@ class LegalGraphIndex:
     def text_of(self, node_id: str) -> str:
         node = self.nodes[node_id]
         if node["label"] == "Article" and self.paragraphs.get(node_id):
-            parts = sorted(self.paragraphs[node_id], key=_paragraph_order)
+            parts = self.paragraphs[node_id]
+            if node["props"].get("doc_id") not in {"CDS", "L689"}:
+                parts = sorted(parts, key=_paragraph_order)
             return "\n".join(self.nodes[p]["props"].get("text", "") for p in parts if p in self.nodes)
         return node["props"].get("text", "")
 
     def _usable(self, edge: Mapping[str, Any]) -> bool:
         """v1.2 (rà soát M2): đích dùng được khi cạnh VÀ node trong phạm vi, và có văn bản — node giữ chỗ (Điều chưa
-        tách được, in_scope=False, không text) từng thành khối '[R1307:Art99] ' rỗng trong ngữ cảnh."""
+        tách được, in_scope=False, không text) từng thành khối '[CDS:Art999] ' rỗng trong ngữ cảnh."""
         target = edge["target"]
         if not edge.get("props", {}).get("in_scope", True) or target not in self.nodes:
             return False

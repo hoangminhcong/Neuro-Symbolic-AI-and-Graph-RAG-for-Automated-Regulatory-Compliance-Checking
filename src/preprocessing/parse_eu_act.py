@@ -1,29 +1,10 @@
-"""
-Tách văn bản Quy định EU (Regulation) thành từng khoản, có tiền tố văn bản, và nhận diện dẫn chiếu.
-
-Dùng cho bộ dữ liệu thứ hai (BPIC2018 – Chính sách Nông nghiệp Chung, CAP):
-  R1306 = Regulation (EU) No 1306/2013   (tài chính, quản lý, kiểm soát, IACS)
-  R1307 = Regulation (EU) No 1307/2013   (các chương trình trả tiền trực tiếp)
-  R640  = Delegated Regulation (EU) No 640/2014    (IACS, phạt hành chính)
-  R809  = Implementing Regulation (EU) No 809/2014 (đơn, kiểm tra, mẫu kiểm tra)
-
-Khác parse_directive.py (riêng Directive 2008/48/EC): mã khoản có tiền tố văn bản ('R1306:Art75(1)'),
-bắt đầu sau 'ADOPTED THIS REGULATION', bỏ tiêu đề TITLE/CHAPTER/Section và header trang Official Journal,
-và phân biệt dẫn chiếu TRONG văn bản với dẫn chiếu SANG văn bản khác ('of Regulation (EU) No 1306/2013').
-"""
+"""Parse EU regulations and resolve citations using the supplied document registry."""
 
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Union
 
 from .eu_references import find_references as _find_references
-
-CAP_REGULATIONS: Dict[str, str] = {
-    "1306/2013": "R1306",
-    "1307/2013": "R1307",
-    "640/2014": "R640",
-    "809/2014": "R809",
-}
 
 _START = re.compile(r"HAV?E?S? ADOPTED THIS REGULATION:?")
 _END = re.compile(r"\nANNEX\b|This Regulation shall be binding in its entirety")
@@ -178,10 +159,10 @@ def split_articles(text: str, doc_id: str) -> List[Dict[str, Any]]:
 # ---------------------------------------------------------------------------- references
 
 
-def find_references(text: str, doc_id: str, known: Mapping[str, str] = CAP_REGULATIONS,
+def find_references(text: str, doc_id: str, known: Optional[Mapping[str, str]] = None,
                     article: Optional[str] = None) -> List[Dict[str, Any]]:
     """Dẫn chiếu trong khoản — xem src/preprocessing/eu_references.py (danh sách/khoảng, 'paragraph N', Phụ lục)."""
-    return _find_references(text, doc_id, known, article)
+    return _find_references(text, doc_id, known or {}, article)
 
 
 # ------------------------------------------------------------------------------ annexes
@@ -213,7 +194,8 @@ def split_annexes(text: str, doc_id: str) -> List[Dict[str, Any]]:
 # ---------------------------------------------------------------------------------- PDF
 
 
-def parse_regulation_pdf(pdf_path: Union[str, Path], doc_id: str) -> List[Dict[str, Any]]:
+def parse_regulation_pdf(pdf_path: Union[str, Path], doc_id: str,
+                         known: Optional[Mapping[str, str]] = None) -> List[Dict[str, Any]]:
     """Đọc PDF (EUR-Lex) và trả về các khoản kèm dẫn chiếu."""
     import pymupdf
 
@@ -222,11 +204,12 @@ def parse_regulation_pdf(pdf_path: Union[str, Path], doc_id: str) -> List[Dict[s
     chunks = split_articles(text, doc_id)
     for chunk in chunks:
         article = re.sub(r"\(\d+\)$", "", chunk["node_id"].split(":", 1)[1])
-        chunk["refs"] = find_references(chunk["text"], doc_id, article=article)
+        chunk["refs"] = find_references(chunk["text"], doc_id, known, article)
     return chunks
 
 
-def parse_regulation_annexes(pdf_path: Union[str, Path], doc_id: str) -> List[Dict[str, Any]]:
+def parse_regulation_annexes(pdf_path: Union[str, Path], doc_id: str,
+                         known: Optional[Mapping[str, str]] = None) -> List[Dict[str, Any]]:
     """Phụ lục của PDF (EUR-Lex), kèm dẫn chiếu."""
     import pymupdf
 
@@ -234,5 +217,5 @@ def parse_regulation_annexes(pdf_path: Union[str, Path], doc_id: str) -> List[Di
         text = "\n".join(page.get_text("text") for page in doc)
     annexes = split_annexes(text, doc_id)
     for annex in annexes:
-        annex["refs"] = find_references(annex["text"], doc_id)
+        annex["refs"] = find_references(annex["text"], doc_id, known)
     return annexes
